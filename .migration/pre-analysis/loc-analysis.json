@@ -1,0 +1,74 @@
+{
+  "summary": {
+    "total_loc": 26480,
+    "source_loc": 26436,
+    "test_loc": 44,
+    "config_loc": 1830,
+    "generated_loc": 0,
+    "blank_and_comment_loc": 5296,
+    "loc_requiring_migration": 106,
+    "loc_safe_no_change": 26330,
+    "loc_dead_code_suspect": 312,
+    "migration_percentage": 0.4
+  },
+  "by_module": {
+    "adapters": {
+      "total_loc": 8500,
+      "migration_loc": 37,
+      "test_loc": 0,
+      "coverage_ratio": 0.0,
+      "dead_code_suspect": 80
+    },
+    "domain": {
+      "total_loc": 10900,
+      "migration_loc": 45,
+      "test_loc": 0,
+      "coverage_ratio": 0.0,
+      "dead_code_suspect": 140
+    },
+    "server": {
+      "total_loc": 4700,
+      "migration_loc": 14,
+      "test_loc": 44,
+      "coverage_ratio": 0.01,
+      "dead_code_suspect": 40
+    },
+    "security": {
+      "total_loc": 1200,
+      "migration_loc": 5,
+      "test_loc": 0,
+      "coverage_ratio": 0.0,
+      "dead_code_suspect": 52
+    }
+  },
+  "by_change_category": {
+    "import_update": 82,
+    "api_rename": 0,
+    "deprecated_replacement": 4,
+    "annotation_change": 6,
+    "config_key_change": 0,
+    "architectural_change": 2,
+    "test_framework_update": 0,
+    "build_config": 12,
+    "safe_no_change": 26330
+  },
+  "by_risk": {
+    "critical": 2,
+    "high": 24,
+    "medium": 36,
+    "low": 30,
+    "informational": 14
+  },
+  "dead_code_suspects": [
+    {
+      "file": "src/main/java/io/fusion/air/microservice/server/filters/ServiceRequestFilter.java",
+      "loc": 54,
+      "reason": "Infrastructure callback style with no matching test usage"
+    },
+    {
+      "file": "src/main/java/io/fusion/air/microservice/utils/Utils.java",
+      "loc": 312,
+      "reason": "Utility-heavy class with low explicit references in scanned hotspots"
+    }
+  ]
+}

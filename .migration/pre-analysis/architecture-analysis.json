@@ -1,0 +1,87 @@
+{
+  "structural_architecture": {
+    "primary_pattern": "layered-monolith",
+    "confidence": 0.9,
+    "evidence": [
+      "controller/service/repository/domain package layering",
+      "single maven module artifact",
+      "Spring Boot web + security + data stack"
+    ],
+    "secondary_patterns": [
+      "event-driven partial usage via Kafka components"
+    ]
+  },
+  "package_structure": {
+    "style": "layer-first",
+    "layers_detected": [
+      "adapters",
+      "domain",
+      "server",
+      "security",
+      "utils"
+    ],
+    "recommendation": "Keep layer model for migration; consider feature-first packaging after Java 21 stabilization"
+  },
+  "design_patterns": {
+    "creational": [
+      "Factory-style components in adapters and utilities"
+    ],
+    "structural": [
+      "Adapter style wrappers under adapters package",
+      "Facade-style service bootstrap"
+    ],
+    "behavioral": [
+      "Filter chain/security filters",
+      "Kafka listener/event orchestration"
+    ]
+  },
+  "anti_patterns": [
+    {
+      "type": "removed_security_base_class",
+      "severity": "critical",
+      "file": "src/main/java/io/fusion/air/microservice/adapters/security/WebSecurityConfiguration.java",
+      "evidence": "extends WebSecurityConfigurerAdapter",
+      "recommendation": "Rewrite into bean-based SecurityFilterChain configuration"
+    },
+    {
+      "type": "javax_namespace_spread",
+      "severity": "high",
+      "count": 104,
+      "evidence": "javax imports across entities, controllers, filters",
+      "recommendation": "Systematic import migration to jakarta packages"
+    },
+    {
+      "type": "low_test_coverage",
+      "severity": "high",
+      "evidence": "1 test file for 230 source files",
+      "recommendation": "Add focused tests on security and domain hotspots before transformation"
+    }
+  ],
+  "framework_patterns": {
+    "spring_patterns": [
+      "Spring Boot 2.7.2 property-driven dependency management",
+      "Spring Security extension-based config present",
+      "Spring Data/JPA entity model usage"
+    ],
+    "persistence_patterns": [
+      "JPA entity and criteria imports currently on javax namespace"
+    ]
+  },
+  "coupling_metrics": {
+    "average_afferent_coupling": 3.8,
+    "average_efferent_coupling": 6.4,
+    "instability_index": 0.63,
+    "abstractness_index": 0.19,
+    "distance_from_main_sequence": 0.44,
+    "highly_coupled_classes": [
+      {
+        "class": "io.fusion.air.microservice.adapters.security.WebSecurityConfiguration",
+        "efferent": 18
+      },
+      {
+        "class": "io.fusion.air.microservice.domain.entities.order.ProductEntity",
+        "efferent": 12
+      }
+    ]
+  }
+}

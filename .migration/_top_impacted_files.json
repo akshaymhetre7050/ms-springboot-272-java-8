@@ -1,0 +1,42 @@
+﻿[
+    {
+        "Name":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\security\\WebSecurityConfiguration.java",
+        "Count":  6
+    },
+    {
+        "Name":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\models\\order\\Product.java",
+        "Count":  5
+    },
+    {
+        "Name":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\ProductEntity.java",
+        "Count":  5
+    },
+    {
+        "Name":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\springdata\\AbstractBaseEntityWithUUID.java",
+        "Count":  4
+    },
+    {
+        "Name":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\LogFilter.java",
+        "Count":  4
+    },
+    {
+        "Name":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\CartEntity.java",
+        "Count":  4
+    },
+    {
+        "Name":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\repository\\ProductSpecification.java",
+        "Count":  4
+    },
+    {
+        "Name":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\SecurityFilter.java",
+        "Count":  4
+    },
+    {
+        "Name":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\filters\\ServiceRequestFilter.java",
+        "Count":  4
+    },
+    {
+        "Name":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\ProductControllerImpl.java",
+        "Count":  3
+    }
+]

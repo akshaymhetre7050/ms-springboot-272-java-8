@@ -1,0 +1,689 @@
+﻿{
+    "session_id":  "bfdba049-e1dd-42ca-95ef-8a00633d998f",
+    "generated_at":  "2026-06-19T15:39:32.6344018+05:30",
+    "queues":  {
+                   "agentic":  [
+
+                               ],
+                   "assisted":  [
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\models\\order\\Product.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  4
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\ProductEntity.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  4
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\LogFilter.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  4
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\repository\\ProductSpecification.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  4
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\springdata\\AbstractBaseEntityWithUUID.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  4
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\filters\\ServiceRequestFilter.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  4
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\CartEntity.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  4
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\OrderPaymentEntity.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\ReservationPaymentEntity.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\ProductControllerImpl.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\ServiceBootStrap.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\CountryEntity.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\ResourceController.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\ShippingAddress.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\CountryGeoEntity.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\CustomerAddress.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\config\\DatabaseSetup.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\utils\\Utils.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\CountryControllerImpl.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\HeaderManager.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\secured\\PaymentControllerImpl.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\aop\\ExceptionHandlerAdvice.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\config\\ServiceHelp.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\CartControllerImpl.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\OrderEntity.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\ReservationProcessControllerImpl.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\OrderControllerImpl.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\HealthController.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\aop\\InputValidatorAdvice.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\TokenController.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\AbstractController.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\ConfigController.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\EchoController.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\models\\order\\Cart.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\mdc\\AbstractBaseEntity.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\OrderStateHistoryEntity.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\events\\core\\KafkaTopic2Creator.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\OrderItemEntity.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\springdata\\AbstractBaseEntity.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\mdc\\AuditLog.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\mdc\\AbstractBaseEntityWithUUID.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\ReservationEntity.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\events\\core\\KafkaStreamsTopicsCreator.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\ReservationStateHistoryEntity.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\RentalReservationEntity.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\events\\core\\KafkaTopic1Creator.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\FlightReservationEntity.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    },
+                                    {
+                                        "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\HotelReservationEntity.java",
+                                        "changes":  [
+                                                        {
+                                                            "type":  "import_update",
+                                                            "from":  "javax.*",
+                                                            "to":  "jakarta.*",
+                                                            "confidence":  0.95
+                                                        }
+                                                    ],
+                                        "reason":  "Agentic routing blocked: require_test_coverage=true and coverage not met",
+                                        "wave":  3
+                                    }
+                                ],
+                   "manual":  [
+                                  {
+                                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\security\\WebSecurityConfiguration.java",
+                                      "reason":  "Impact tier P4",
+                                      "suggested_approach":  "Migrate to SecurityFilterChain/WebSecurityCustomizer beans",
+                                      "wave":  5
+                                  },
+                                  {
+                                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\SecurityFilter.java",
+                                      "reason":  "Matches safety human-approval security pattern",
+                                      "suggested_approach":  "Handle with design-led migration and targeted tests",
+                                      "wave":  5
+                                  },
+                                  {
+                                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\security\\SecureData.java",
+                                      "reason":  "Matches safety human-approval security pattern",
+                                      "suggested_approach":  "Handle with design-led migration and targeted tests",
+                                      "wave":  5
+                                  },
+                                  {
+                                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\security\\AuthorizeRequestAspect.java",
+                                      "reason":  "Matches safety human-approval security pattern",
+                                      "suggested_approach":  "Handle with design-led migration and targeted tests",
+                                      "wave":  5
+                                  },
+                                  {
+                                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\security\\SecretKeyData.java",
+                                      "reason":  "Matches safety human-approval security pattern",
+                                      "suggested_approach":  "Handle with design-led migration and targeted tests",
+                                      "wave":  5
+                                  },
+                                  {
+                                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\security\\JsonWebToken.java",
+                                      "reason":  "Matches safety human-approval security pattern",
+                                      "suggested_approach":  "Handle with design-led migration and targeted tests",
+                                      "wave":  5
+                                  }
+                              ]
+               },
+    "batch_groups":  {
+
+                     },
+    "summary":  {
+                    "agentic_files":  0,
+                    "agentic_changes":  0,
+                    "assisted_files":  48,
+                    "assisted_changes":  48,
+                    "manual_files":  6,
+                    "manual_changes":  "N/A"
+                },
+    "wave_summary":  {
+                         "wave_3_p2_assisted":  41,
+                         "wave_4_p3_assisted":  7,
+                         "wave_5_manual":  6
+                     }
+}

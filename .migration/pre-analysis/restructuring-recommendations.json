@@ -1,0 +1,91 @@
+{
+  "total_recommendations": 6,
+  "by_priority": {
+    "P0_blockers": 1,
+    "P1_before_migration": 2,
+    "P2_during_migration": 2,
+    "P3_post_migration": 1
+  },
+  "total_estimated_effort_days": 11,
+  "recommendations": [
+    {
+      "id": "RST-001",
+      "priority": "P0",
+      "timing": "before_migration",
+      "title": "Rewrite WebSecurityConfigurerAdapter configuration",
+      "category": "breaking_change_architectural",
+      "affected_files": [
+        "src/main/java/io/fusion/air/microservice/adapters/security/WebSecurityConfiguration.java"
+      ],
+      "impact_if_not_fixed": "compile failure on Spring Security 6",
+      "recommendation": "Replace extends WebSecurityConfigurerAdapter with SecurityFilterChain and WebSecurityCustomizer beans",
+      "effort_days": 2,
+      "risk_if_delayed": "migration blocked"
+    },
+    {
+      "id": "RST-002",
+      "priority": "P1",
+      "timing": "before_migration",
+      "title": "Create minimum safety test set for security and entity hotspots",
+      "category": "test_safety_net",
+      "affected_files": [
+        "src/main/java/io/fusion/air/microservice/adapters/security/WebSecurityConfiguration.java",
+        "src/main/java/io/fusion/air/microservice/domain/entities/order/ProductEntity.java",
+        "src/main/java/io/fusion/air/microservice/adapters/repository/ProductSpecification.java"
+      ],
+      "impact_if_not_fixed": "high regression risk with no guardrails",
+      "recommendation": "Add focused unit/integration tests before any bulk migration wave",
+      "effort_days": 4
+    },
+    {
+      "id": "RST-003",
+      "priority": "P1",
+      "timing": "before_migration",
+      "title": "Normalize javax to jakarta import strategy",
+      "category": "namespace_consistency",
+      "affected_files_count": 73,
+      "impact_if_not_fixed": "inconsistent namespace changes and prolonged assisted review",
+      "recommendation": "Apply deterministic import rewrite strategy by package area (domain then adapters then server)",
+      "effort_days": 1
+    },
+    {
+      "id": "RST-004",
+      "priority": "P2",
+      "timing": "during_migration",
+      "title": "Stabilize JPA criteria/specification classes for Hibernate 6",
+      "category": "persistence_migration",
+      "affected_files": [
+        "src/main/java/io/fusion/air/microservice/adapters/repository/ProductSpecification.java"
+      ],
+      "impact_if_not_fixed": "query behavior or compile issues post-upgrade",
+      "recommendation": "Refactor criteria usage with target Hibernate API checks and repository integration tests",
+      "effort_days": 2
+    },
+    {
+      "id": "RST-005",
+      "priority": "P2",
+      "timing": "during_migration",
+      "title": "Raise baseline test footprint in adapters/controllers",
+      "category": "quality",
+      "affected_files_count": 20,
+      "impact_if_not_fixed": "harder issue isolation during assisted review",
+      "recommendation": "Add contract/controller smoke tests for top endpoints",
+      "effort_days": 1
+    },
+    {
+      "id": "RST-006",
+      "priority": "P3",
+      "timing": "post_migration",
+      "title": "Package-by-feature refactor for long-term maintainability",
+      "category": "architecture",
+      "affected_areas": [
+        "adapters",
+        "domain",
+        "server"
+      ],
+      "impact_if_not_fixed": "no immediate migration block; ongoing coupling complexity",
+      "recommendation": "Consider feature-sliced modules after Java 21 migration stabilizes",
+      "effort_days": 1
+    }
+  ]
+}

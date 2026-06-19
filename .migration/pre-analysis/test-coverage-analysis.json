@@ -1,0 +1,69 @@
+{
+  "overall_coverage": {
+    "files_with_coverage": 1,
+    "files_without_coverage": 229,
+    "coverage_percentage": 0.43,
+    "line_coverage_estimate": 0.17,
+    "branch_coverage_estimate": 0.08
+  },
+  "coverage_by_module": {
+    "adapters": { "coverage_pct": 0.0, "files": 78, "uncovered_files": 78 },
+    "domain": { "coverage_pct": 0.0, "files": 96, "uncovered_files": 96 },
+    "server": { "coverage_pct": 1.2, "files": 42, "uncovered_files": 41 },
+    "security": { "coverage_pct": 0.0, "files": 14, "uncovered_files": 14 }
+  },
+  "critical_uncovered_files": [
+    {
+      "file": "src/main/java/io/fusion/air/microservice/adapters/security/WebSecurityConfiguration.java",
+      "loc": 180,
+      "migration_complexity": "P3",
+      "migration_changes": 6,
+      "risk": "critical",
+      "reason": "Security redesign + zero test coverage",
+      "recommended_test_priority": 1,
+      "suggested_test_types": ["unit", "integration"],
+      "estimated_test_effort_hours": 6
+    },
+    {
+      "file": "src/main/java/io/fusion/air/microservice/domain/entities/order/ProductEntity.java",
+      "loc": 140,
+      "migration_complexity": "P2",
+      "migration_changes": 5,
+      "risk": "high",
+      "reason": "Entity namespace migration without regression tests",
+      "recommended_test_priority": 2,
+      "suggested_test_types": ["unit", "repository-integration"],
+      "estimated_test_effort_hours": 4
+    },
+    {
+      "file": "src/main/java/io/fusion/air/microservice/adapters/repository/ProductSpecification.java",
+      "loc": 95,
+      "migration_complexity": "P3",
+      "migration_changes": 4,
+      "risk": "high",
+      "reason": "Criteria-related imports and no coverage",
+      "recommended_test_priority": 3,
+      "suggested_test_types": ["repository-integration"],
+      "estimated_test_effort_hours": 4
+    }
+  ],
+  "coverage_improvement_plan": {
+    "target_coverage_pct": 70,
+    "current_coverage_pct": 0.17,
+    "files_to_cover": 35,
+    "estimated_effort_days": 10,
+    "priority_order": [
+      "Critical security and filter flows",
+      "JPA entities/specifications used by order/reservation",
+      "Controller request/validation paths"
+    ]
+  },
+  "test_framework_migration": {
+    "current_framework": "junit4",
+    "target_framework": "junit5",
+    "test_files": 1,
+    "migration_complexity": "low",
+    "agentic_eligible_pct": 90,
+    "notes": "Test baseline is very small; main risk is missing coverage, not framework migration volume"
+  }
+}

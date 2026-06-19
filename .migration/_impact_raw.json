@@ -1,0 +1,1210 @@
+﻿{
+    "summary":  {
+                    "impacted_files":  54,
+                    "impacted_changes":  106,
+                    "by_change_type":  [
+                                           {
+                                               "Name":  "import_update",
+                                               "Count":  104
+                                           },
+                                           {
+                                               "Name":  "architectural_change",
+                                               "Count":  2
+                                           }
+                                       ],
+                    "by_tier":  [
+                                    {
+                                        "Name":  "P2",
+                                        "Count":  41
+                                    },
+                                    {
+                                        "Name":  "P3",
+                                        "Count":  12
+                                    },
+                                    {
+                                        "Name":  "P4",
+                                        "Count":  1
+                                    }
+                                ]
+                },
+    "files":  [
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\security\\WebSecurityConfiguration.java",
+                      "issues":  6,
+                      "dependencies_on_this_file":  9,
+                      "score":  26.5,
+                      "tier":  "P4",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  true,
+                      "architectural_change_needed":  true
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\SecurityFilter.java",
+                      "issues":  4,
+                      "dependencies_on_this_file":  6,
+                      "score":  15,
+                      "tier":  "P3",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  true,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\security\\SecureData.java",
+                      "issues":  3,
+                      "dependencies_on_this_file":  5,
+                      "score":  13.5,
+                      "tier":  "P3",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  true,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\models\\order\\Product.java",
+                      "issues":  5,
+                      "dependencies_on_this_file":  8,
+                      "score":  12,
+                      "tier":  "P3",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\ProductEntity.java",
+                      "issues":  5,
+                      "dependencies_on_this_file":  8,
+                      "score":  12,
+                      "tier":  "P3",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\LogFilter.java",
+                      "issues":  4,
+                      "dependencies_on_this_file":  6,
+                      "score":  10,
+                      "tier":  "P3",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\security\\AuthorizeRequestAspect.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  10,
+                      "tier":  "P3",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  true,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\repository\\ProductSpecification.java",
+                      "issues":  4,
+                      "dependencies_on_this_file":  6,
+                      "score":  10,
+                      "tier":  "P3",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\springdata\\AbstractBaseEntityWithUUID.java",
+                      "issues":  4,
+                      "dependencies_on_this_file":  6,
+                      "score":  10,
+                      "tier":  "P3",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\filters\\ServiceRequestFilter.java",
+                      "issues":  4,
+                      "dependencies_on_this_file":  6,
+                      "score":  10,
+                      "tier":  "P3",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\security\\SecretKeyData.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  10,
+                      "tier":  "P3",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  true,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\security\\JsonWebToken.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  10,
+                      "tier":  "P3",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  true,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\CartEntity.java",
+                      "issues":  4,
+                      "dependencies_on_this_file":  6,
+                      "score":  10,
+                      "tier":  "P3",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\OrderPaymentEntity.java",
+                      "issues":  3,
+                      "dependencies_on_this_file":  5,
+                      "score":  8.5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\ReservationPaymentEntity.java",
+                      "issues":  3,
+                      "dependencies_on_this_file":  5,
+                      "score":  8.5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\ProductControllerImpl.java",
+                      "issues":  3,
+                      "dependencies_on_this_file":  5,
+                      "score":  8.5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\ServiceBootStrap.java",
+                      "issues":  3,
+                      "dependencies_on_this_file":  5,
+                      "score":  8.5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\CountryEntity.java",
+                      "issues":  2,
+                      "dependencies_on_this_file":  3,
+                      "score":  6.5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\ResourceController.java",
+                      "issues":  2,
+                      "dependencies_on_this_file":  3,
+                      "score":  6.5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\ShippingAddress.java",
+                      "issues":  2,
+                      "dependencies_on_this_file":  3,
+                      "score":  6.5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\CountryGeoEntity.java",
+                      "issues":  2,
+                      "dependencies_on_this_file":  3,
+                      "score":  6.5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\CustomerAddress.java",
+                      "issues":  2,
+                      "dependencies_on_this_file":  3,
+                      "score":  6.5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\config\\DatabaseSetup.java",
+                      "issues":  2,
+                      "dependencies_on_this_file":  3,
+                      "score":  6.5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\utils\\Utils.java",
+                      "issues":  2,
+                      "dependencies_on_this_file":  3,
+                      "score":  6.5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\CountryControllerImpl.java",
+                      "issues":  2,
+                      "dependencies_on_this_file":  3,
+                      "score":  6.5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\HeaderManager.java",
+                      "issues":  2,
+                      "dependencies_on_this_file":  3,
+                      "score":  6.5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\secured\\PaymentControllerImpl.java",
+                      "issues":  2,
+                      "dependencies_on_this_file":  3,
+                      "score":  6.5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\aop\\ExceptionHandlerAdvice.java",
+                      "issues":  2,
+                      "dependencies_on_this_file":  3,
+                      "score":  6.5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\config\\ServiceHelp.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\CartControllerImpl.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\OrderEntity.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\ReservationProcessControllerImpl.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\OrderControllerImpl.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\HealthController.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\aop\\InputValidatorAdvice.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\TokenController.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\AbstractController.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\ConfigController.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\EchoController.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\models\\order\\Cart.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\mdc\\AbstractBaseEntity.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\OrderStateHistoryEntity.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\events\\core\\KafkaTopic2Creator.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\OrderItemEntity.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\springdata\\AbstractBaseEntity.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\mdc\\AuditLog.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\mdc\\AbstractBaseEntityWithUUID.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\ReservationEntity.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\events\\core\\KafkaStreamsTopicsCreator.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\ReservationStateHistoryEntity.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\RentalReservationEntity.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\events\\core\\KafkaTopic1Creator.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\FlightReservationEntity.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  },
+                  {
+                      "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\HotelReservationEntity.java",
+                      "issues":  1,
+                      "dependencies_on_this_file":  2,
+                      "score":  5,
+                      "tier":  "P2",
+                      "has_test_coverage":  false,
+                      "security_sensitive":  false,
+                      "architectural_change_needed":  false
+                  }
+              ],
+    "all_records_sample":  [
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\ServiceBootStrap.java",
+                                   "line":  18,
+                                   "code":  "import javax.annotation.PostConstruct;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\ServiceBootStrap.java",
+                                   "line":  19,
+                                   "code":  "import javax.servlet.MultipartConfigElement;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\ServiceBootStrap.java",
+                                   "line":  20,
+                                   "code":  "import javax.servlet.http.HttpServletRequest;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\aop\\ExceptionHandlerAdvice.java",
+                                   "line":  40,
+                                   "code":  "import javax.persistence.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\aop\\ExceptionHandlerAdvice.java",
+                                   "line":  75,
+                                   "code":  "request.setAttribute(\"javax.servlet.error.exception\", ex, 0);",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\aop\\InputValidatorAdvice.java",
+                                   "line":  37,
+                                   "code":  "import javax.validation.ConstraintViolationException;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\CartControllerImpl.java",
+                                   "line":  39,
+                                   "code":  "import javax.validation.Valid;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\CountryControllerImpl.java",
+                                   "line":  40,
+                                   "code":  "import javax.servlet.http.HttpServletRequest;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\CountryControllerImpl.java",
+                                   "line":  41,
+                                   "code":  "import javax.servlet.http.HttpServletResponse;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\OrderControllerImpl.java",
+                                   "line":  38,
+                                   "code":  "import javax.validation.Valid;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\ProductControllerImpl.java",
+                                   "line":  45,
+                                   "code":  "import javax.servlet.http.HttpServletRequest;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\ProductControllerImpl.java",
+                                   "line":  46,
+                                   "code":  "import javax.servlet.http.HttpServletResponse;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\ProductControllerImpl.java",
+                                   "line":  47,
+                                   "code":  "import javax.validation.Valid;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\ReservationProcessControllerImpl.java",
+                                   "line":  38,
+                                   "code":  "import javax.validation.Valid;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\secured\\PaymentControllerImpl.java",
+                                   "line":  41,
+                                   "code":  "import javax.servlet.http.HttpServletRequest;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\controllers\\secured\\PaymentControllerImpl.java",
+                                   "line":  42,
+                                   "code":  "import javax.validation.Valid;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\events\\core\\KafkaStreamsTopicsCreator.java",
+                                   "line":  26,
+                                   "code":  "import javax.annotation.PostConstruct;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\events\\core\\KafkaTopic1Creator.java",
+                                   "line":  26,
+                                   "code":  "import javax.annotation.PostConstruct;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\events\\core\\KafkaTopic2Creator.java",
+                                   "line":  26,
+                                   "code":  "import javax.annotation.PostConstruct;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\HeaderManager.java",
+                                   "line":  25,
+                                   "code":  "import javax.servlet.http.HttpServletRequest;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\HeaderManager.java",
+                                   "line":  26,
+                                   "code":  "import javax.servlet.http.HttpServletResponse;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\LogFilter.java",
+                                   "line":  26,
+                                   "code":  "import javax.servlet.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\LogFilter.java",
+                                   "line":  27,
+                                   "code":  "import javax.servlet.http.Cookie;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\LogFilter.java",
+                                   "line":  28,
+                                   "code":  "import javax.servlet.http.HttpServletRequest;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\LogFilter.java",
+                                   "line":  29,
+                                   "code":  "import javax.servlet.http.HttpServletResponse;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\SecurityFilter.java",
+                                   "line":  26,
+                                   "code":  "import javax.servlet.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\SecurityFilter.java",
+                                   "line":  27,
+                                   "code":  "import javax.servlet.http.Cookie;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\SecurityFilter.java",
+                                   "line":  28,
+                                   "code":  "import javax.servlet.http.HttpServletRequest;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\filters\\SecurityFilter.java",
+                                   "line":  29,
+                                   "code":  "import javax.servlet.http.HttpServletResponse;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\repository\\ProductSpecification.java",
+                                   "line":  24,
+                                   "code":  "import javax.persistence.criteria.CriteriaBuilder;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\repository\\ProductSpecification.java",
+                                   "line":  25,
+                                   "code":  "import javax.persistence.criteria.CriteriaQuery;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\repository\\ProductSpecification.java",
+                                   "line":  26,
+                                   "code":  "import javax.persistence.criteria.Predicate;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\repository\\ProductSpecification.java",
+                                   "line":  27,
+                                   "code":  "import javax.persistence.criteria.Root;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\security\\AuthorizeRequestAspect.java",
+                                   "line":  37,
+                                   "code":  "import javax.servlet.http.HttpServletRequest;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\security\\WebSecurityConfiguration.java",
+                                   "line":  24,
+                                   "code":  "import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;",
+                                   "change_type":  "architectural_change"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\security\\WebSecurityConfiguration.java",
+                                   "line":  31,
+                                   "code":  "import javax.servlet.FilterChain;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\security\\WebSecurityConfiguration.java",
+                                   "line":  32,
+                                   "code":  "import javax.servlet.ServletException;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\security\\WebSecurityConfiguration.java",
+                                   "line":  33,
+                                   "code":  "import javax.servlet.http.HttpServletRequest;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\security\\WebSecurityConfiguration.java",
+                                   "line":  34,
+                                   "code":  "import javax.servlet.http.HttpServletResponse;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\adapters\\security\\WebSecurityConfiguration.java",
+                                   "line":  45,
+                                   "code":  "public class WebSecurityConfiguration extends WebSecurityConfigurerAdapter {",
+                                   "change_type":  "architectural_change"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\mdc\\AbstractBaseEntity.java",
+                                   "line":  21,
+                                   "code":  "import javax.persistence.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\mdc\\AbstractBaseEntityWithUUID.java",
+                                   "line":  22,
+                                   "code":  "import javax.persistence.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\mdc\\AuditLog.java",
+                                   "line":  29,
+                                   "code":  "import javax.persistence.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\springdata\\AbstractBaseEntity.java",
+                                   "line":  25,
+                                   "code":  "import javax.persistence.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\springdata\\AbstractBaseEntityWithUUID.java",
+                                   "line":  22,
+                                   "code":  "import javax.persistence.Column;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\springdata\\AbstractBaseEntityWithUUID.java",
+                                   "line":  23,
+                                   "code":  "import javax.persistence.GeneratedValue;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\springdata\\AbstractBaseEntityWithUUID.java",
+                                   "line":  24,
+                                   "code":  "import javax.persistence.Id;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\core\\springdata\\AbstractBaseEntityWithUUID.java",
+                                   "line":  25,
+                                   "code":  "import javax.persistence.MappedSuperclass;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\CartEntity.java",
+                                   "line":  21,
+                                   "code":  "import javax.persistence.Column;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\CartEntity.java",
+                                   "line":  22,
+                                   "code":  "import javax.persistence.Entity;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\CartEntity.java",
+                                   "line":  23,
+                                   "code":  "import javax.persistence.Table;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\CartEntity.java",
+                                   "line":  24,
+                                   "code":  "import javax.validation.constraints.NotNull;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\CountryEntity.java",
+                                   "line":  20,
+                                   "code":  "import javax.persistence.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\CountryEntity.java",
+                                   "line":  21,
+                                   "code":  "import javax.validation.constraints.NotNull;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\CountryGeoEntity.java",
+                                   "line":  18,
+                                   "code":  "import javax.persistence.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\CountryGeoEntity.java",
+                                   "line":  19,
+                                   "code":  "import javax.validation.constraints.NotNull;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\OrderEntity.java",
+                                   "line":  23,
+                                   "code":  "import javax.persistence.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\OrderItemEntity.java",
+                                   "line":  20,
+                                   "code":  "import javax.persistence.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\OrderPaymentEntity.java",
+                                   "line":  20,
+                                   "code":  "import javax.persistence.Column;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\OrderPaymentEntity.java",
+                                   "line":  21,
+                                   "code":  "import javax.persistence.Entity;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\OrderPaymentEntity.java",
+                                   "line":  22,
+                                   "code":  "import javax.persistence.Table;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\OrderStateHistoryEntity.java",
+                                   "line":  24,
+                                   "code":  "import javax.persistence.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\ProductEntity.java",
+                                   "line":  22,
+                                   "code":  "import javax.persistence.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\ProductEntity.java",
+                                   "line":  23,
+                                   "code":  "import javax.validation.constraints.NotBlank;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\ProductEntity.java",
+                                   "line":  24,
+                                   "code":  "import javax.validation.constraints.NotNull;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\ProductEntity.java",
+                                   "line":  25,
+                                   "code":  "import javax.validation.constraints.Pattern;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\ProductEntity.java",
+                                   "line":  26,
+                                   "code":  "import javax.validation.constraints.Size;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\ShippingAddress.java",
+                                   "line":  18,
+                                   "code":  "import javax.persistence.Column;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\order\\ShippingAddress.java",
+                                   "line":  19,
+                                   "code":  "import javax.persistence.Embeddable;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\CustomerAddress.java",
+                                   "line":  18,
+                                   "code":  "import javax.persistence.Column;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\CustomerAddress.java",
+                                   "line":  19,
+                                   "code":  "import javax.persistence.Embeddable;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\FlightReservationEntity.java",
+                                   "line":  22,
+                                   "code":  "import javax.persistence.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\HotelReservationEntity.java",
+                                   "line":  22,
+                                   "code":  "import javax.persistence.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\RentalReservationEntity.java",
+                                   "line":  23,
+                                   "code":  "import javax.persistence.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\ReservationEntity.java",
+                                   "line":  22,
+                                   "code":  "import javax.persistence.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\ReservationPaymentEntity.java",
+                                   "line":  20,
+                                   "code":  "import javax.persistence.Column;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\ReservationPaymentEntity.java",
+                                   "line":  21,
+                                   "code":  "import javax.persistence.Entity;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\ReservationPaymentEntity.java",
+                                   "line":  22,
+                                   "code":  "import javax.persistence.Table;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\entities\\reservation\\ReservationStateHistoryEntity.java",
+                                   "line":  25,
+                                   "code":  "import javax.persistence.*;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\models\\order\\Cart.java",
+                                   "line":  18,
+                                   "code":  "import javax.validation.constraints.NotBlank;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\models\\order\\Product.java",
+                                   "line":  21,
+                                   "code":  "import javax.validation.constraints.NotBlank;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\models\\order\\Product.java",
+                                   "line":  22,
+                                   "code":  "import javax.validation.constraints.NotNull;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\models\\order\\Product.java",
+                                   "line":  23,
+                                   "code":  "import javax.validation.constraints.Pattern;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\models\\order\\Product.java",
+                                   "line":  24,
+                                   "code":  "import javax.validation.constraints.Pattern.Flag;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\domain\\models\\order\\Product.java",
+                                   "line":  25,
+                                   "code":  "import javax.validation.constraints.Size;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\security\\JsonWebToken.java",
+                                   "line":  30,
+                                   "code":  "import javax.crypto.spec.SecretKeySpec;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\security\\SecretKeyData.java",
+                                   "line":  18,
+                                   "code":  "import javax.crypto.spec.SecretKeySpec;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\security\\SecureData.java",
+                                   "line":  21,
+                                   "code":  "import javax.crypto.Cipher;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\security\\SecureData.java",
+                                   "line":  22,
+                                   "code":  "import javax.crypto.spec.IvParameterSpec;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\security\\SecureData.java",
+                                   "line":  23,
+                                   "code":  "import javax.crypto.spec.SecretKeySpec;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\config\\DatabaseSetup.java",
+                                   "line":  34,
+                                   "code":  "import javax.persistence.EntityManagerFactory;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\config\\DatabaseSetup.java",
+                                   "line":  35,
+                                   "code":  "import javax.sql.DataSource;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\config\\ServiceHelp.java",
+                                   "line":  21,
+                                   "code":  "import javax.annotation.PostConstruct;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\AbstractController.java",
+                                   "line":  25,
+                                   "code":  "import javax.servlet.http.HttpServletRequest;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\ConfigController.java",
+                                   "line":  37,
+                                   "code":  "import javax.servlet.http.HttpServletRequest;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\EchoController.java",
+                                   "line":  38,
+                                   "code":  "import javax.servlet.http.HttpServletRequest;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\HealthController.java",
+                                   "line":  18,
+                                   "code":  "import javax.servlet.http.HttpServletRequest;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\ResourceController.java",
+                                   "line":  35,
+                                   "code":  "import javax.servlet.http.HttpServletRequest;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\ResourceController.java",
+                                   "line":  36,
+                                   "code":  "import javax.servlet.http.HttpServletResponse;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\controllers\\TokenController.java",
+                                   "line":  43,
+                                   "code":  "import javax.servlet.http.HttpServletRequest;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\filters\\ServiceRequestFilter.java",
+                                   "line":  20,
+                                   "code":  "import javax.servlet.ServletRequestEvent;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\filters\\ServiceRequestFilter.java",
+                                   "line":  21,
+                                   "code":  "import javax.servlet.ServletRequestListener;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\filters\\ServiceRequestFilter.java",
+                                   "line":  22,
+                                   "code":  "import javax.servlet.annotation.WebListener;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\server\\filters\\ServiceRequestFilter.java",
+                                   "line":  23,
+                                   "code":  "import javax.servlet.http.HttpServletRequest;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\utils\\Utils.java",
+                                   "line":  36,
+                                   "code":  "import javax.servlet.http.Cookie;",
+                                   "change_type":  "import_update"
+                               },
+                               {
+                                   "file":  "E:\\Projects\\java\\java-migration-8-2\\ms-springboot-272-java-8\\src\\main\\java\\io\\fusion\\air\\microservice\\utils\\Utils.java",
+                                   "line":  37,
+                                   "code":  "import javax.servlet.http.HttpServletRequest;",
+                                   "change_type":  "import_update"
+                               }
+                           ]
+}

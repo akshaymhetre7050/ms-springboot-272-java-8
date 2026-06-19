@@ -1,0 +1,80 @@
+﻿[ERROR] COMPILATION ERROR : 
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/reservation/ReservationStateHistoryEntity.java:[1,1] illegal character: '\ufeff'
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/reservation/ReservationStateHistoryEntity.java:[16,9] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/reservation/ReservationStateHistoryEntity.java:[18,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/reservation/ReservationStateHistoryEntity.java:[19,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/reservation/ReservationStateHistoryEntity.java:[20,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/reservation/ReservationStateHistoryEntity.java:[21,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/reservation/ReservationStateHistoryEntity.java:[22,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/reservation/ReservationStateHistoryEntity.java:[23,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/reservation/ReservationStateHistoryEntity.java:[25,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[1,1] illegal character: '\ufeff'
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[16,9] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[18,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[19,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[20,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[21,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[22,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[23,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[24,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[25,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[26,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[27,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[28,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[29,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[30,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[31,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[32,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[33,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[34,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[35,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[37,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[38,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[39,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[41,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java:[42,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/core/springdata/AbstractBaseEntityWithUUID.java:[1,1] illegal character: '\ufeff'
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/core/springdata/AbstractBaseEntityWithUUID.java:[16,9] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/core/springdata/AbstractBaseEntityWithUUID.java:[18,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/core/springdata/AbstractBaseEntityWithUUID.java:[19,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/core/springdata/AbstractBaseEntityWithUUID.java:[20,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/core/springdata/AbstractBaseEntityWithUUID.java:[22,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/core/springdata/AbstractBaseEntityWithUUID.java:[23,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/core/springdata/AbstractBaseEntityWithUUID.java:[24,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/core/springdata/AbstractBaseEntityWithUUID.java:[25,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/core/springdata/AbstractBaseEntityWithUUID.java:[26,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/LogFilter.java:[1,1] illegal character: '\ufeff'
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/LogFilter.java:[16,9] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/LogFilter.java:[18,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/LogFilter.java:[19,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/LogFilter.java:[20,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/LogFilter.java:[21,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/LogFilter.java:[22,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/LogFilter.java:[23,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/LogFilter.java:[24,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/LogFilter.java:[26,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/LogFilter.java:[27,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/LogFilter.java:[28,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/LogFilter.java:[29,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/LogFilter.java:[30,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/LogFilter.java:[32,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/LogFilter.java:[33,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/order/OrderItemEntity.java:[1,1] illegal character: '\ufeff'
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/order/OrderItemEntity.java:[16,9] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/order/OrderItemEntity.java:[18,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/order/OrderItemEntity.java:[20,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/order/OrderItemEntity.java:[21,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/core/mdc/AuditLog.java:[1,1] illegal character: '\ufeff'
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/core/mdc/AuditLog.java:[21,9] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/core/mdc/AuditLog.java:[23,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/core/mdc/AuditLog.java:[24,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/core/mdc/AuditLog.java:[26,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/core/mdc/AuditLog.java:[27,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/domain/entities/core/mdc/AuditLog.java:[29,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/server/config/DatabaseSetup.java:[1,1] illegal character: '\ufeff'
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/server/config/DatabaseSetup.java:[16,9] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/server/config/DatabaseSetup.java:[18,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/server/config/DatabaseSetup.java:[19,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/server/config/DatabaseSetup.java:[20,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/server/config/DatabaseSetup.java:[21,1] class, interface, or enum expected
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/server/config/DatabaseSetup.java:[22,1] class, interface, or enum expected

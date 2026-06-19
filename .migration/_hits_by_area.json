@@ -1,0 +1,162 @@
+﻿[
+    {
+        "Values":  [
+                       "domain"
+                   ],
+        "Count":  45,
+        "Group":  [
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain",
+                      "domain"
+                  ],
+        "Name":  "domain"
+    },
+    {
+        "Values":  [
+                       "adapters"
+                   ],
+        "Count":  37,
+        "Group":  [
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters",
+                      "adapters"
+                  ],
+        "Name":  "adapters"
+    },
+    {
+        "Values":  [
+                       "server"
+                   ],
+        "Count":  14,
+        "Group":  [
+                      "server",
+                      "server",
+                      "server",
+                      "server",
+                      "server",
+                      "server",
+                      "server",
+                      "server",
+                      "server",
+                      "server",
+                      "server",
+                      "server",
+                      "server",
+                      "server"
+                  ],
+        "Name":  "server"
+    },
+    {
+        "Values":  [
+                       "security"
+                   ],
+        "Count":  5,
+        "Group":  [
+                      "security",
+                      "security",
+                      "security",
+                      "security",
+                      "security"
+                  ],
+        "Name":  "security"
+    },
+    {
+        "Values":  [
+                       "ServiceBootStrap.java"
+                   ],
+        "Count":  3,
+        "Group":  [
+                      "ServiceBootStrap.java",
+                      "ServiceBootStrap.java",
+                      "ServiceBootStrap.java"
+                  ],
+        "Name":  "ServiceBootStrap.java"
+    },
+    {
+        "Values":  [
+                       "utils"
+                   ],
+        "Count":  2,
+        "Group":  [
+                      "utils",
+                      "utils"
+                  ],
+        "Name":  "utils"
+    }
+]

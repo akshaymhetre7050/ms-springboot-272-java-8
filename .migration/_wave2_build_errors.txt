@@ -1,0 +1,34 @@
+﻿[ERROR] COMPILATION ERROR : 
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/server/config/DatabaseSetup.java:[117,33] cannot access javax.persistence.EntityManagerFactory
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/server/config/DatabaseSetup.java:[127,63] incompatible types: jakarta.persistence.EntityManagerFactory cannot be converted to javax.persistence.EntityManagerFactory
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/SecurityFilter.java:[58,47] incompatible types: javax.servlet.http.HttpServletRequest cannot be converted to jakarta.servlet.http.HttpServletRequest
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/SecurityFilter.java:[61,37] incompatible types: javax.servlet.http.HttpServletRequest cannot be converted to jakarta.servlet.http.HttpServletRequest
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/ServiceBootStrap.java:[358,53] incompatible types: javax.servlet.MultipartConfigElement cannot be converted to jakarta.servlet.MultipartConfigElement
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/repository/ProductSpecification.java:[42,16] cannot access javax.persistence.criteria.Root
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/repository/ProductSpecification.java:[52,16] cannot access javax.persistence.criteria.CriteriaQuery
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/repository/ProductSpecification.java:[63,16] cannot access javax.persistence.criteria.CriteriaBuilder
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/repository/ProductSpecification.java:[73,22] cannot access javax.persistence.criteria.Predicate
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/repository/ProductSpecification.java:[72,16] incompatible types: incompatible parameter types in lambda expression
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.8.1:compile (default-compile) on project ms-cache-service: Compilation failure: Compilation failure: 
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/server/config/DatabaseSetup.java:[117,33] cannot access javax.persistence.EntityManagerFactory
+[ERROR]   class file for javax.persistence.EntityManagerFactory not found
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/server/config/DatabaseSetup.java:[127,63] incompatible types: jakarta.persistence.EntityManagerFactory cannot be converted to javax.persistence.EntityManagerFactory
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/SecurityFilter.java:[58,47] incompatible types: javax.servlet.http.HttpServletRequest cannot be converted to jakarta.servlet.http.HttpServletRequest
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/filters/SecurityFilter.java:[61,37] incompatible types: javax.servlet.http.HttpServletRequest cannot be converted to jakarta.servlet.http.HttpServletRequest
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/ServiceBootStrap.java:[358,53] incompatible types: javax.servlet.MultipartConfigElement cannot be converted to jakarta.servlet.MultipartConfigElement
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/repository/ProductSpecification.java:[42,16] cannot access javax.persistence.criteria.Root
+[ERROR]   class file for javax.persistence.criteria.Root not found
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/repository/ProductSpecification.java:[52,16] cannot access javax.persistence.criteria.CriteriaQuery
+[ERROR]   class file for javax.persistence.criteria.CriteriaQuery not found
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/repository/ProductSpecification.java:[63,16] cannot access javax.persistence.criteria.CriteriaBuilder
+[ERROR]   class file for javax.persistence.criteria.CriteriaBuilder not found
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/repository/ProductSpecification.java:[73,22] cannot access javax.persistence.criteria.Predicate
+[ERROR]   class file for javax.persistence.criteria.Predicate not found
+[ERROR] /E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8/src/main/java/io/fusion/air/microservice/adapters/repository/ProductSpecification.java:[72,16] incompatible types: incompatible parameter types in lambda expression
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

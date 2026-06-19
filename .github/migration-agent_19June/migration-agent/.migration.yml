@@ -1,0 +1,391 @@
+# .migration.yml — Version Debt Remediation Agent Configuration
+# Language-agnostic config template. Comment/uncomment blocks for your stack.
+# Place this file at the root of the repository you are migrating.
+# All paths are relative to the repository root unless noted.
+# Reference environment variables as ${VAR_NAME} — never put secrets inline.
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 0. PRE-MIGRATION ANALYSIS
+#    Runs BEFORE any code is changed. Mandatory for repos > 50,000 LOC.
+#    Produces MIGRATOR-AGENT-REPORT.md covering all 8 analysis dimensions.
+# ─────────────────────────────────────────────────────────────────────────────
+pre_migration_analysis:
+  enabled: true                           # Set false to skip (not recommended for large repos)
+  auto_trigger_above_loc: 50000           # Auto-enable if discovery finds > this LOC
+
+  modules:
+    loc_analysis: true                    # Skill 10: LOC inventory, dead code, migration density
+    architecture_analysis: true           # Skill 11: Structural + design pattern detection
+    phase_planning: true                  # Skill 12: Dependency-ordered bundle/phase plan
+    token_cost_estimation: true           # Skill 13: Token budget and USD cost forecast
+    test_coverage_analysis: true          # Skill 14: Coverage map, gaps, pre-migration test plan
+    code_documentation: true             # Skill 15: Module/class/integration documentation
+    restructuring_recommendations: true   # Skill 16: Pattern-based refactor recommendations
+    # report is always generated (Skill 17) when any module is enabled
+
+  phase_planning:
+    max_loc_per_phase: 100000             # Split phases if a module group exceeds this
+    max_files_per_phase: 500             # Split phases if a module group exceeds this
+    respect_module_boundaries: true       # Never split a module across two phases
+
+  token_cost_estimation:
+    model: claude-sonnet-4-6
+    # Verify current pricing at https://www.anthropic.com/pricing before setting budgets
+    budget_alert_usd: 100.00             # Warn (but don't stop) if estimate exceeds this
+    budget_hard_limit_usd: 0             # 0 = no hard stop; set a value to block if exceeded
+
+  test_coverage:
+    fail_if_critical_uncovered: false     # true = block migration until critical files covered
+    critical_coverage_threshold: 0.70    # Files below this with P2+ complexity are flagged
+    critical_file_patterns:
+      - "**/*Service.java"
+      - "**/*Repository.java"
+      - "**/*Controller.java"
+      - "**/*Processor.java"
+      # .NET: - "**/*Service.cs"  - "**/*Repository.cs"  - "**/*Controller.cs"
+      # Python: - "**/*service.py"  - "**/*repository.py"  - "**/*views.py"
+
+  report:
+    output_path: ".migration/pre-analysis/"
+    formats: [markdown]                   # markdown | pdf (requires pdf skill)
+    readiness_gate: true                  # Require user confirmation before proceeding
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 1. MIGRATION TARGET
+# ─────────────────────────────────────────────────────────────────────────────
+migration:
+  name: "Java 8 → Java 21 + Spring Boot 2.7 → 3.2"
+  id: "java8-java21-springboot3-phase1"
+  description: >
+    Phase 1: migrate core-api and payments-service modules.
+    Target: Java 21 LTS, Spring Boot 3.2, Hibernate 6, JUnit 5.
+
+  # ── Java ──────────────────────────────────────────────────────────────────
+  source_runtime:
+    language: java                        # java | dotnet | python | php | perl | node
+    version: "8"
+  target_runtime:
+    language: java
+    version: "21"
+  frameworks:
+    - from: "spring-boot:2.7"
+      to:   "spring-boot:3.2"
+    - from: "hibernate:5"
+      to:   "hibernate:6"
+    - from: "junit:4"
+      to:   "junit:5"
+
+  # ── .NET (uncomment to use instead) ───────────────────────────────────────
+  # source_runtime:
+  #   language: dotnet
+  #   version: "net472"
+  # target_runtime:
+  #   language: dotnet
+  #   version: "net8.0"
+  # frameworks:
+  #   - from: "EntityFramework:6"
+  #     to:   "EntityFrameworkCore:8"
+
+  # ── Python (uncomment to use instead) ─────────────────────────────────────
+  # source_runtime:
+  #   language: python
+  #   version: "3.8"
+  # target_runtime:
+  #   language: python
+  #   version: "3.12"
+  # frameworks:
+  #   - from: "django:3.2"
+  #     to:   "django:5.0"
+
+  # ── PHP (uncomment to use instead) ────────────────────────────────────────
+  # source_runtime:
+  #   language: php
+  #   version: "7.4"
+  # target_runtime:
+  #   language: php
+  #   version: "8.2"
+  # frameworks:
+  #   - from: "laravel:9"
+  #     to:   "laravel:11"
+
+  # ── Node / Frontend (uncomment to use instead) ────────────────────────────
+  # source_runtime:
+  #   language: node
+  #   version: "16"
+  # target_runtime:
+  #   language: node
+  #   version: "20"
+  # frameworks:
+  #   - from: "react:17"
+  #     to:   "react:18"
+  #   - from: "webpack:4"
+  #     to:   "vite:5"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 2. SCOPE
+# ─────────────────────────────────────────────────────────────────────────────
+scope:
+  include:
+    - "src/**/*.java"
+    - "pom.xml"
+    - "**/build.gradle"
+    - "**/build.gradle.kts"
+    # For .NET:  - "**/*.cs"  - "**/*.csproj"
+    # For Python: - "**/*.py"  - "requirements.txt"  - "pyproject.toml"
+    # For PHP:   - "**/*.php"  - "composer.json"
+    # For Node:  - "src/**/*.ts"  - "src/**/*.tsx"  - "package.json"
+
+  exclude:
+    - "**/generated/**"
+    - "**/vendor/**"
+    - "**/node_modules/**"
+    - "**/.git/**"
+    - "**/target/**"           # Maven build output
+    - "**/build/**"            # Gradle build output
+    - "**/dist/**"             # Frontend build output
+    - "**/__pycache__/**"      # Python bytecode
+
+  modules:
+    include:
+      - "core-api"
+      - "payments-service"
+    exclude:
+      - "legacy-reporting"     # Out of scope for this run
+
+  max_file_size_kb: 500
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 3. ANALYSIS SETTINGS
+# ─────────────────────────────────────────────────────────────────────────────
+analysis:
+  depth: full                             # quick | full | deep
+  call_graph: true
+  test_impact_analysis: true
+  dependency_resolution: true
+  third_party_api_check: true
+  security_advisory_check: true
+  detect_reflection_usage: true
+  detect_serialization: true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 4. ROUTING — AGENTIC vs ASSISTED
+# ─────────────────────────────────────────────────────────────────────────────
+routing:
+  default_mode: assisted
+
+  agentic:
+    enabled: true
+    confidence_threshold: 0.92
+    max_files_per_commit: 15
+    require_test_coverage: true
+    test_coverage_minimum: 0.70
+
+    allowed_change_types:
+      - api_rename
+      - import_update
+      - annotation_change
+      - deprecated_replacement
+      - pom_version_bump
+      - compiler_flag_update
+      # Add for PHP: - function_replacement
+      # Add for Python: - print_statement | dict_method_update
+
+    blocked_change_types:
+      - architectural_restructure
+      - security_critical
+      - data_model_change
+      - third_party_client_rewrite
+
+  assisted:
+    enabled: true
+    batch_similar_changes: true
+    max_review_batch_size: 40
+    require_explanation: true
+    show_confidence_score: true
+    allow_partial_approval: true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 5. KNOWLEDGE BASE
+# ─────────────────────────────────────────────────────────────────────────────
+knowledge:
+  custom_guides:
+    - path: ".migration/guides/"         # Add any internal guides here
+  custom_patterns:
+    - path: ".migration/patterns/"
+  breaking_changes_db: default
+  learn_from_history: true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 6. VERIFICATION
+# ─────────────────────────────────────────────────────────────────────────────
+verification:
+  build:
+    # ── Java / Maven ──────────────────────────────────────────────────────
+    command: "mvn clean compile -q -pl {affected_modules}"
+    # ── Java / Gradle ─────────────────────────────────────────────────────
+    # command: "./gradlew :module:compileJava --quiet"
+    # ── .NET ──────────────────────────────────────────────────────────────
+    # command: "dotnet build --configuration Release --no-incremental"
+    # ── Python ────────────────────────────────────────────────────────────
+    # command: "python -m py_compile {changed_files}"
+    # ── PHP ───────────────────────────────────────────────────────────────
+    # command: "php -l {changed_files}"
+    # ── Node / TypeScript ─────────────────────────────────────────────────
+    # command: "npx tsc --noEmit && npm run build"
+    timeout_seconds: 300
+    working_directory: "."
+    on_failure: escalate_to_assisted
+
+  test:
+    # ── Java / Maven ──────────────────────────────────────────────────────
+    command: "mvn test -pl {affected_modules} -Dsurefire.failIfNoSpecifiedTests=false"
+    # ── Java / Gradle ─────────────────────────────────────────────────────
+    # command: "./gradlew :module:test"
+    # ── .NET ──────────────────────────────────────────────────────────────
+    # command: "dotnet test --no-build --filter Category!=Integration"
+    # ── Python ────────────────────────────────────────────────────────────
+    # command: "pytest tests/ -x --tb=short"
+    # ── PHP ───────────────────────────────────────────────────────────────
+    # command: "./vendor/bin/phpunit --testdox"
+    # ── Node ──────────────────────────────────────────────────────────────
+    # command: "npm test -- --passWithNoTests"
+    timeout_seconds: 600
+    run_on: agentic_only
+    on_failure: escalate_to_assisted
+    skip_test_patterns:
+      - "**/*IntegrationTest.java"
+
+  sandbox:
+    enabled: true
+    type: docker
+    # ── Java ──────────────────────────────────────────────────────────────
+    image: "eclipse-temurin:21-jdk"
+    # ── .NET ──────────────────────────────────────────────────────────────
+    # image: "mcr.microsoft.com/dotnet/sdk:8.0"
+    # ── Python ────────────────────────────────────────────────────────────
+    # image: "python:3.12-slim"
+    # ── PHP ───────────────────────────────────────────────────────────────
+    # image: "php:8.2-cli"
+    # ── Node ──────────────────────────────────────────────────────────────
+    # image: "node:20-alpine"
+    mount_cache: true
+    network: none
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 7. SAFETY CONTROLS
+# ─────────────────────────────────────────────────────────────────────────────
+safety:
+  dry_run: false
+  max_files_changed_per_run: 200
+  max_modules_per_run: 5
+
+  blocked_paths:
+    - "src/main/resources/application*.yml"
+    - "src/main/resources/application*.properties"
+    - "**/SecurityConfig.java"
+    - "Dockerfile*"
+    - ".github/**"
+    - "infrastructure/**"
+    - "terraform/**"
+    - ".env*"
+    # For .NET:  - "appsettings*.json"  - "web.config"
+    # For Python: - "settings*.py"  - ".env*"
+    # For PHP:   - ".env*"  - "config/app.php"
+    # For Node:  - ".env*"  - "config/**"
+
+  require_human_approval_for:
+    - files_matching: "**/*Security*.java"
+    - files_matching: "**/*Auth*.java"
+    - files_matching: "**/*Crypto*.java"
+    - files_matching: "**/*Password*.java"
+    - dependency_changes: true
+    - new_dependencies: true
+
+  rollback:
+    enabled: true
+    strategy: git_revert
+    auto_rollback_on_test_failure: true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 8. OUTPUT
+# ─────────────────────────────────────────────────────────────────────────────
+output:
+  branch:
+    naming: "migration/{target_version}/{module}/{timestamp}"
+    base_branch: main
+    auto_create: true
+    push_on_completion: true
+
+  pull_request:
+    auto_create: true
+    title_template: "chore({module}): migrate to {target_version} [{change_count} changes]"
+    include_migration_report: true
+    draft: true
+    labels:
+      - migration
+      - tech-debt
+      - automated
+    reviewers:
+      teams:
+        - platform-engineers
+
+  report:
+    formats:
+      - markdown
+    output_path: ".migration/reports/{id}/"
+    sections:
+      - executive_summary
+      - files_changed
+      - breaking_changes_resolved
+      - automated_changes
+      - manual_action_required
+      - test_coverage_delta
+      - dependency_updates
+      - rollback_instructions
+      - audit_trail
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 9. NOTIFICATIONS
+# ─────────────────────────────────────────────────────────────────────────────
+notifications:
+  on_scan_complete:
+    - channel: slack
+      webhook: "${SLACK_MIGRATION_WEBHOOK}"
+  on_review_required:
+    - channel: slack
+      webhook: "${SLACK_MIGRATION_WEBHOOK}"
+    - channel: email
+      recipients:
+        - "${PLATFORM_TEAM_EMAIL}"
+  on_failure:
+    - channel: slack
+      webhook: "${SLACK_ALERTS_WEBHOOK}"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 10. SCHEDULING
+# ─────────────────────────────────────────────────────────────────────────────
+schedule:
+  eol_scan:
+    enabled: true
+    cron: "0 8 * * 1"
+    notify_days_before_eol: [180, 90, 30, 14, 7]
+  full_migration_run:
+    manual_only: true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 11. AGENT BEHAVIOUR
+# ─────────────────────────────────────────────────────────────────────────────
+agent:
+  model: claude-sonnet-4-6
+  reasoning_depth: thorough              # fast | thorough | exhaustive
+  explanation_style: concise             # concise | detailed | diff-only
+  max_retries_on_build_failure: 3
+  multi_pass: true
+  annotate_changes: true
+  preserve_code_style: true
+  add_todo_for_manual: true
+  commit_message_template: >
+    chore(migration): {change_type} in {file}
+    
+    Migration: {migration_id} | Confidence: {confidence_score}
+    Auto-applied by version-debt agent. PR: {pr_url}

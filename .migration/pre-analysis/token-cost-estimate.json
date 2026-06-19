@@ -1,0 +1,68 @@
+{
+  "model": "claude-sonnet-4-6",
+  "pricing": {
+    "note": "Verify current pricing at https://www.anthropic.com/pricing",
+    "input_per_mtok_usd": 3.0,
+    "output_per_mtok_usd": 15.0
+  },
+  "totals": {
+    "input_tokens_estimate": 950000,
+    "output_tokens_estimate": 190000,
+    "input_cost_usd_estimate": 2.85,
+    "output_cost_usd_estimate": 2.85,
+    "total_cost_usd_low": 3.6,
+    "total_cost_usd_expected": 5.7,
+    "total_cost_usd_high": 8.5,
+    "confidence": "medium"
+  },
+  "by_phase": [
+    {
+      "phase": 1,
+      "name": "Security and Namespace Foundations",
+      "files": 42,
+      "input_tokens": 360000,
+      "output_tokens": 82000,
+      "cost_usd_expected": 2.31
+    },
+    {
+      "phase": 2,
+      "name": "Domain and Adapter Bulk Migration",
+      "files": 124,
+      "input_tokens": 460000,
+      "output_tokens": 92000,
+      "cost_usd_expected": 2.76
+    },
+    {
+      "phase": 3,
+      "name": "Verification and Test Modernization",
+      "files": 64,
+      "input_tokens": 130000,
+      "output_tokens": 16000,
+      "cost_usd_expected": 0.63
+    }
+  ],
+  "by_activity": {
+    "discovery": { "input_tokens": 210000, "output_tokens": 20000, "cost_usd": 0.93 },
+    "transformation": { "input_tokens": 540000, "output_tokens": 126000, "cost_usd": 3.51 },
+    "review_assisted": { "input_tokens": 140000, "output_tokens": 36000, "cost_usd": 0.96 },
+    "validation": { "input_tokens": 60000, "output_tokens": 8000, "cost_usd": 0.3 }
+  },
+  "budget_status": {
+    "alert_threshold_usd": 100.0,
+    "hard_limit_usd": 0,
+    "status": "WITHIN_THRESHOLD",
+    "message": "Expected cost $5.7 is below configured alert threshold."
+  },
+  "cost_reduction_strategies": [
+    {
+      "strategy": "Limit assisted explanations to changed hunks only",
+      "estimated_saving_pct": 8,
+      "tradeoff": "Less narrative context per review"
+    },
+    {
+      "strategy": "Disable multi-pass for P2 files",
+      "estimated_saving_pct": 10,
+      "tradeoff": "Slightly lower cascade-detection confidence"
+    }
+  ]
+}

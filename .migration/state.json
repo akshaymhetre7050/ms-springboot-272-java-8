@@ -1,0 +1,48 @@
+{
+  "session_id": "bfdba049-e1dd-42ca-95ef-8a00633d998f",
+  "migration_id": "java8-java21-springboot3-phase1",
+  "started_at": "2026-06-19T15:33:56.7822789+05:30",
+  "repo_path": "E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8",
+  "config_path": ".github/migration-agent_19June/migration-agent/.migration.yml",
+  "language": "java",
+  "framework_adapter": "lang/JAVA.md",
+  "phases": {
+    "discovery": {
+      "status": "complete",
+      "output": ".migration/discovery.json"
+    },
+    "pre_migration_analysis": {
+      "status": "complete",
+      "output": ".migration/pre-analysis/MIGRATOR-AGENT-REPORT.md",
+      "gate": "awaiting_user_continue"
+    },
+    "impact_assessment": {
+      "status": "complete",
+      "output": ".migration/impact.json"
+    },
+    "routing": {
+      "status": "complete",
+      "output": ".migration/work-queues.json"
+    },
+    "transformation": {
+      "status": "complete",
+      "output": ".migration/change-manifest-wave2.json",
+      "files_done": 50,
+      "files_total": 54
+    },
+    "validation": {
+      "status": "complete",
+      "output": ".migration/validation-report.json",
+      "result": "pass"
+    },
+    "review": {
+      "status": "complete",
+      "decision": "APPROVE_ALL",
+      "output": ".migration/review-report.json"
+    },
+    "reporting": {
+      "status": "complete",
+      "output": ".migration/reports/java8-java21-springboot3-phase1/"
+    }
+  }
+}

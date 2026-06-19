@@ -1,0 +1,15 @@
+﻿{
+    "session_id": "bfdba049-e1dd-42ca-95ef-8a00633d998f",
+    "generated_at": "2026-06-19",
+    "build": {
+        "command": "mvn -q -DskipTests clean compile",
+        "status": "PASS",
+        "log": ".migration/_wave2_build.log"
+    },
+    "tests": {
+        "command": "mvn -q test -Dsurefire.failIfNoSpecifiedTests=false",
+        "status": "PASS",
+        "log": ".migration/_validation_test.log"
+    },
+    "on_failure": "escalate_to_assisted"
+}

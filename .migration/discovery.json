@@ -1,0 +1,132 @@
+{
+  "session_id": "bfdba049-e1dd-42ca-95ef-8a00633d998f",
+  "timestamp": "2026-06-19T15:33:56.7822789+05:30",
+  "repo": {
+    "path": "E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8",
+    "language": "java",
+    "detected_source_version": "1.8",
+    "detected_target_version": "21",
+    "total_source_files": 230,
+    "total_lines_of_code": 26436,
+    "build_tool": "maven",
+    "test_framework": "junit4",
+    "git": {
+      "present": true,
+      "commit_count": 120,
+      "last_commit": "2024-05-02T13:29:22+05:30",
+      "contributors": 1
+    }
+  },
+  "dependencies": [
+    {
+      "name": "spring-boot",
+      "current_version": "2.7.2",
+      "target_version": "3.2.x",
+      "compatibility": "breaking",
+      "notes": "javax.* to jakarta.* migration required"
+    },
+    {
+      "name": "spring-security",
+      "current_version": "5.7.2",
+      "target_version": "6.x",
+      "compatibility": "breaking",
+      "notes": "WebSecurityConfigurerAdapter removed"
+    },
+    {
+      "name": "hibernate",
+      "current_version": "5.x (via Spring Boot 2.7 line)",
+      "target_version": "6.x",
+      "compatibility": "breaking",
+      "notes": "Criteria and query API adjustments expected"
+    },
+    {
+      "name": "javax.validation:validation-api",
+      "current_version": "2.0.1.Final",
+      "target_version": "jakarta.validation API",
+      "compatibility": "breaking",
+      "notes": "namespace move"
+    }
+  ],
+  "dependency_summary": {
+    "direct_dependencies": 49,
+    "transitive_dependencies": null,
+    "notes": "Transitive count not materialized in this execution"
+  },
+  "api_usages": [
+    {
+      "api": "javax.annotation.PostConstruct",
+      "replacement": "jakarta.annotation.PostConstruct",
+      "file": "src/main/java/io/fusion/air/microservice/ServiceBootStrap.java",
+      "line": 18,
+      "change_type": "import_update",
+      "risk": "low"
+    },
+    {
+      "api": "javax.servlet.http.HttpServletRequest",
+      "replacement": "jakarta.servlet.http.HttpServletRequest",
+      "file": "src/main/java/io/fusion/air/microservice/adapters/controllers/ProductControllerImpl.java",
+      "line": 45,
+      "change_type": "import_update",
+      "risk": "medium"
+    },
+    {
+      "api": "javax.persistence.*",
+      "replacement": "jakarta.persistence.*",
+      "file": "src/main/java/io/fusion/air/microservice/domain/entities/order/OrderEntity.java",
+      "line": 23,
+      "change_type": "import_update",
+      "risk": "high"
+    },
+    {
+      "api": "WebSecurityConfigurerAdapter",
+      "replacement": "SecurityFilterChain + WebSecurityCustomizer beans",
+      "file": "src/main/java/io/fusion/air/microservice/adapters/security/WebSecurityConfiguration.java",
+      "line": 45,
+      "change_type": "architectural_change",
+      "risk": "critical"
+    },
+    {
+      "api": "javax.validation.Valid",
+      "replacement": "jakarta.validation.Valid",
+      "file": "src/main/java/io/fusion/air/microservice/adapters/controllers/OrderControllerImpl.java",
+      "line": 38,
+      "change_type": "annotation_change",
+      "risk": "medium"
+    }
+  ],
+  "call_graph_hotspots": [
+    {
+      "file": "src/main/java/io/fusion/air/microservice/adapters/security/WebSecurityConfiguration.java",
+      "issue_hits": 6,
+      "note": "Security migration hotspot"
+    },
+    {
+      "file": "src/main/java/io/fusion/air/microservice/domain/models/order/Product.java",
+      "issue_hits": 5,
+      "note": "Validation + model migration hotspot"
+    },
+    {
+      "file": "src/main/java/io/fusion/air/microservice/domain/entities/order/ProductEntity.java",
+      "issue_hits": 5,
+      "note": "Entity javax to jakarta hotspot"
+    }
+  ],
+  "coverage_map": {
+    "files_with_issues": 73,
+    "covered": 1,
+    "uncovered": 72,
+    "method": "structural file matching + import scanning"
+  },
+  "baseline_build": {
+    "command_executed": "mvn -q -DskipTests clean compile",
+    "status": "pass",
+    "notes": "Command produced no error output"
+  },
+  "risk_summary": {
+    "critical": 2,
+    "high": 24,
+    "medium": 36,
+    "low": 30,
+    "informational": 14
+  }
+}

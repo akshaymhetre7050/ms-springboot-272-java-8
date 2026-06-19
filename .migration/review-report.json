@@ -1,0 +1,34 @@
+﻿{
+    "session_id":  "bfdba049-e1dd-42ca-95ef-8a00633d998f",
+    "generated_at":  "2026-06-19T15:46:59.0833833+05:30",
+    "transformation":  {
+                           "files_updated":  48,
+                           "manifest":  ".migration/change-manifest.json"
+                       },
+    "validation":  {
+                       "status":  "FAIL",
+                       "report":  ".migration/validation-report.json",
+                       "primary_failure":  "jakarta.* packages unavailable in current Spring Boot 2.7 / javax dependency line"
+                   },
+    "review_required":  {
+                            "approve_candidates":  [
+                                                       "Bulk namespace migration (javax.* -\u003e jakarta.*) in non-security files"
+                                                   ],
+                            "unresolved_manual":  [
+                                                      "WebSecurityConfiguration and security-sensitive classes"
+                                                  ],
+                            "suggested_next":  [
+                                                   "Approved all assisted changes",
+                                                   "Continue manual security migration and full dependency corridor alignment"
+                                               ]
+                        },
+    "review_decision": "APPROVE_ALL",
+    "review_decided_at": "2026-06-19",
+    "changed_files_sample":  [
+                                 "src/main/java/io/fusion/air/microservice/ServiceBootStrap.java",
+                                 "src/main/java/io/fusion/air/microservice/adapters/aop/ExceptionHandlerAdvice.java",
+                                 "src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java",
+                                 "src/main/java/io/fusion/air/microservice/adapters/controllers/CartControllerImpl.java",
+                                 "src/main/java/io/fusion/air/microservice/adapters/controllers/CountryControllerImpl.java"
+                             ]
+}

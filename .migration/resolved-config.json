@@ -1,0 +1,53 @@
+{
+  "session_id": "bfdba049-e1dd-42ca-95ef-8a00633d998f",
+  "migration": {
+    "name": "Java 8 \u2192 Java 21 + Spring Boot 2.7 \u2192 3.2",
+    "id": "java8-java21-springboot3-phase1",
+    "source_runtime": {
+      "language": "java",
+      "version": "8"
+    },
+    "target_runtime": {
+      "language": "java",
+      "version": "21"
+    },
+    "frameworks": [
+      { "from": "spring-boot:2.7", "to": "spring-boot:3.2" },
+      { "from": "hibernate:5", "to": "hibernate:6" },
+      { "from": "junit:4", "to": "junit:5" }
+    ]
+  },
+  "config": {
+    "config_path": ".github/migration-agent_19June/migration-agent/.migration.yml",
+    "dry_run": false,
+    "routing": {
+      "default_mode": "assisted",
+      "agentic_enabled": true,
+      "assisted_enabled": true,
+      "confidence_threshold": 0.92
+    },
+    "verification": {
+      "build_command": "mvn clean compile -q -pl {affected_modules}",
+      "test_command": "mvn test -pl {affected_modules} -Dsurefire.failIfNoSpecifiedTests=false"
+    }
+  },
+  "detection": {
+    "language": "java",
+    "framework_adapter": ".github/migration-agent_19June/migration-agent/lang/JAVA.md",
+    "repo_path": "E:/Projects/java/java-migration-8-2/ms-springboot-272-java-8",
+    "repo_stats": {
+      "total_files": 1103,
+      "total_size_bytes": 29909502,
+      "source_java_files": 231,
+      "source_loc": 26436,
+      "test_files": 1,
+      "build_tool": "maven"
+    }
+  },
+  "notes": [
+    "Config modules include core-api/payments-service, but repository appears to be single-module ms-cache-service.",
+    "Spring Boot version detected from pom property spring.boot.version=2.7.2.",
+    "Java version detected as 1.8 in pom properties."
+  ],
+  "generated_at": "2026-06-19T15:33:56.7822789+05:30"
+}

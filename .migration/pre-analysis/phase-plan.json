@@ -1,0 +1,114 @@
+{
+  "total_phases": 3,
+  "total_files": 230,
+  "total_loc_to_migrate": 106,
+  "estimated_calendar_weeks": 2,
+  "phases": [
+    {
+      "phase_id": 1,
+      "name": "Security and Namespace Foundations",
+      "description": "Handle mandatory blockers: security config rewrite and core javax to jakarta imports",
+      "modules": [
+        "adapters/security",
+        "domain/entities",
+        "server/filters"
+      ],
+      "files": 42,
+      "loc_to_migrate": 49,
+      "complexity_distribution": {
+        "P0": 2,
+        "P1": 12,
+        "P2": 22,
+        "P3": 6,
+        "P4": 0
+      },
+      "agentic_eligible_pct": 62,
+      "estimated_days": 3,
+      "entry_criteria": [
+        "Baseline build passes",
+        "Security review owner assigned"
+      ],
+      "exit_criteria": [
+        "Security config compiles on Spring Security 6 style",
+        "Critical javax servlet and validation imports migrated"
+      ],
+      "prerequisites": [],
+      "blocked_by": [],
+      "blocks": [2, 3],
+      "risk_level": "high",
+      "rollback_strategy": "git_revert phase-1 branch"
+    },
+    {
+      "phase_id": 2,
+      "name": "Domain and Adapter Bulk Migration",
+      "description": "Apply bulk import/annotation migrations for domain and adapter layers",
+      "modules": [
+        "domain",
+        "adapters",
+        "server/controllers"
+      ],
+      "files": 124,
+      "loc_to_migrate": 44,
+      "complexity_distribution": {
+        "P0": 0,
+        "P1": 9,
+        "P2": 25,
+        "P3": 10,
+        "P4": 0
+      },
+      "agentic_eligible_pct": 84,
+      "estimated_days": 4,
+      "entry_criteria": [
+        "Phase 1 complete"
+      ],
+      "exit_criteria": [
+        "All javax entity/validation imports migrated",
+        "Compile success and focused smoke tests"
+      ],
+      "prerequisites": [1],
+      "blocked_by": [1],
+      "blocks": [3],
+      "risk_level": "medium"
+    },
+    {
+      "phase_id": 3,
+      "name": "Verification and Test Modernization",
+      "description": "Finalize migration with validation, JUnit5 alignment and report closure",
+      "modules": [
+        "src/test/java",
+        "pom.xml",
+        "build configuration"
+      ],
+      "files": 64,
+      "loc_to_migrate": 13,
+      "complexity_distribution": {
+        "P0": 0,
+        "P1": 3,
+        "P2": 8,
+        "P3": 2,
+        "P4": 0
+      },
+      "agentic_eligible_pct": 88,
+      "estimated_days": 2,
+      "entry_criteria": [
+        "Phase 2 complete"
+      ],
+      "exit_criteria": [
+        "Build/test validation complete",
+        "Migration report generated"
+      ],
+      "prerequisites": [1, 2],
+      "blocked_by": [2],
+      "blocks": [],
+      "risk_level": "low"
+    }
+  ],
+  "architectural_prerequisites": [
+    {
+      "action": "Replace WebSecurityConfigurerAdapter with SecurityFilterChain",
+      "required_before_phase": 1,
+      "effort_days": 1,
+      "reason": "Compilation blocker for Spring Boot 3/Spring Security 6"
+    }
+  ]
+}
