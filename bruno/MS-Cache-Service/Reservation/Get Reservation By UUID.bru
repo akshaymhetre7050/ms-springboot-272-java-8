@@ -1,0 +1,19 @@
+meta {
+  name: Get Reservation By UUID
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}{{apiPath}}/reservation/uuid/{{reservationUuid}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+vars:pre-request {
+  reservationUuid: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+}

@@ -36,7 +36,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.annotation.RequestScope;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -87,10 +87,12 @@ public class CartControllerImpl extends AbstractController {
 	@GetMapping("/all")
 	@ResponseBody
 	public ResponseEntity<StandardResponse> fetchCarts() throws Exception {
+		log.info("[ENTER] fetchCarts() - Fetching all cart items");
 		log.debug("|"+name()+"|Request to Get Cart For the Customers ");
 		List<CartEntity> cart = cartService.findAll();
 		StandardResponse stdResponse = createSuccessResponse("Cart Retrieved. Items =  "+cart.size());
 		stdResponse.setPayload(cart);
+		log.info("[EXIT] fetchCarts() - Retrieved {} cart items", cart.size());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -111,10 +113,12 @@ public class CartControllerImpl extends AbstractController {
 	@GetMapping("/customer/{customerId}")
 	@ResponseBody
 	public ResponseEntity<StandardResponse> fetchCart(@PathVariable("customerId") String customerId) throws Exception {
+		log.info("[ENTER] fetchCart() - Fetching cart for customer: {}", customerId);
 		log.debug("|"+name()+"|Request to Get Cart For the Customer "+customerId);
 		List<CartEntity> cart = cartService.findByCustomerId(customerId);
 		StandardResponse stdResponse = createSuccessResponse("Cart Retrieved. Items =  "+cart.size());
 		stdResponse.setPayload(cart);
+		log.info("[EXIT] fetchCart() - Retrieved {} cart items for customer: {}", cart.size(), customerId);
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -138,10 +142,12 @@ public class CartControllerImpl extends AbstractController {
 	@ResponseBody
 	public ResponseEntity<StandardResponse> fetchCartForItems(@PathVariable("customerId") String customerId,
 															  @PathVariable("price") BigDecimal price) throws Exception {
+		log.info("[ENTER] fetchCartForItems() - Fetching cart items for customer: {}, price >= {}", customerId, price);
 		log.debug("|"+name()+"|Request to Get Cart For the Customer "+customerId);
 		List<CartEntity> cart = cartService.fetchProductsByPriceGreaterThan(customerId, price);
 		StandardResponse stdResponse = createSuccessResponse("Cart Retrieved. Items =  "+cart.size());
 		stdResponse.setPayload(cart);
+		log.info("[EXIT] fetchCartForItems() - Retrieved {} cart items for customer: {} with price >= {}", cart.size(), customerId, price);
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -159,10 +165,12 @@ public class CartControllerImpl extends AbstractController {
 	})
 	@PostMapping("/add")
 	public ResponseEntity<StandardResponse> addToCart(@Valid @RequestBody Cart _cart) {
+		log.info("[ENTER] addToCart() - Adding item to cart: product={}, customer={}", _cart.getProductName(), _cart.getCustomerId());
 		log.debug("|"+name()+"|Request to Add Cart Item... "+_cart.getProductName());
 		CartEntity cartItem = cartService.save(_cart);
 		StandardResponse stdResponse = createSuccessResponse("Cart Item Added!");
 		stdResponse.setPayload(cartItem);
+		log.info("[EXIT] addToCart() - Cart item added successfully for customer: {}", _cart.getCustomerId());
 		return ResponseEntity.ok(stdResponse);
 	}
 

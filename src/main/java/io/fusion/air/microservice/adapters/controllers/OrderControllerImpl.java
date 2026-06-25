@@ -35,7 +35,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.annotation.RequestScope;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 
 import static java.lang.invoke.MethodHandles.lookup;
@@ -85,10 +85,12 @@ public class OrderControllerImpl extends AbstractController {
 	@GetMapping("/all")
 	@ResponseBody
 	public ResponseEntity<StandardResponse> fetchAllOrders() throws Exception {
+		log.info("[ENTER] fetchAllOrders() - Fetching all orders");
 		log.debug("|"+name()+"|Request to Get Order For the Customers ");
 		List<OrderEntity> orders = orderService.findAll();
 		StandardResponse stdResponse = createSuccessResponse("Order Retrieved. Orders =  "+orders.size());
 		stdResponse.setPayload(orders);
+		log.info("[EXIT] fetchAllOrders() - Retrieved {} orders", orders.size());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -109,10 +111,12 @@ public class OrderControllerImpl extends AbstractController {
 	@GetMapping("/customer/{customerId}")
 	@ResponseBody
 	public ResponseEntity<StandardResponse> fetchOrder(@PathVariable("customerId") String customerId) throws Exception {
+		log.info("[ENTER] fetchOrder() - Fetching orders for customer: {}", customerId);
 		log.debug("|"+name()+"|Request to Get Order For the Customer "+customerId);
 		List<OrderEntity> orders = orderService.findByCustomerId(customerId);
 		StandardResponse stdResponse = createSuccessResponse("Order Retrieved. Orders =  "+orders.size());
 		stdResponse.setPayload(orders);
+		log.info("[EXIT] fetchOrder() - Retrieved {} orders for customer: {}", orders.size(), customerId);
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -130,10 +134,12 @@ public class OrderControllerImpl extends AbstractController {
 	})
 	@PostMapping("/save")
 	public ResponseEntity<StandardResponse> saveOrder(@Valid @RequestBody OrderEntity _order) {
+		log.info("[ENTER] saveOrder() - Saving order for customer: {}", _order.getCustomerId());
 		log.debug("|"+name()+"|Request to Save Order ... "+_order);
 		OrderEntity order = orderService.save(_order);
 		StandardResponse stdResponse = createSuccessResponse("Order Saved!");
 		stdResponse.setPayload(order);
+		log.info("[EXIT] saveOrder() - Order saved successfully with ID: {}", order.getOrderId());
 		return ResponseEntity.ok(stdResponse);
 	}
 

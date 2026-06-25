@@ -71,7 +71,10 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional(readOnly = true)
     public List<OrderEntity> findAll() {
-        return (List<OrderEntity>) orderRepository.findAll();
+        log.info("[ENTER] findAll() - Fetching all orders");
+        List<OrderEntity> orders = (List<OrderEntity>) orderRepository.findAll();
+        log.info("[EXIT] findAll() - Retrieved {} orders", orders.size());
+        return orders;
     }
 
     /**
@@ -83,7 +86,10 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional(readOnly = true)
     public List<OrderEntity> findByCustomerId(String customerId) {
-        return orderRepository.findByCustomerId(customerId);
+        log.info("[ENTER] findByCustomerId() - Fetching orders for customer: {}", customerId);
+        List<OrderEntity> orders = orderRepository.findByCustomerId(customerId);
+        log.info("[EXIT] findByCustomerId() - Retrieved {} orders for customer: {}", orders.size(), customerId);
+        return orders;
     }
 
     /**
@@ -96,10 +102,13 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional(readOnly = true)
     public Optional<OrderEntity> findById(String customerId, String orderId) {
+        log.info("[ENTER] findById() - Fetching order for customer: {}, orderId: {}", customerId, orderId);
         Optional<OrderEntity> o = orderRepository.findByCustomerIdAndOrderId(customerId, Utils.getUUID(orderId));
         if(o.isPresent()) {
+            log.info("[EXIT] findById() - Order found for orderId: {}", orderId);
             return o;
         }
+        log.warn("[EXIT] findById() - Order not found for orderId: {}", orderId);
         throw new DataNotFoundException("Order Not Found for OrderId="+orderId);
     }
 
@@ -113,10 +122,13 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional(readOnly = true)
     public Optional<OrderEntity> findById(String customerId, UUID orderId) {
+        log.info("[ENTER] findById() - Fetching order for customer: {}, orderId: {}", customerId, orderId);
         Optional<OrderEntity> o = orderRepository.findByCustomerIdAndOrderId(customerId, orderId);
         if(o.isPresent()) {
+            log.info("[EXIT] findById() - Order found for orderId: {}", orderId);
             return o;
         }
+        log.warn("[EXIT] findById() - Order not found for orderId: {}", orderId);
         throw new DataNotFoundException("Order Not Found for OrderId="+orderId);    }
 
     /**
@@ -128,11 +140,15 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional
     public OrderEntity save(OrderEntity order) {
+        log.info("[ENTER] save() - Saving order for customer: {}", order != null ? order.getCustomerId() : "null");
         if(order == null) {
+            log.warn("[EXIT] save() - Invalid order data provided");
             throw new InputDataException("Invalid Order Data");
         }
         order.calculateTotalOrderValue();
-        return orderRepository.save(order);
+        OrderEntity savedOrder = orderRepository.save(order);
+        log.info("[EXIT] save() - Order saved successfully with ID: {}", savedOrder.getOrderId());
+        return savedOrder;
     }
 
     /**
@@ -144,14 +160,17 @@ public class OrderServiceImpl implements OrderService {
      */
     @Transactional
     public OrderEntity resetOrder(String customerId, String orderId) {
+        log.info("[ENTER] resetOrder() - Resetting order for customer: {}, orderId: {}", customerId, orderId);
         Optional<OrderEntity> orderOpt = findById( customerId,  orderId);
         log.info("Reset Order ID = "+orderId);
         if(orderOpt.isPresent()) {
             OrderEntity order = orderOpt.get();
             order.resetOrderState();
             orderRepository.save(order);
+            log.info("[EXIT] resetOrder() - Order reset successfully: {}", orderId);
             return order;
         }
+        log.warn("[EXIT] resetOrder() - Order not found: {}", orderId);
         throw new DataNotFoundException("Order Not Found for "+orderId);
     }
 
@@ -163,9 +182,11 @@ public class OrderServiceImpl implements OrderService {
      * @return
      */
     public OrderEntity processCreditApproval(String customerId, String orderId) {
+        log.info("[ENTER] processCreditApproval() - Processing credit approval for customer: {}, orderId: {}", customerId, orderId);
         Optional<OrderEntity> orderOpt = findById( customerId,  orderId);
         log.info("[1] Process Order ID = "+orderId);
         orderStateMachineService.creditCheckRequest(orderOpt.get());
+        log.info("[EXIT] processCreditApproval() - Credit approval processed for orderId: {}", orderId);
         return orderOpt.get();
     }
 
@@ -179,8 +200,11 @@ public class OrderServiceImpl implements OrderService {
      * @return
      */
     public OrderEntity handleEvent(String customerId, String orderId, String event) {
+        log.info("[ENTER] handleEvent() - Handling event: {} for customer: {}, orderId: {}", event, customerId, orderId);
         OrderEvent orderEvent = OrderEvent.fromString(event);
-        return handleEvent(customerId, orderId, orderEvent);
+        OrderEntity result = handleEvent(customerId, orderId, orderEvent);
+        log.info("[EXIT] handleEvent() - Event handled: {} for orderId: {}", event, orderId);
+        return result;
     }
 
     /**
@@ -290,9 +314,11 @@ public class OrderServiceImpl implements OrderService {
      * @return
      */
     public OrderEntity processPaymentRequest(String customerId, String orderId) {
+        log.info("[ENTER] processPaymentRequest() - Processing payment for customer: {}, orderId: {}", customerId, orderId);
         Optional<OrderEntity> orderOpt = findById( customerId,  orderId);
         log.info("Process Order ID = "+orderId);
         orderStateMachineService.paymentInit(orderOpt.get());
+        log.info("[EXIT] processPaymentRequest() - Payment request processed for orderId: {}", orderId);
         return orderOpt.get();
     }
 }

@@ -1,0 +1,61 @@
+meta {
+  name: Create Reservation
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}{{apiPath}}/reservation/create
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "customerId": "CUST-001",
+    "currency": "INR",
+    "totalValue": 0,
+    "hotelReservationList": [
+      {
+        "hotelId": "taj-kochi",
+        "hotelName": "Hotel Taj Palace, KOCHI, Kerala",
+        "days": 3,
+        "persons": 2,
+        "startDate": "2026-07-28",
+        "endDate": "2026-07-31",
+        "rate": 21500
+      }
+    ],
+    "rentalReservationList": [
+      {
+        "rentalId": "scorpio-2026",
+        "rentalName": "Top Cars Rental - Scorpio",
+        "rentalType": "SUV",
+        "days": 3,
+        "startDate": "2026-07-28",
+        "endDate": "2026-07-31",
+        "rate": 15000
+      }
+    ],
+    "flightReservationList": [
+      {
+        "flightId": "BAN-KOC",
+        "airlines": "Delta",
+        "flightNo": "DL-456",
+        "origin": "Bangalore",
+        "destination": "Kochi",
+        "departureDate": "2026-07-28",
+        "departureTime": "10:30",
+        "arrivalDate": "2026-07-28",
+        "arrivalTime": "11:45",
+        "persons": 2,
+        "rate": 6500
+      }
+    ]
+  }
+}

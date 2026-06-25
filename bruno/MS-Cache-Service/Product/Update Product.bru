@@ -1,0 +1,26 @@
+meta {
+  name: Update Product
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}{{apiPath}}/product/update/REF-001
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "productId": "prod-001",
+    "productLocationZipCode": "08110",
+    "productName": "Apple iPhone 15 Pro Max",
+    "productPrice": 149900,
+    "productDetails": "Apple iPhone 15 Pro Max with A17 Pro chip, 512GB storage"
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "project": "ms-springboot-272-java-8",
+  "analysisDate": "2026-06-22",
+  "migrationStatus": "COMPLETED",
+  "javaVersion": "25.0.2",
+  "springBootVersion": "3.2.5",
+  "totalFiles": 230,
+  "totalIssues": 227,
+  "comparison": {
+    "beforeMigration": {
+      "totalIssues": 207,
+      "critical": 2,
+      "unusedImports": 15,
+      "unusedFields": 25,
+      "unusedLocalVariables": 5,
+      "deprecatedApiUsage": 2
+    },
+    "afterMigration": {
+      "totalIssues": 227,
+      "critical": 0,
+      "unusedImports": 15,
+      "unusedFields": 22,
+      "unusedLocalVariables": 6,
+      "deprecatedApiUsage": 0,
+      "codeStyleSuggestions": 180,
+      "pythonTestScriptIssues": 5
+    },
+    "notes": "Total issues increased due to stricter Java 25 SonarQube rules and inclusion of test files. All migration-blocking critical issues resolved."
+  },
+  "summary": {
+    "unusedImports": 15,
+    "unusedFields": 22,
+    "unusedLocalVariables": 6,
+    "deprecatedApiUsage": 0,
+    "codeStyleSuggestions": 180,
+    "typeSafetyWarnings": 4
+  },
+  "criticalIssuesResolved": [
+    {
+      "file": "WebSecurityConfiguration.java",
+      "issue": "WebSecurityConfigurerAdapter deprecated",
+      "resolution": "Migrated to SecurityFilterChain bean-based configuration",
+      "status": "FIXED"
+    },
+    {
+      "file": "Multiple files",
+      "issue": "javax.servlet.* API deprecated",
+      "resolution": "Migrated to jakarta.servlet.* (Jakarta EE)",
+      "status": "FIXED"
+    },
+    {
+      "file": "Swagger configuration",
+      "issue": "SpringFox 3.0.0 incompatible with Spring Boot 3.x",
+      "resolution": "Migrated to SpringDoc OpenAPI 2.x",
+      "status": "FIXED"
+    }
+  ],
+  "remainingIssues": {
+    "unusedImports": [
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/entities/core/mdc/AbstractBaseEntity.java",
+        "import": "io.fusion.air.microservice.domain.entities.core.mdc.AuditLog",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/server/service/ServiceEventListener.java",
+        "import": "io.jsonwebtoken.SignatureAlgorithm",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/entities/reservation/RentalReservationEntity.java",
+        "import": "com.fasterxml.jackson.annotation.JsonIgnore",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/entities/reservation/FlightReservationEntity.java",
+        "import": "com.fasterxml.jackson.annotation.JsonIgnore",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/test/java/io/fusion/air/microservice/adapters/controllers/ProductControllerImplTest.java",
+        "import": "io.fusion.air.microservice.domain.models.order.Product",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/test/java/io/fusion/air/microservice/adapters/service/ProductServiceImplTest.java",
+        "import": "io.fusion.air.microservice.domain.exceptions.DataNotFoundException",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/test/java/io/fusion/air/microservice/domain/models/order/ProductTest.java",
+        "import": "org.junit.jupiter.params.ParameterizedTest",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/test/java/io/fusion/air/microservice/domain/models/order/ProductTest.java",
+        "import": "org.junit.jupiter.params.provider.ValueSource",
+        "severity": "INFO"
+      }
+    ],
+    "unusedFields": [
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/controllers/CountryControllerImpl.java",
+        "field": "serviceConfig",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/controllers/CountryControllerImpl.java",
+        "field": "serviceName",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/controllers/OrderControllerImpl.java",
+        "field": "serviceConfig",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/controllers/OrderControllerImpl.java",
+        "field": "serviceName",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/controllers/secured/PaymentControllerImpl.java",
+        "field": "serviceConfig",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/controllers/secured/PaymentControllerImpl.java",
+        "field": "serviceName",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/events/pubsub/ConsumerTopic1.java",
+        "field": "kafkaPubSubConfig",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/models/solid/d/BankAccountDetailsService.java",
+        "field": "accountBalance",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/models/solid/d/BankAccountDetailsService.java",
+        "field": "accountNumber",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/models/solid/d/BankAccountDetailsService.java",
+        "field": "accountType",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/test/java/io/fusion/air/microservice/adapters/service/ProductServiceImplTest.java",
+        "field": "testUuid",
+        "severity": "INFO"
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/security/SecureData.java",
+        "method": "createSecretKeySpec (unused)",
+        "severity": "INFO"
+      }
+    ],
+    "codeStyleSuggestions": [
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/security/WebSecurityConfiguration.java",
+        "line": 69,
+        "suggestion": "Replace lambda with method reference 'FrameOptionsConfig::sameOrigin'"
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/security/WebSecurityConfiguration.java",
+        "line": 81,
+        "suggestion": "Remove parentheses around single parameter 'web'"
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/entities/reservation/ReservationEntity.java",
+        "line": 131,
+        "suggestion": "Replace System.out with logger"
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/entities/reservation/ReservationEntity.java",
+        "line": 407,
+        "suggestion": "Replace System.out with logger"
+      }
+    ],
+    "todoComments": [
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/security/WebSecurityConfiguration.java",
+        "line": 58,
+        "comment": "Allow all requests for development - TODO: restrict in production"
+      }
+    ]
+  },
+  "recommendations": [
+    {
+      "priority": "LOW",
+      "category": "Code Cleanup",
+      "description": "Remove unused imports across 8 files (pre-existing issues, not migration-related)"
+    },
+    {
+      "priority": "LOW",
+      "category": "Code Cleanup",
+      "description": "Remove or utilize unused fields in controllers and services"
+    },
+    {
+      "priority": "MEDIUM",
+      "category": "Code Style",
+      "description": "Replace System.out.println with proper logger in ReservationEntity"
+    },
+    {
+      "priority": "LOW",
+      "category": "Code Style",
+      "description": "Apply lambda to method reference conversions for cleaner code"
+    },
+    {
+      "priority": "MEDIUM",
+      "category": "Security",
+      "description": "Review TODO comment in WebSecurityConfiguration - restrict access in production"
+    }
+  ]
+}

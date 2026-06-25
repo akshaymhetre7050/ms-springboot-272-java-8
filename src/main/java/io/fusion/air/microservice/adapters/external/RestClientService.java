@@ -90,7 +90,7 @@ public class RestClientService  extends RestTemplate {
     public ObjectMapper getObjectMapper() {
         return new ObjectMapper()
                 .configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, true)
-                .findAndRegisterModules();
+                .registerModule(new JavaTimeModule());
     }
 
     /**
@@ -104,8 +104,8 @@ public class RestClientService  extends RestTemplate {
         HttpComponentsClientHttpRequestFactory factory
                 = new HttpComponentsClientHttpRequestFactory();
         log.debug("Initialized RestClientService.... setRequestFactory()... 3");
-        factory.setConnectTimeout(10000);
-        factory.setReadTimeout(10000);
+        factory.setConnectTimeout(java.time.Duration.ofMillis(10000));
+        factory.setConnectionRequestTimeout(java.time.Duration.ofMillis(10000));
         log.debug("Initialized RestClientService.... setRequestFactory()... 4");
         return factory;
     }

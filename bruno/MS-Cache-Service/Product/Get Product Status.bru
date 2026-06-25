@@ -1,0 +1,15 @@
+meta {
+  name: Get Product Status
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}{{apiPath}}/product/status/REF-001
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}

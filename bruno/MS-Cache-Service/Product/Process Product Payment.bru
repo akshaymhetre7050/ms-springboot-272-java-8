@@ -1,0 +1,33 @@
+meta {
+  name: Process Product Payment
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}{{apiPath}}/product/processProducts
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "transactionId": "TXN-2026-001",
+    "transactionDate": "2026-06-24T16:30:00",
+    "orderValue": 129900,
+    "paymentType": "CREDIT_CARD",
+    "cardDetails": {
+      "cardNumber": "4111111111111111",
+      "holderName": "John Doe",
+      "expiryMonth": 12,
+      "expiryYear": 2028,
+      "cardCode": 123,
+      "cardType": "VISA"
+    }
+  }
+}

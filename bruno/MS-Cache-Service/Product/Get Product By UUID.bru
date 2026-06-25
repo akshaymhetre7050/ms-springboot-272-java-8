@@ -1,0 +1,19 @@
+meta {
+  name: Get Product By UUID
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}{{apiPath}}/product/uuid/{{productUuid}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+vars:pre-request {
+  productUuid: 5dcb87dd-0480-4e45-be83-ddcba3313c4f
+}

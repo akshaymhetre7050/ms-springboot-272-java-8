@@ -42,9 +42,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.annotation.RequestScope;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -96,12 +96,14 @@ public class ProductControllerImpl extends AbstractController {
 	})
 	@PostMapping("/create")
 	public ResponseEntity<StandardResponse> createProduct(@Valid @RequestBody Product _product) {
+		log.info("[ENTER] createProduct() - Creating product: {}", _product.getProductName());
 		log.debug("|"+name()+"|Request to Create Product... "+_product);
 		log.info(getClaims().getSubject());
 
 		ProductEntity prodEntity = productServiceImpl.createProduct(_product);
 		StandardResponse stdResponse = createSuccessResponse("Product Created");
 		stdResponse.setPayload(prodEntity);
+		log.info("[EXIT] createProduct() - Product created successfully with ID: {}", prodEntity.getUuid());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -124,11 +126,13 @@ public class ProductControllerImpl extends AbstractController {
 	public ResponseEntity<StandardResponse> getProductStatus(@PathVariable("productId") UUID _productId,
 														HttpServletRequest request,
 														HttpServletResponse response) throws Exception {
+		log.info("[ENTER] getProductStatus() - Fetching product status for ID: {}", _productId);
 		log.debug("|"+name()+"|Request to Get Product Status.. "+_productId);
 
 		ProductEntity product = productServiceImpl.getProductById(_productId);
 		StandardResponse stdResponse = createSuccessResponse("Data Fetch Success!");
 		stdResponse.setPayload(product);
+		log.info("[EXIT] getProductStatus() - Product status retrieved successfully for ID: {}", _productId);
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -150,6 +154,7 @@ public class ProductControllerImpl extends AbstractController {
 	@ResponseBody
 	public ResponseEntity<StandardResponse> getAllProducts(HttpServletRequest request,
 														   HttpServletResponse response) throws Exception {
+		log.info("[ENTER] getAllProducts() - Fetching all products");
 		log.debug("|"+name()+"|Request to get All Products ... ");
 		List<ProductEntity> productList = productServiceImpl.getAllProduct();
 		StandardResponse stdResponse = null;
@@ -161,6 +166,7 @@ public class ProductControllerImpl extends AbstractController {
 			stdResponse = createSuccessResponse("Data Fetch Success! Records = "+productList.size());
 		}
 		stdResponse.setPayload(productList);
+		log.info("[EXIT] getAllProducts() - Retrieved {} products", productList.size());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -182,6 +188,7 @@ public class ProductControllerImpl extends AbstractController {
 	@ResponseBody
 	public ResponseEntity<StandardResponse> getAllProductsWithLeak(HttpServletRequest request,
 														   HttpServletResponse response) throws Exception {
+		log.info("[ENTER] getAllProductsWithLeak() - Fetching all products with memory leak simulation");
 		log.debug("|"+name()+"|Request to get All Products ... ");
 		List<ProductEntity> productList = productServiceImpl.getAllProduct();
 		StandardResponse stdResponse = null;
@@ -197,6 +204,7 @@ public class ProductControllerImpl extends AbstractController {
 		// For Memory Leak Testing
 		productServiceImpl.leakMemory( productList);
 
+		log.info("[EXIT] getAllProductsWithLeak() - Retrieved {} products with leak simulation", productList.size());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -214,10 +222,12 @@ public class ProductControllerImpl extends AbstractController {
 	})
 	@GetMapping("/search/product/{productName}")
 	public ResponseEntity<StandardResponse> searchProductsByName(@PathVariable("productName") String _productName) {
+		log.info("[ENTER] searchProductsByName() - Searching products by name: {}", _productName);
 		log.debug("|"+name()+"|Request to Search the Product By Name ... "+_productName);
 		List<ProductEntity> products = productServiceImpl.fetchProductsByName(_productName);
 		StandardResponse stdResponse = createSuccessResponse("Products Found  ("+products.size()+") For Search Term = "+_productName);
 		stdResponse.setPayload(products);
+		log.info("[EXIT] searchProductsByName() - Found {} products for name: {}", products.size(), _productName);
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -238,11 +248,13 @@ public class ProductControllerImpl extends AbstractController {
 	public ResponseEntity<StandardResponse> searchProductsByNameAndPrice(
 			@PathVariable("productName") String _productName,
 			@PathVariable("productPrice") BigDecimal _productPrice) {
+		log.info("[ENTER] searchProductsByNameAndPrice() - Searching products by name: {} and price: {}", _productName, _productPrice);
 		log.debug("|"+name()+"|Request to Search the Product By Name ... "+_productName);
 		List<ProductEntity> products = productServiceImpl.findProducts(_productName, _productPrice);
 		StandardResponse stdResponse = createSuccessResponse("Products Found ("+products.size()+") For Search Keys: Phone = "
 				+_productName + " Price = "+_productPrice);
 		stdResponse.setPayload(products);
+		log.info("[EXIT] searchProductsByNameAndPrice() - Found {} products", products.size());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -264,11 +276,13 @@ public class ProductControllerImpl extends AbstractController {
 			@PathVariable("productName") String _productName,
 			@PathVariable("productPrice") BigDecimal _productPrice,
 			@PathVariable("location") String _location) {
+		log.info("[ENTER] searchProductsByNameAndPriceAndLocation() - Searching products by name: {}, price: {}, location: {}", _productName, _productPrice, _location);
 		log.debug("|"+name()+"|Request to Search the Product By Name ... "+_productName);
 		List<ProductEntity> products = productServiceImpl.findProducts(_productName, _productPrice, _location);
 		StandardResponse stdResponse = createSuccessResponse("Products Found ("+products.size()+") For Search Keys: Phone = "
 				+_productName + " Price = "+_productPrice + " Location = "+_location);
 		stdResponse.setPayload(products);
+		log.info("[EXIT] searchProductsByNameAndPriceAndLocation() - Found {} products", products.size());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -290,12 +304,14 @@ public class ProductControllerImpl extends AbstractController {
 			@PathVariable("productName") String _productName,
 			@PathVariable("location") String _location,
 			@PathVariable("productPrice") BigDecimal _productPrice) {
+		log.info("[ENTER] findProductsAndPriceGreaterThan() - Searching products by name: {}, location: {}, price > {}", _productName, _location, _productPrice);
 		log.debug("|"+name()+"|Request to Search the Product By Name ... "+_productName);
 		List<ProductEntity> products = productServiceImpl.findProductsAndPriceGreaterThan(
-																_productName, _location, _productPrice);
+														_productName, _location, _productPrice);
 		StandardResponse stdResponse = createSuccessResponse("Products Found ("+products.size()
 				+") For Search Keys: Phone = " +_productName + " Price = "+_productPrice + " Location = "+_location);
 		stdResponse.setPayload(products);
+		log.info("[EXIT] findProductsAndPriceGreaterThan() - Found {} products", products.size());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -313,10 +329,12 @@ public class ProductControllerImpl extends AbstractController {
 	})
 	@GetMapping("/search/price/{price}")
 	public ResponseEntity<StandardResponse> searchProductsByPrice(@PathVariable("price") BigDecimal _price) {
+		log.info("[ENTER] searchProductsByPrice() - Searching products by price >= {}", _price);
 		log.debug("|"+name()+"|Request to Search the Product By Price... "+_price);
 		List<ProductEntity> products = productServiceImpl.fetchProductsByPriceGreaterThan(_price);
 		StandardResponse stdResponse = createSuccessResponse("Products Found for Price >= "+_price);
 		stdResponse.setPayload(products);
+		log.info("[EXIT] searchProductsByPrice() - Found {} products", products.size());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -334,10 +352,12 @@ public class ProductControllerImpl extends AbstractController {
 	})
 	@GetMapping("/search/active/")
 	public ResponseEntity<StandardResponse> searchActiveProducts() {
+		log.info("[ENTER] searchActiveProducts() - Searching for active products");
 		log.debug("|"+name()+"|Request to Search the Active Products ... ");
 		List<ProductEntity> products = productServiceImpl.fetchActiveProducts();
 		StandardResponse stdResponse = createSuccessResponse("Active Products Found = "+products.size());
 		stdResponse.setPayload(products);
+		log.info("[EXIT] searchActiveProducts() - Found {} active products", products.size());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -355,10 +375,12 @@ public class ProductControllerImpl extends AbstractController {
 	})
 	@PutMapping("/deactivate/{productId}")
 	public ResponseEntity<StandardResponse> deActivateProduct(@PathVariable("productId") UUID _productId) {
+		log.info("[ENTER] deActivateProduct() - De-activating product ID: {}", _productId);
 		log.debug("|"+name()+"|Request to De-Activate the Product... "+_productId);
 		ProductEntity product = productServiceImpl.deActivateProduct(_productId);
 		StandardResponse stdResponse = createSuccessResponse("Product De-Activated");
 		stdResponse.setPayload(product);
+		log.info("[EXIT] deActivateProduct() - Product de-activated successfully: {}", _productId);
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -376,10 +398,12 @@ public class ProductControllerImpl extends AbstractController {
 	})
 	@PutMapping("/activate/{productId}")
 	public ResponseEntity<StandardResponse> activateProduct(@PathVariable("productId") UUID _productId) {
+		log.info("[ENTER] activateProduct() - Activating product ID: {}", _productId);
 		log.debug("|"+name()+"|Request to Activate the Product... "+_productId);
 		ProductEntity product = productServiceImpl.activateProduct(_productId);
 		StandardResponse stdResponse = createSuccessResponse("Product Activated");
 		stdResponse.setPayload(product);
+		log.info("[EXIT] activateProduct() - Product activated successfully: {}", _productId);
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -398,10 +422,12 @@ public class ProductControllerImpl extends AbstractController {
 	})
 	@PutMapping("/update/")
 	public ResponseEntity<StandardResponse> updateProduct(@Valid @RequestBody ProductEntity _product) {
+		log.info("[ENTER] updateProduct() - Updating product: {}", _product.getUuid());
 		log.debug("|"+name()+"|Request to Update Product Details... "+_product);
 		ProductEntity prodEntity = productServiceImpl.updateProduct(_product);
 		StandardResponse stdResponse = createSuccessResponse("Product Updated!");
 		stdResponse.setPayload(prodEntity);
+		log.info("[EXIT] updateProduct() - Product updated successfully: {}", prodEntity.getUuid());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -419,10 +445,12 @@ public class ProductControllerImpl extends AbstractController {
 	})
 	@PutMapping("/update/price")
 	public ResponseEntity<StandardResponse> updatePrice(@Valid @RequestBody ProductEntity _product) {
+		log.info("[ENTER] updatePrice() - Updating price for product: {}", _product.getUuid());
 		log.debug("|"+name()+"|Request to Update Product Price... ["+_product);
 		ProductEntity prodEntity = productServiceImpl.updatePrice(_product);
 		StandardResponse stdResponse = createSuccessResponse("Product Price Updated");
 		stdResponse.setPayload(prodEntity);
+		log.info("[EXIT] updatePrice() - Product price updated successfully: {}", prodEntity.getUuid());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -440,10 +468,12 @@ public class ProductControllerImpl extends AbstractController {
 	})
 	@PutMapping("/update/details")
 	public ResponseEntity<StandardResponse> updateProductDetails(@Valid @RequestBody ProductEntity _product) {
+		log.info("[ENTER] updateProductDetails() - Updating details for product: {}", _product.getUuid());
 		log.debug("|"+name()+"|Request to Update Product Details... "+_product);
 		ProductEntity prodEntity = productServiceImpl.updateProductDetails(_product);
 		StandardResponse stdResponse = createSuccessResponse("Product Details Updated");
 		stdResponse.setPayload(prodEntity);
+		log.info("[EXIT] updateProductDetails() - Product details updated successfully: {}", prodEntity.getUuid());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -462,9 +492,11 @@ public class ProductControllerImpl extends AbstractController {
 	})
 	@DeleteMapping("/{productId}")
 	public ResponseEntity<StandardResponse> deleteProduct(@PathVariable("productId") UUID _productId) {
+		log.info("[ENTER] deleteProduct() - Deleting product ID: {}", _productId);
 		log.debug("|"+name()+"|Request to Delete Product... "+_productId);
 		productServiceImpl.deleteProduct(_productId);
 		StandardResponse stdResponse = createSuccessResponse("Product Deleted!");
+		log.info("[EXIT] deleteProduct() - Product deleted successfully: {}", _productId);
 		return ResponseEntity.ok(stdResponse);
 	}
 

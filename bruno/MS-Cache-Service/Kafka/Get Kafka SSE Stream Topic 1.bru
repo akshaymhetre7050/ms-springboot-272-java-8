@@ -1,0 +1,15 @@
+meta {
+  name: Get Kafka SSE Stream Topic 1
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}{{apiPath}}/kafka/sse/topic1/stream
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: text/event-stream
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Send Message to Topic 2
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}{{apiPath}}/kafka/topic2/Hello-Kafka-Topic2
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}

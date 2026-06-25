@@ -38,31 +38,30 @@
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
 		<!-- Utilities ===================================================== -->
-		<slf4j.version>1.7.36</slf4j.version>
-		<logback.version>1.2.11</logback.version>
+		<slf4j.version>2.0.13</slf4j.version>
+		<logback.version>1.4.14</logback.version>
 		<google.guava.version>31.1-jre</google.guava.version>
 		<apache.httpcore>4.5.13</apache.httpcore>
 		<apache.commons.version>3.12.0</apache.commons.version>
-		<fasterxml.version>2.13.3</fasterxml.version>
+		<fasterxml.version>2.15.4</fasterxml.version>
 		<javax.bean.validation.version>2.0.1.Final</javax.bean.validation.version>
 		<jwt.api.version>0.11.5</jwt.api.version>
 		<google.gson.version>2.9.0</google.gson.version>
-		<bouncycastle.version>1.46</bouncycastle.version>
+		<bouncycastle.version>1.77</bouncycastle.version>
 
 		<!-- Spring Libraries ============================================== -->
-		<spring.boot.version>2.7.2</spring.boot.version>
-		<spring.cloud.version>2021.0.3</spring.cloud.version>
-		<spring.cloud.sleuth.version>3.1.3</spring.cloud.sleuth.version>
-		<spring.security.version>5.7.2</spring.security.version>
+		<spring.boot.version>3.2.5</spring.boot.version>
+		<spring.cloud.version>2023.0.3</spring.cloud.version>
+		<!-- Note: Spring Cloud Sleuth replaced by Micrometer Tracing in SB3 -->
+		<!-- Note: Spring Security version managed by Spring Boot 3.2.x BOM -->
 
-		<!-- Spring Kafka ================================================= -->
-		<spring.kafka.version>2.9.9</spring.kafka.version>
+		<!-- Spring Kafka - version managed by Spring Boot BOM ============= -->
 
-		<!-- Open API v3 - Swagger UI ===================================== -->
-		<openapi.version>1.6.9</openapi.version>
+		<!-- Open API v3 - Swagger UI (springdoc 2.x for Spring Boot 3) === -->
+		<openapi.version>2.5.0</openapi.version>
 
 		<!-- Lombok - DON'T OVER USE IT =================================== -->
-		<lombok.version>1.18.28</lombok.version>
+		<lombok.version>edge-SNAPSHOT</lombok.version>
 
 	</properties>
 
@@ -70,6 +69,14 @@
 	<!-- Repositories -->
 	<!-- ================================================================= -->
 	<repositories>
+		<repository>
+			<id>projectlombok.org</id>
+			<name>Lombok Edge Repository</name>
+			<url>https://projectlombok.org/edge-releases</url>
+			<snapshots>
+				<enabled>true</enabled>
+			</snapshots>
+		</repository>
 		<repository>
 			<id>spring-snapshots</id>
 			<name>Spring Snapshots</name>
@@ -82,11 +89,6 @@
 			<id>spring-milestones</id>
 			<name>Spring Milestones</name>
 			<url>https://repo.spring.io/milestone</url>
-
-		</repository>
-		<repository>
-			<id>public</id>
-			<url>http://maven.nuxeo.org/nexus/content/repositories/public/</url>
 		</repository>
 	</repositories>
 
@@ -173,14 +175,15 @@
 			<groupId>com.fasterxml.jackson.jaxrs</groupId>
 			<artifactId>jackson-jaxrs-json-provider</artifactId>
 			<version>${fasterxml.version}</version>
+			<exclusions>
+				<exclusion>
+					<groupId>com.fasterxml.jackson.module</groupId>
+					<artifactId>jackson-module-jaxb-annotations</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
 
-		<!-- https://mvnrepository.com/artifact/javax.validation/validation-api -->
-		<dependency>
-			<groupId>javax.validation</groupId>
-			<artifactId>validation-api</artifactId>
-			<version>${javax.bean.validation.version}</version>
-		</dependency>
+		<!-- jakarta.validation managed by Spring Boot BOM via spring-boot-starter-validation -->
 
 		<!-- ================================================================= -->
 		<!-- Spring Testing Framework -->
@@ -192,13 +195,90 @@
 		    <artifactId>spring-boot-starter-test</artifactId>
 		    <version>${spring.boot.version}</version>
 		    <scope>test</scope>
-		    <!-- Exclude JUnit as Spring Boot Starter Test uses JUnit 4 -->
+		    <!-- Exclude JUnit 4 as we use JUnit 5 -->
 			<exclusions>
 				<exclusion>
 					<groupId>junit</groupId>
 					<artifactId>junit</artifactId>
 				</exclusion>
 			</exclusions>
+		</dependency>
+
+		<!-- JUnit 5 Jupiter API and Engine -->
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<version>5.10.2</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Mockito for mocking -->
+		<dependency>
+			<groupId>org.mockito</groupId>
+			<artifactId>mockito-core</artifactId>
+			<version>5.17.0</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Mockito JUnit 5 Extension -->
+		<dependency>
+			<groupId>org.mockito</groupId>
+			<artifactId>mockito-junit-jupiter</artifactId>
+			<version>5.17.0</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Byte Buddy for Java 25 support and Hibernate -->
+		<dependency>
+			<groupId>net.bytebuddy</groupId>
+			<artifactId>byte-buddy</artifactId>
+			<version>1.17.4</version>
+		</dependency>
+
+		<dependency>
+			<groupId>net.bytebuddy</groupId>
+			<artifactId>byte-buddy-agent</artifactId>
+			<version>1.17.4</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- AssertJ for fluent assertions -->
+		<dependency>
+			<groupId>org.assertj</groupId>
+			<artifactId>assertj-core</artifactId>
+			<version>3.25.3</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- H2 Database for testing -->
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+			<version>2.2.224</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Spring Security Test -->
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-test</artifactId>
+			<version>6.2.4</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- TestContainers for integration tests -->
+		<dependency>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<version>1.19.7</version>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>kafka</artifactId>
+			<version>1.19.7</version>
+			<scope>test</scope>
 		</dependency>
 
 		<!-- ================================================================= -->
@@ -263,11 +343,10 @@
 			<version>${spring.boot.version}</version>
 		</dependency>	
 		
-		<!-- https://mvnrepository.com/artifact/org.springframework.cloud/spring-cloud-starter-sleuth -->
+		<!-- Micrometer Tracing (replaces Spring Cloud Sleuth in Spring Boot 3.x) -->
 		<dependency>
-		    <groupId>org.springframework.cloud</groupId>
-		    <artifactId>spring-cloud-starter-sleuth</artifactId>
-			<version>${spring.cloud.sleuth.version}</version>
+		    <groupId>io.micrometer</groupId>
+		    <artifactId>micrometer-tracing-bridge-brave</artifactId>
 		</dependency>
 
 		<!-- https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-aop -->
@@ -285,7 +364,7 @@
 		<dependency>
 			<groupId>org.springframework.statemachine</groupId>
 			<artifactId>spring-statemachine-core</artifactId>
-			<version>3.2.1</version>
+			<version>4.0.0</version>
 		</dependency>
 
 
@@ -293,12 +372,11 @@
 		<!-- Spring Apache Kafka -->
 		<!-- ================================================================= -->
 
-		<!-- Kafka Pub/Sub =================================================== -->
+		<!-- Kafka Pub/Sub - version managed by Spring Boot BOM =========== -->
 		<!-- https://mvnrepository.com/artifact/org.springframework.kafka/spring-kafka -->
 		<dependency>
 			<groupId>org.springframework.kafka</groupId>
 			<artifactId>spring-kafka</artifactId>
-			<version>${spring.kafka.version}</version>
 		</dependency>
 
 		<!-- Kafka Connect =================================================== -->
@@ -309,18 +387,16 @@
 			<version>2.3.0.Final</version>
 		</dependency>
 
-		<!-- Kafka Streams =================================================== -->
+		<!-- Kafka Streams - version managed by Spring Boot BOM ============ -->
 		<!-- https://mvnrepository.com/artifact/org.apache.kafka/kafka-streams -->
 		<dependency>
 			<groupId>org.apache.kafka</groupId>
 			<artifactId>kafka-streams</artifactId>
-			<version>3.2.3</version>
 		</dependency>
 
 		<dependency>
 			<groupId>org.apache.kafka</groupId>
 			<artifactId>kafka-clients</artifactId>
-			<version>3.2.3</version>
 		</dependency>
 
 		<!-- https://mvnrepository.com/artifact/io.confluent.ksql/ksqldb-api-client -->
@@ -358,11 +434,7 @@
 		</dependency>
 
 		<!-- https://mvnrepository.com/artifact/org.hibernate.orm/hibernate-core -->
-		<dependency>
-			<groupId>org.hibernate.orm</groupId>
-			<artifactId>hibernate-core</artifactId>
-			<version>6.1.1.Final</version>
-		</dependency>
+		<!-- Hibernate version managed by Spring Boot BOM -->
 
 		<dependency>
 			<groupId>org.postgresql</groupId>
@@ -371,12 +443,7 @@
 		</dependency>
 
 
-		<!-- https://mvnrepository.com/artifact/org.springframework.data/spring-data-commons -->
-		<dependency>
-			<groupId>org.springframework.data</groupId>
-			<artifactId>spring-data-commons</artifactId>
-			<version>${spring.boot.version}</version>
-		</dependency>
+		<!-- spring-data-commons version managed by Spring Boot BOM -->
 
 		<!-- ================================================================= -->
 		<!-- Following Libraries NOT REQUIRED for Production -->
@@ -429,27 +496,15 @@
 			<scope>runtime</scope>
 		</dependency>
 
-		<!-- https://mvnrepository.com/artifact/org.bouncycastle/bcprov-jdk16 -->
+		<!-- https://mvnrepository.com/artifact/org.bouncycastle/bcprov-jdk18on -->
 		<dependency>
 			<groupId>org.bouncycastle</groupId>
-			<artifactId>bcprov-jdk16</artifactId>
+			<artifactId>bcprov-jdk18on</artifactId>
 			<version>${bouncycastle.version}</version>
 		</dependency>
 
-		<!-- https://mvnrepository.com/artifact/org.springframework.security/spring-security-core -->
-		<dependency>
-			<groupId>org.springframework.security</groupId>
-			<artifactId>spring-security-core</artifactId>
-			<version>${spring.security.version}</version>
-		</dependency>
-
-		<!-- https://mvnrepository.com/artifact/org.springframework.security/spring-security-web -->
-		<dependency>
-			<groupId>org.springframework.security</groupId>
-			<artifactId>spring-security-web</artifactId>
-			<version>${spring.security.version}</version>
-		</dependency>
-
+		<!-- Spring Security is managed by Spring Boot 3.x BOM -->
+		<!-- spring-boot-starter-security includes spring-security-core and spring-security-web -->
 
 		<!--
            This enables a default Auth Page for the Spring Boot App.
@@ -472,27 +527,13 @@
 		</dependency>
 
 		<!-- ================================================================= -->
-		<!-- API Docs - Open API v3.0 (Swagger 3) -->
+		<!-- API Docs - Open API v3.0 (Swagger 3) - SpringDoc 2.x for SB3 -->
 		<!-- ================================================================= -->
 
-		<!-- https://mvnrepository.com/artifact/org.springdoc/springdoc-openapi-ui -->
+		<!-- springdoc-openapi-starter-webmvc-ui for Spring Boot 3 -->
 		<dependency>
 		    <groupId>org.springdoc</groupId>
-		    <artifactId>springdoc-openapi-ui</artifactId>
-			<version>${openapi.version}</version>
-		</dependency>
-
-		<!-- https://mvnrepository.com/artifact/org.springdoc/springdoc-openapi-webflux-ui -->
-		<dependency>
-			<groupId>org.springdoc</groupId>
-			<artifactId>springdoc-openapi-webflux-ui</artifactId>
-			<version>${openapi.version}</version>
-		</dependency>
-
-		<!-- https://mvnrepository.com/artifact/org.springdoc/springdoc-openapi-data-rest -->
-		<dependency>
-			<groupId>org.springdoc</groupId>
-			<artifactId>springdoc-openapi-data-rest</artifactId>
+		    <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
 			<version>${openapi.version}</version>
 		</dependency>
 
@@ -501,6 +542,14 @@
 
 	<dependencyManagement>
 		<dependencies>
+			<!-- Spring Boot BOM for dependency management -->
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-dependencies</artifactId>
+				<version>${spring.boot.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
 			<!-- https://mvnrepository.com/artifact/org.springframework.cloud/spring-cloud-dependencies -->
 			<dependency>
 			    <groupId>org.springframework.cloud</groupId>

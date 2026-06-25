@@ -1,0 +1,310 @@
+{
+  "project": "ms-springboot-272-java-8",
+  "analysisDate": "2026-06-22",
+  "totalFiles": 230,
+  "totalIssues": 207,
+  "summary": {
+    "unusedImports": 15,
+    "unusedFields": 25,
+    "unusedLocalVariables": 5,
+    "deprecatedApiUsage": 2,
+    "redundantCode": 2,
+    "deadCode": 2
+  },
+  "issues": {
+    "critical": [
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/security/WebSecurityConfiguration.java",
+        "type": "DEPRECATED_API",
+        "severity": "CRITICAL",
+        "message": "The type WebSecurityConfigurerAdapter is deprecated",
+        "lines": [24, 45],
+        "recommendation": "Use component-based SecurityFilterChain beans instead"
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/security/SecureData.java",
+        "type": "UNUSED_METHOD",
+        "severity": "MAJOR",
+        "message": "The method createSecretKeySpec(String, String) from the type SecureData is never used locally",
+        "line": 53
+      }
+    ],
+    "unusedImports": [
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/entities/core/mdc/AbstractBaseEntity.java",
+        "import": "io.fusion.air.microservice.domain.entities.core.mdc.AuditLog",
+        "line": 19
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/filters/SecurityFilter.java",
+        "import": "io.fusion.air.microservice.security.JsonWebToken",
+        "line": 18
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/filters/SecurityFilter.java",
+        "import": "javax.servlet.http.Cookie",
+        "line": 27
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/security/WebSecurityConfiguration.java",
+        "import": "org.springframework.security.web.csrf.CookieCsrfTokenRepository",
+        "line": 25
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/security/WebSecurityConfiguration.java",
+        "import": "org.springframework.security.web.csrf.CsrfFilter",
+        "line": 28
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java",
+        "import": "io.fusion.air.microservice.utils.CPU",
+        "line": 20
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java",
+        "import": "org.aspectj.lang.ProceedingJoinPoint",
+        "line": 22
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java",
+        "import": "org.slf4j.MDC",
+        "line": 24
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/aop/InputValidatorAdvice.java",
+        "import": "java.util.stream.Collectors",
+        "line": 39
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/server/service/ServiceEventListener.java",
+        "import": "io.jsonwebtoken.SignatureAlgorithm",
+        "line": 23
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/models/solid/o/SavingsBankAccountService.java",
+        "import": "io.fusion.air.microservice.domain.models.solid.s.BankDetailsNotificationService",
+        "line": 18
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/models/solid/o/SavingsBankAccountService.java",
+        "import": "io.fusion.air.microservice.domain.models.solid.s.BankDetailsRepository",
+        "line": 19
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/models/solid/o/SavingsBankAccountService.java",
+        "import": "org.springframework.beans.factory.annotation.Autowired",
+        "line": 20
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/statemachine/order/config/OrderStateChangeInterceptor.java",
+        "import": "io.fusion.air.microservice.domain.entities.order.OrderStateHistoryEntity",
+        "line": 20
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/statemachine/reservation/config/ReservationStateMachineListenerAdapter.java",
+        "import": "org.springframework.beans.factory.annotation.Autowired",
+        "line": 22
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/entities/reservation/RentalReservationEntity.java",
+        "import": "com.fasterxml.jackson.annotation.JsonIgnore",
+        "line": 18
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/entities/reservation/FlightReservationEntity.java",
+        "import": "com.fasterxml.jackson.annotation.JsonIgnore",
+        "line": 18
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/entities/reservation/HotelReservationEntity.java",
+        "import": "com.fasterxml.jackson.annotation.JsonIgnore",
+        "line": 18
+      }
+    ],
+    "unusedFields": [
+      {
+        "file": "src/main/java/io/fusion/air/microservice/server/controllers/EchoController.java",
+        "field": "title",
+        "line": 82
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/server/controllers/EchoController.java",
+        "field": "serviceConfig",
+        "line": 90
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/server/controllers/EchoController.java",
+        "field": "serviceName",
+        "line": 91
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/server/controllers/ResourceController.java",
+        "field": "log",
+        "line": 57
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/server/controllers/ResourceController.java",
+        "field": "serviceConfig",
+        "line": 60
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/server/controllers/ResourceController.java",
+        "field": "serviceName",
+        "line": 61
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/filters/SecurityFilter.java",
+        "field": "log",
+        "line": 46
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/filters/SecurityFilter.java",
+        "field": "serviceConfig",
+        "line": 49
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/controllers/OrderControllerImpl.java",
+        "field": "serviceConfig",
+        "line": 64
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/controllers/OrderControllerImpl.java",
+        "field": "serviceName",
+        "line": 65
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/controllers/secured/PaymentControllerImpl.java",
+        "field": "serviceConfig",
+        "line": 72
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/controllers/secured/PaymentControllerImpl.java",
+        "field": "serviceName",
+        "line": 73
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/controllers/ReservationProcessControllerImpl.java",
+        "field": "serviceConfig",
+        "line": 64
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/controllers/ReservationProcessControllerImpl.java",
+        "field": "serviceName",
+        "line": 65
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/events/pubsub/ConsumerTopic1.java",
+        "field": "kafkaPubSubConfig",
+        "line": 43
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/events/pubsub/ConsumerTopic2.java",
+        "field": "kafkaPubSubConfig",
+        "line": 42
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/models/solid/d/BankAccountDetailsService.java",
+        "field": "accountBalance",
+        "line": 45
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/models/solid/d/BankAccountDetailsService.java",
+        "field": "accountNumber",
+        "line": 46
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/models/solid/d/BankAccountDetailsService.java",
+        "field": "accountType",
+        "line": 47
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/models/solid/o/BankAccountService.java",
+        "field": "accountNumber",
+        "line": 40
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/events/AppEvent.java",
+        "field": "id",
+        "line": 12
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/domain/events/AppEvent.java",
+        "field": "name",
+        "line": 13
+      }
+    ],
+    "unusedLocalVariables": [
+      {
+        "file": "src/main/java/io/fusion/air/microservice/security/SecureData.java",
+        "variable": "uuid",
+        "line": 388
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/server/service/ServiceEventListener.java",
+        "variable": "issuer",
+        "line": 110
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/statemachine/order/config/OrderStateChangeInterceptor.java",
+        "variable": "errorSource",
+        "line": 80
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/statemachine/order/config/OrderStateChangeInterceptor.java",
+        "variable": "errorMsg",
+        "line": 80
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/statemachine/order/config/OrderStateChangeInterceptor.java",
+        "variable": "notes",
+        "line": 80
+      }
+    ],
+    "redundantCode": [
+      {
+        "file": "src/main/java/io/fusion/air/microservice/server/config/KafkaConnectConfig.java",
+        "type": "REDUNDANT_INTERFACE",
+        "message": "Redundant superinterface Serializable for the type KafkaConnectConfig, already defined by KafkaPubSubConfig",
+        "line": 43
+      },
+      {
+        "file": "src/main/java/io/fusion/air/microservice/adapters/security/WebSecurityConfiguration.java",
+        "type": "UNUSED_CLASS",
+        "message": "The type WebSecurityConfiguration.CsrfTokenResponseHeaderBindingFilter is never used locally",
+        "line": 126
+      }
+    ]
+  },
+  "recommendations": [
+    {
+      "priority": "HIGH",
+      "category": "Security",
+      "description": "Update WebSecurityConfiguration.java to use the new Spring Security configuration approach (component-based SecurityFilterChain beans instead of deprecated WebSecurityConfigurerAdapter)"
+    },
+    {
+      "priority": "MEDIUM",
+      "category": "Code Cleanup",
+      "description": "Remove all unused imports across 15+ files"
+    },
+    {
+      "priority": "MEDIUM",
+      "category": "Code Cleanup",
+      "description": "Remove or utilize unused fields in controllers and services"
+    },
+    {
+      "priority": "LOW",
+      "category": "Code Cleanup",
+      "description": "Clean up unused local variables"
+    },
+    {
+      "priority": "MEDIUM",
+      "category": "Architecture",
+      "description": "Review Kafka consumers (ConsumerTopic1, ConsumerTopic2) - injected kafkaPubSubConfig is never used"
+    },
+    {
+      "priority": "HIGH",
+      "category": "Security",
+      "description": "Connect SonarQube for IDE to SonarQube Server/Cloud in Connected Mode for full security hotspot analysis"
+    }
+  ]
+}

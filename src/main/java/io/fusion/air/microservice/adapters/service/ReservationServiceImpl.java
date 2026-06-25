@@ -73,9 +73,13 @@ public class ReservationServiceImpl implements ReservationService {
     @Override
     @Transactional(readOnly = true)
     public List<ReservationEntity> findAll() {
+        log.info("[ENTER] findAll() - Fetching all reservations");
         try {
-            return (List<ReservationEntity>) reservationRepository.findAll();
+            List<ReservationEntity> reservations = (List<ReservationEntity>) reservationRepository.findAll();
+            log.info("[EXIT] findAll() - Retrieved {} reservations", reservations.size());
+            return reservations;
         } catch(Exception e) {
+            log.error("[EXIT] findAll() - Error retrieving reservations", e);
             e.printStackTrace();
             throw new DatabaseException("Error retrieving data!", e);
         }
@@ -90,9 +94,13 @@ public class ReservationServiceImpl implements ReservationService {
     @Override
     @Transactional(readOnly = true)
     public List<ReservationEntity> findByCustomerId(String customerId) {
+        log.info("[ENTER] findByCustomerId() - Fetching reservations for customer: {}", customerId);
         try {
-            return reservationRepository.findByCustomerId(customerId);
+            List<ReservationEntity> reservations = reservationRepository.findByCustomerId(customerId);
+            log.info("[EXIT] findByCustomerId() - Retrieved {} reservations for customer: {}", reservations.size(), customerId);
+            return reservations;
         } catch(Exception e) {
+            log.error("[EXIT] findByCustomerId() - Error retrieving reservations for customer: {}", customerId, e);
             e.printStackTrace();
             throw new DatabaseException("Error retrieving data!", e);
         }
@@ -108,10 +116,13 @@ public class ReservationServiceImpl implements ReservationService {
     @Override
     @Transactional(readOnly = true)
     public Optional<ReservationEntity> findById(String customerId, String reservationId) {
+        log.info("[ENTER] findById() - Fetching reservation for customer: {}, reservationId: {}", customerId, reservationId);
         Optional<ReservationEntity> o = reservationRepository.findByCustomerIdAndReservationId(customerId, Utils.getUUID(reservationId));
         if(o.isPresent()) {
+            log.info("[EXIT] findById() - Reservation found for reservationId: {}", reservationId);
             return o;
         }
+        log.warn("[EXIT] findById() - Reservation not found for reservationId: {}", reservationId);
         throw new DataNotFoundException("reservation Not Found for reservationId="+reservationId);
     }
 
@@ -125,10 +136,13 @@ public class ReservationServiceImpl implements ReservationService {
     @Override
     @Transactional(readOnly = true)
     public Optional<ReservationEntity> findById(String customerId, UUID reservationId) {
+        log.info("[ENTER] findById() - Fetching reservation for customer: {}, reservationId: {}", customerId, reservationId);
         Optional<ReservationEntity> o = reservationRepository.findByCustomerIdAndReservationId(customerId, reservationId);
         if(o.isPresent()) {
+            log.info("[EXIT] findById() - Reservation found for reservationId: {}", reservationId);
             return o;
         }
+        log.warn("[EXIT] findById() - Reservation not found for reservationId: {}", reservationId);
         throw new DataNotFoundException("reservation Not Found for reservationId="+reservationId);    }
 
     /**
@@ -140,11 +154,15 @@ public class ReservationServiceImpl implements ReservationService {
     @Override
     @Transactional
     public ReservationEntity save(ReservationEntity reservation) {
+        log.info("[ENTER] save() - Saving reservation for customer: {}", reservation != null ? reservation.getCustomerId() : "null");
         if(reservation == null) {
+            log.warn("[EXIT] save() - Invalid reservation data provided");
             throw new InputDataException("Invalid reservation Data");
         }
         reservation.calculateTotalValue();
-        return reservationRepository.save(reservation);
+        ReservationEntity savedReservation = reservationRepository.save(reservation);
+        log.info("[EXIT] save() - Reservation saved successfully with ID: {}", savedReservation.getReservationId());
+        return savedReservation;
     }
 
     /**
@@ -156,14 +174,17 @@ public class ReservationServiceImpl implements ReservationService {
      */
     @Transactional
     public ReservationEntity resetReservation(String customerId, String reservationId) {
+        log.info("[ENTER] resetReservation() - Resetting reservation for customer: {}, reservationId: {}", customerId, reservationId);
         Optional<ReservationEntity> reservationOpt = findById( customerId,  reservationId);
         log.info("Reset reservation ID = "+reservationId);
         if(reservationOpt.isPresent()) {
             ReservationEntity reservation = reservationOpt.get();
             reservation.resetState();
             reservationRepository.save(reservation);
+            log.info("[EXIT] resetReservation() - Reservation reset successfully: {}", reservationId);
             return reservation;
         }
+        log.warn("[EXIT] resetReservation() - Reservation not found: {}", reservationId);
         throw new DataNotFoundException("reservation Not Found for "+reservationId);
     }
 
@@ -178,8 +199,11 @@ public class ReservationServiceImpl implements ReservationService {
      * @return
      */
     public ReservationEntity handleEvent(String customerId, String reservationId, String event) {
+        log.info("[ENTER] handleEvent() - Handling event: {} for customer: {}, reservationId: {}", event, customerId, reservationId);
         ReservationEvent reservationEvent = ReservationEvent.fromString(event);
-        return handleEvent(customerId, reservationId, reservationEvent);
+        ReservationEntity result = handleEvent(customerId, reservationId, reservationEvent);
+        log.info("[EXIT] handleEvent() - Event handled: {} for reservationId: {}", event, reservationId);
+        return result;
     }
 
     /**
@@ -192,7 +216,9 @@ public class ReservationServiceImpl implements ReservationService {
      * @return
      */
     public ReservationEntity handleEvent(String customerId, String reservationId, ReservationEvent reservationEvent) {
+        log.info("[ENTER] handleEvent() - Processing event: {} for customer: {}, reservationId: {}", reservationEvent, customerId, reservationId);
         if(reservationEvent == null) {
+            log.warn("[EXIT] handleEvent() - Invalid event provided");
             throw new BusinessServiceException("Invalid Event for Reservation Processing!");
         }
         Optional<ReservationEntity> reservationOpt = findById( customerId,  reservationId);
@@ -205,6 +231,7 @@ public class ReservationServiceImpl implements ReservationService {
         // Send Event to the State Machine
         reservationStateMachineService.sendEvent(reservationEvent, reservation);
 
+        log.info("[EXIT] handleEvent() - Event processed: {} for reservationId: {}", reservationEvent, reservationId);
         return reservation;
     }
 }

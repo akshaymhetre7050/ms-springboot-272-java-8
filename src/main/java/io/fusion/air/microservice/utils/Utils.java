@@ -27,14 +27,15 @@ import java.util.stream.Stream;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 
 import io.fusion.air.microservice.domain.models.core.StandardResponse;
 import org.slf4j.MDC;
 
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * 
@@ -259,7 +260,7 @@ public final class Utils {
 		try {
 			return new ObjectMapper()
 					.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-					.findAndRegisterModules()
+					.registerModule(new JavaTimeModule())
 					.writeValueAsString(_object);
 		} catch (JsonProcessingException e) {
 			e.printStackTrace();

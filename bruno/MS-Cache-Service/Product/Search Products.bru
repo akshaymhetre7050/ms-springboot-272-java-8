@@ -1,0 +1,15 @@
+meta {
+  name: Search Products
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}{{apiPath}}/product/search?name=iPhone
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}

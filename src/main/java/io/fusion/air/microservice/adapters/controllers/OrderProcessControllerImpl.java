@@ -82,10 +82,12 @@ public class OrderProcessControllerImpl extends AbstractController {
 	@GetMapping("/customer/{customerId}")
 	@ResponseBody
 	public ResponseEntity<StandardResponse> fetchOrder(@PathVariable("customerId") String customerId) throws Exception {
+		log.info("[ENTER] fetchOrder() - Fetching orders for customer: {}", customerId);
 		log.debug("|"+name()+"|Request to Get Order For the Customer "+customerId);
 		List<OrderEntity> orders = orderService.findByCustomerId(customerId);
 		StandardResponse stdResponse = createSuccessResponse("Order Retrieved. Orders =  "+orders.size());
 		stdResponse.setPayload(orders);
+		log.info("[EXIT] fetchOrder() - Retrieved {} orders for customer: {}", orders.size(), customerId);
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -109,10 +111,12 @@ public class OrderProcessControllerImpl extends AbstractController {
 	@ResponseBody
 	public ResponseEntity<StandardResponse> fetchOrder(
 			@PathVariable("customerId") String customerId, @PathVariable("orderId") String orderId) throws Exception {
+		log.info("[ENTER] fetchOrder() - Fetching order for customer: {}, orderId: {}", customerId, orderId);
 		log.debug("|"+name()+"|Request to Get Order For the Customer "+customerId);
 		Optional<OrderEntity> order = orderService.findById(customerId, orderId);
 		StandardResponse stdResponse = createSuccessResponse("Order Retrieved!");
 		stdResponse.setPayload(order.get());
+		log.info("[EXIT] fetchOrder() - Order retrieved successfully for orderId: {}", orderId);
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -134,10 +138,12 @@ public class OrderProcessControllerImpl extends AbstractController {
 	@PostMapping("/credit/customer/{customerId}/order/{orderId}")
 	public ResponseEntity<StandardResponse> creditCheckingRequest(
 			@PathVariable("customerId") String customerId, @PathVariable("orderId") String orderId) {
+		log.info("[ENTER] creditCheckingRequest() - Processing credit approval for customer: {}, orderId: {}", customerId, orderId);
 		log.debug("|"+name()+"|Request to Credit Approval Order ID ... "+orderId);
 		OrderEntity order = orderService.processCreditApproval(customerId, orderId);
 		StandardResponse stdResponse = createSuccessResponse("Order Send for Credit Approval Request!");
 		stdResponse.setPayload(order);
+		log.info("[EXIT] creditCheckingRequest() - Credit approval request sent for orderId: {}, status: {}", orderId, order.getOrderState());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -160,10 +166,12 @@ public class OrderProcessControllerImpl extends AbstractController {
 	@PostMapping("/event/{event}/customer/{customerId}/order/{orderId}")
 	public ResponseEntity<StandardResponse> eventHandlingRequest(@PathVariable("event") String event,
 			@PathVariable("customerId") String customerId, @PathVariable("orderId") String orderId) {
+		log.info("[ENTER] eventHandlingRequest() - Handling event: {} for customer: {}, orderId: {}", event, customerId, orderId);
 		log.debug("|"+name()+"|Event Handling for Order ID ... "+orderId);
 		OrderEntity order = orderService.handleEvent(customerId, orderId, event);
 		StandardResponse stdResponse = createSuccessResponse("Order Event = "+event);
 		stdResponse.setPayload(order);
+		log.info("[EXIT] eventHandlingRequest() - Event: {} processed for orderId: {}, new state: {}", event, orderId, order.getOrderState());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -187,10 +195,12 @@ public class OrderProcessControllerImpl extends AbstractController {
 	@PostMapping("/reset/customer/{customerId}/order/{orderId}")
 	public ResponseEntity<StandardResponse> resetOrder(
 			@PathVariable("customerId") String customerId, @PathVariable("orderId") String orderId) {
+		log.info("[ENTER] resetOrder() - Resetting order state for customer: {}, orderId: {}", customerId, orderId);
 		log.debug("|"+name()+"|Request to Reset Order State. Order ID ... "+orderId);
 		OrderEntity order = orderService.resetOrder(customerId, orderId);
 		StandardResponse stdResponse = createSuccessResponse("Order State Reset!");
 		stdResponse.setPayload(order);
+		log.info("[EXIT] resetOrder() - Order state reset successfully for orderId: {}", orderId);
 		return ResponseEntity.ok(stdResponse);
 	}
 

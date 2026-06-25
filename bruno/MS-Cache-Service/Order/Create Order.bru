@@ -1,0 +1,47 @@
+meta {
+  name: Create Order
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}{{apiPath}}/order/create
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "customerId": "CUST-001",
+    "currency": "INR",
+    "totalOrderValue": 85000,
+    "orderItems": [
+      {
+        "productId": "5dcb87dd-0480-4e45-be83-ddcba3313c4f",
+        "productName": "Apple Watch 5",
+        "quantity": 1,
+        "price": 40000
+      },
+      {
+        "productId": "25886064-2a6d-417a-9040-111166f250f3",
+        "productName": "Apple Watch 6",
+        "quantity": 1,
+        "price": 45000
+      }
+    ],
+    "shippingAddress": {
+      "street": "321 Cobblestone Lane",
+      "city": "Edison",
+      "state": "NJ",
+      "country": "USA",
+      "zipCode": "08110",
+      "landmark": "Near Walmart",
+      "phone": "7321002010"
+    }
+  }
+}

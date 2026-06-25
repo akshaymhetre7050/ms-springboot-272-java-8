@@ -17,6 +17,7 @@ package io.fusion.air.microservice.server.controllers;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import io.fusion.air.microservice.adapters.security.AuthorizationRequired;
 import io.fusion.air.microservice.domain.models.core.StandardResponse;
 import io.fusion.air.microservice.server.config.ServiceConfiguration;
@@ -34,7 +35,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.annotation.RequestScope;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.HashMap;
 
 import static java.lang.invoke.MethodHandles.lookup;
@@ -114,7 +115,7 @@ public class ConfigController extends AbstractController {
 		StandardResponse stdResponse = createSuccessResponse("Config is Ready!");
 		ObjectMapper om = new ObjectMapper()
 				.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-				.findAndRegisterModules();
+				.registerModule(new JavaTimeModule());
 		String json = serviceConfig.toJSONString();
 		log.debug(name()+"|Request to Get ServiceConfiguration .1. "+json);
 		stdResponse.setPayload(serviceConfig.getConfigMap());

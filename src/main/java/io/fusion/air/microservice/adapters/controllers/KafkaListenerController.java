@@ -25,6 +25,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.slf4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.ResponseEntity;
@@ -35,6 +36,9 @@ import org.springframework.web.context.annotation.RequestScope;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import static java.lang.invoke.MethodHandles.lookup;
+import static org.slf4j.LoggerFactory.getLogger;
 
 /**
  * @author: Araf Karsh Hamid
@@ -49,6 +53,9 @@ import java.util.Map;
 @RequestScope
 @Tag(name = "Kafka Listener Controller", description = "To Manage Partitions & Start/Stop Listeners (io.f.a.m.adapters.controllers.KafkaListenerController)")
 public class KafkaListenerController extends AbstractController {
+
+    // Set Logger -> Lookup will automatically determine the class name.
+    private static final Logger log = getLogger(lookup().lookupClass());
 
     @Autowired
     private KafkaConsumerService kafkaConsumerService;
@@ -74,9 +81,11 @@ public class KafkaListenerController extends AbstractController {
     })
     @GetMapping("/consumers/topic/{topic}")
     public ResponseEntity<StandardResponse> getConsumers(@PathVariable("topic") String _topic) {
+        log.info("[ENTER] getConsumers() - Fetching consumers for topic: {}", _topic);
         Map<String, List<KafkaMemberDTO>> consumers = kafkaConsumerService.getConsumersAcrossGroups(_topic);
         StandardResponse stdResponse = createSuccessResponse("Consumers List Fetched! = "+consumers.size());
         stdResponse.setPayload(consumers);
+        log.info("[EXIT] getConsumers() - Found {} consumer groups for topic: {}", consumers.size(), _topic);
         return ResponseEntity.ok(stdResponse);
     }
 
@@ -91,6 +100,7 @@ public class KafkaListenerController extends AbstractController {
     })
     @PostMapping("/start/all")
     public ResponseEntity<StandardResponse> start() {
+        log.info("[ENTER] start() - Starting all Kafka listeners");
         registry.getListenerContainer("fusionListenerT1").start();
         registry.getListenerContainer("fusionListenerT2").start();
         StandardResponse stdResponse = createSuccessResponse("Listeners Started!");
@@ -98,6 +108,7 @@ public class KafkaListenerController extends AbstractController {
         data.put("fusionListenerT1", "Started");
         data.put("fusionListenerT2", "Started");
         stdResponse.setPayload(data);
+        log.info("[EXIT] start() - All Kafka listeners started: fusionListenerT1, fusionListenerT2");
         return ResponseEntity.ok(stdResponse);
 
     }
@@ -113,6 +124,7 @@ public class KafkaListenerController extends AbstractController {
     })
     @PostMapping("/stop/all")
     public ResponseEntity<StandardResponse>  stop() {
+        log.info("[ENTER] stop() - Stopping all Kafka listeners");
         registry.getListenerContainer("fusionListenerT1").stop();
         registry.getListenerContainer("fusionListenerT2").stop();
         StandardResponse stdResponse = createSuccessResponse("Listeners Stopped!");
@@ -120,6 +132,7 @@ public class KafkaListenerController extends AbstractController {
         data.put("fusionListenerT1", "Stopped");
         data.put("fusionListenerT2", "Stopped");
         stdResponse.setPayload(data);
+        log.info("[EXIT] stop() - All Kafka listeners stopped: fusionListenerT1, fusionListenerT2");
         return ResponseEntity.ok(stdResponse);
     }
 
@@ -134,11 +147,13 @@ public class KafkaListenerController extends AbstractController {
     })
     @PostMapping("/start/{listenerId}")
     public ResponseEntity<StandardResponse>  start(@PathVariable("listenerId") String _listenerId) {
+        log.info("[ENTER] start() - Starting Kafka listener: {}", _listenerId);
         registry.getListenerContainer(_listenerId).start();
         StandardResponse stdResponse = createSuccessResponse("Listeners Started!");
         HashMap<String, String> data = new HashMap<String, String>();
         data.put(_listenerId, "Started");
         stdResponse.setPayload(data);
+        log.info("[EXIT] start() - Kafka listener started: {}", _listenerId);
         return ResponseEntity.ok(stdResponse);
     }
 
@@ -153,11 +168,13 @@ public class KafkaListenerController extends AbstractController {
     })
     @PostMapping("/stop/{listenerId}")
     public ResponseEntity<StandardResponse>  stop(@PathVariable("listenerId") String _listenerId) {
+        log.info("[ENTER] stop() - Stopping Kafka listener: {}", _listenerId);
         registry.getListenerContainer(_listenerId).stop();
         StandardResponse stdResponse = createSuccessResponse("Listeners Stopped!");
         HashMap<String, String> data = new HashMap<String, String>();
         data.put(_listenerId, "Stopped");
         stdResponse.setPayload(data);
+        log.info("[EXIT] stop() - Kafka listener stopped: {}", _listenerId);
         return ResponseEntity.ok(stdResponse);
     }
 
@@ -174,7 +191,7 @@ public class KafkaListenerController extends AbstractController {
     public ResponseEntity<StandardResponse>  updatePartitions(
             @PathVariable("topicName") String _topicName,
             @PathVariable("partitionNumber") int _partitionNumber) {
-
+        log.info("[ENTER] updatePartitions() - Updating partitions for topic: {} to {}", _topicName, _partitionNumber);
         partitionManager.increasePartitions(_topicName, _partitionNumber);
         StandardResponse stdResponse = createSuccessResponse("Topic ="+_topicName
                                                 +" Partitions = "+_partitionNumber+" Updated!");
@@ -182,6 +199,7 @@ public class KafkaListenerController extends AbstractController {
         data.put("Topic", _topicName);
         data.put("Partitions", ""+_partitionNumber);
         stdResponse.setPayload(data);
+        log.info("[EXIT] updatePartitions() - Topic {} partitions updated to {}", _topicName, _partitionNumber);
         return ResponseEntity.ok(stdResponse);
     }
 

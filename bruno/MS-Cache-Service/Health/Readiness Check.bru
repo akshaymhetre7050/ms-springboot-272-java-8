@@ -1,0 +1,15 @@
+meta {
+  name: Readiness Check
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}{{apiPath}}/service/ready
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}

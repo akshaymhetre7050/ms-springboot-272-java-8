@@ -20,6 +20,7 @@ import io.fusion.air.microservice.domain.entities.order.CountryEntity;
 import io.fusion.air.microservice.adapters.repository.CountryRepository;
 import io.fusion.air.microservice.domain.entities.order.CountryGeoEntity;
 import io.fusion.air.microservice.domain.ports.services.CountryService;
+import org.slf4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -27,6 +28,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+
+import static java.lang.invoke.MethodHandles.lookup;
+import static org.slf4j.LoggerFactory.getLogger;
 
 /**
  * The @Transactional annotation is used in Spring to define the scope of a single logical transaction.
@@ -59,6 +63,9 @@ import java.util.List;
 @Service
 public class CountryServiceImpl implements CountryService {
 
+    // Set Logger -> Lookup will automatically determine the class name.
+    private static final Logger log = getLogger(lookup().lookupClass());
+
     @Autowired
     private CountryRepository countryRepositoryImpl;
 
@@ -71,7 +78,10 @@ public class CountryServiceImpl implements CountryService {
      */
     @Transactional(readOnly = true)
     public Page<CountryGeoEntity> getAllGeoCountries() {
-        return getAllGeoCountries(1, 10);
+        log.info("[ENTER] getAllGeoCountries() - Fetching all geo countries with default pagination");
+        Page<CountryGeoEntity> result = getAllGeoCountries(1, 10);
+        log.info("[EXIT] getAllGeoCountries() - Retrieved {} geo countries", result.getTotalElements());
+        return result;
     }
 
     /**
@@ -83,7 +93,10 @@ public class CountryServiceImpl implements CountryService {
      */
     @Transactional(readOnly = true)
     public Page<CountryGeoEntity> getAllGeoCountries(int page, int size) {
-        return countryGeoRepositoryImpl.findAll(PageRequest.of(page, size));
+        log.info("[ENTER] getAllGeoCountries() - Fetching geo countries page: {}, size: {}", page, size);
+        Page<CountryGeoEntity> result = countryGeoRepositoryImpl.findAll(PageRequest.of(page, size));
+        log.info("[EXIT] getAllGeoCountries() - Retrieved {} geo countries on page {}", result.getNumberOfElements(), page);
+        return result;
     }
 
     /**
@@ -93,7 +106,10 @@ public class CountryServiceImpl implements CountryService {
     @Override
     @Transactional(readOnly = true)
     public List<CountryEntity> getAllCountries() {
-        return (List<CountryEntity>) countryRepositoryImpl.findAll();
+        log.info("[ENTER] getAllCountries() - Fetching all countries");
+        List<CountryEntity> countries = (List<CountryEntity>) countryRepositoryImpl.findAll();
+        log.info("[EXIT] getAllCountries() - Retrieved {} countries", countries.size());
+        return countries;
     }
 
 }

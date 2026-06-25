@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MS-Cache Service API Test Report</title>
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #fd7e14;
+            --info: #17a2b8;
+            --secondary: #6c757d;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .card.success { border-left: 5px solid var(--success); }
+        .card.danger { border-left: 5px solid var(--danger); }
+        .card.warning { border-left: 5px solid var(--warning); }
+        .card.info { border-left: 5px solid var(--info); }
+        
+        .card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .card p {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+        
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 30px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: width 0.5s ease;
+        }
+        
+        .suite {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .suite-header {
+            background: var(--dark);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .suite-header:hover {
+            background: #2c3e50;
+        }
+        
+        .suite-header h2 {
+            font-size: 1.2rem;
+        }
+        
+        .suite-stats {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .stat {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+        }
+        
+        .stat.passed { background: var(--success); }
+        .stat.failed { background: var(--danger); }
+        .stat.error { background: var(--warning); }
+        
+        .suite-content {
+            padding: 0;
+        }
+        
+        .test-row {
+            display: grid;
+            grid-template-columns: 60px 120px 1fr 100px 120px 80px;
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        
+        .test-row:hover {
+            background: #f8f9fa;
+        }
+        
+        .test-row.header {
+            background: #f1f3f5;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .method {
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        
+        .method.GET { background: #61affe; color: white; }
+        .method.POST { background: #49cc90; color: white; }
+        .method.PUT { background: #fca130; color: white; }
+        .method.DELETE { background: #f93e3e; color: white; }
+        .method.PATCH { background: #50e3c2; color: white; }
+        
+        .endpoint {
+            font-family: 'Consolas', 'Monaco', monospace;
+            color: #555;
+            word-break: break-all;
+        }
+        
+        .response-time {
+            color: var(--secondary);
+        }
+        
+        .details-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .details-btn:hover {
+            background: #0056b3;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--secondary);
+        }
+        
+        .close-btn:hover {
+            color: var(--dark);
+        }
+        
+        .detail-section {
+            margin-bottom: 20px;
+        }
+        
+        .detail-section h4 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+        
+        pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            border: 1px solid #e9ecef;
+        }
+        
+        .error-message {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 5px;
+            padding: 15px;
+            color: #856404;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .test-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .test-row.header {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔬 MS-Cache Service API Test Report</h1>
+            <p>Generated: 2026-06-23 11:37:36</p>
+            <p>Base URL: http://localhost:9090/ms-cache/api/v1</p>
+        </div>
+        
+        <div class="summary-cards">
+            <div class="card success">
+                <h3>33</h3>
+                <p>Passed</p>
+            </div>
+            <div class="card danger">
+                <h3>0</h3>
+                <p>Failed</p>
+            </div>
+            <div class="card warning">
+                <h3>0</h3>
+                <p>Errors</p>
+            </div>
+            <div class="card info">
+                <h3>33</h3>
+                <p>Total Tests</p>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 100.0%; background: var(--success);">
+                100.0% Pass Rate
+            </div>
+        </div>
+        
+        
+        <div class="suite">
+            <div class="suite-header">
+                <h2>📁 Health API Tests</h2>
+                <div class="suite-stats">
+                    <span class="stat passed">✓ 4</span>
+                    <span class="stat failed">✗ 0</span>
+                    <span class="stat error">⚠ 0</span>
+                </div>
+            </div>
+            <div class="suite-content">
+                <div class="test-row header">
+                    <div>#</div>
+                    <div>Method</div>
+                    <div>Endpoint</div>
+                    <div>Status</div>
+                    <div>Time</div>
+                    <div>Details</div>
+                </div>
+                
+                <div class="test-row">
+                    <div>1</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/service/live</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.463s</div>
+                    <div><button class="details-btn" onclick="showDetails(0, 0)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>2</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/service/ready</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.037s</div>
+                    <div><button class="details-btn" onclick="showDetails(0, 1)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>3</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/service/beans</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.028s</div>
+                    <div><button class="details-btn" onclick="showDetails(0, 2)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>4</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/service/home</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.037s</div>
+                    <div><button class="details-btn" onclick="showDetails(0, 3)">View</button></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="suite">
+            <div class="suite-header">
+                <h2>📁 Config API Tests</h2>
+                <div class="suite-stats">
+                    <span class="stat passed">✓ 3</span>
+                    <span class="stat failed">✗ 0</span>
+                    <span class="stat error">⚠ 0</span>
+                </div>
+            </div>
+            <div class="suite-content">
+                <div class="test-row header">
+                    <div>#</div>
+                    <div>Method</div>
+                    <div>Endpoint</div>
+                    <div>Status</div>
+                    <div>Time</div>
+                    <div>Details</div>
+                </div>
+                
+                <div class="test-row">
+                    <div>1</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/config/env</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.064s</div>
+                    <div><button class="details-btn" onclick="showDetails(1, 0)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>2</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/config/map</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.028s</div>
+                    <div><button class="details-btn" onclick="showDetails(1, 1)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>3</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/config/log</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.027s</div>
+                    <div><button class="details-btn" onclick="showDetails(1, 2)">View</button></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="suite">
+            <div class="suite-header">
+                <h2>📁 Echo API Tests</h2>
+                <div class="suite-stats">
+                    <span class="stat passed">✓ 3</span>
+                    <span class="stat failed">✗ 0</span>
+                    <span class="stat error">⚠ 0</span>
+                </div>
+            </div>
+            <div class="suite-content">
+                <div class="test-row header">
+                    <div>#</div>
+                    <div>Method</div>
+                    <div>Endpoint</div>
+                    <div>Status</div>
+                    <div>Time</div>
+                    <div>Details</div>
+                </div>
+                
+                <div class="test-row">
+                    <div>1</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/service/echo</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.065s</div>
+                    <div><button class="details-btn" onclick="showDetails(2, 0)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>2</div>
+                    <div><span class="method POST">POST</span></div>
+                    <div class="endpoint">/service/echo</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.104s</div>
+                    <div><button class="details-btn" onclick="showDetails(2, 1)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>3</div>
+                    <div><span class="method POST">POST</span></div>
+                    <div class="endpoint">/service/echo/world</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.036s</div>
+                    <div><button class="details-btn" onclick="showDetails(2, 2)">View</button></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="suite">
+            <div class="suite-header">
+                <h2>📁 Product API Tests</h2>
+                <div class="suite-stats">
+                    <span class="stat passed">✓ 7</span>
+                    <span class="stat failed">✗ 0</span>
+                    <span class="stat error">⚠ 0</span>
+                </div>
+            </div>
+            <div class="suite-content">
+                <div class="test-row header">
+                    <div>#</div>
+                    <div>Method</div>
+                    <div>Endpoint</div>
+                    <div>Status</div>
+                    <div>Time</div>
+                    <div>Details</div>
+                </div>
+                
+                <div class="test-row">
+                    <div>1</div>
+                    <div><span class="method POST">POST</span></div>
+                    <div class="endpoint">/product/create</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.297s</div>
+                    <div><button class="details-btn" onclick="showDetails(3, 0)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>2</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/product/all/</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.168s</div>
+                    <div><button class="details-btn" onclick="showDetails(3, 1)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>3</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/product/search/product/Test</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.150s</div>
+                    <div><button class="details-btn" onclick="showDetails(3, 2)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>4</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/product/search/price/50</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.067s</div>
+                    <div><button class="details-btn" onclick="showDetails(3, 3)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>5</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/product/search/active/</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.033s</div>
+                    <div><button class="details-btn" onclick="showDetails(3, 4)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>6</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/product/search/product/Test/price/10</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.069s</div>
+                    <div><button class="details-btn" onclick="showDetails(3, 5)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>7</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/product/search/product/Test/price/10/location/12345</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.043s</div>
+                    <div><button class="details-btn" onclick="showDetails(3, 6)">View</button></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="suite">
+            <div class="suite-header">
+                <h2>📁 Country API Tests</h2>
+                <div class="suite-stats">
+                    <span class="stat passed">✓ 3</span>
+                    <span class="stat failed">✗ 0</span>
+                    <span class="stat error">⚠ 0</span>
+                </div>
+            </div>
+            <div class="suite-content">
+                <div class="test-row header">
+                    <div>#</div>
+                    <div>Method</div>
+                    <div>Endpoint</div>
+                    <div>Status</div>
+                    <div>Time</div>
+                    <div>Details</div>
+                </div>
+                
+                <div class="test-row">
+                    <div>1</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/country/all/</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.087s</div>
+                    <div><button class="details-btn" onclick="showDetails(4, 0)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>2</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/country/geo/all/</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.102s</div>
+                    <div><button class="details-btn" onclick="showDetails(4, 1)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>3</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/country/geo/page/0/size/10</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.024s</div>
+                    <div><button class="details-btn" onclick="showDetails(4, 2)">View</button></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="suite">
+            <div class="suite-header">
+                <h2>📁 Cart API Tests</h2>
+                <div class="suite-stats">
+                    <span class="stat passed">✓ 4</span>
+                    <span class="stat failed">✗ 0</span>
+                    <span class="stat error">⚠ 0</span>
+                </div>
+            </div>
+            <div class="suite-content">
+                <div class="test-row header">
+                    <div>#</div>
+                    <div>Method</div>
+                    <div>Endpoint</div>
+                    <div>Status</div>
+                    <div>Time</div>
+                    <div>Details</div>
+                </div>
+                
+                <div class="test-row">
+                    <div>1</div>
+                    <div><span class="method POST">POST</span></div>
+                    <div class="endpoint">/cart/add</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.243s</div>
+                    <div><button class="details-btn" onclick="showDetails(5, 0)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>2</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/cart/all</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.065s</div>
+                    <div><button class="details-btn" onclick="showDetails(5, 1)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>3</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/cart/customer/CUST-001</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.052s</div>
+                    <div><button class="details-btn" onclick="showDetails(5, 2)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>4</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/cart/customer/CUST-001/price/100</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.042s</div>
+                    <div><button class="details-btn" onclick="showDetails(5, 3)">View</button></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="suite">
+            <div class="suite-header">
+                <h2>📁 Order API Tests</h2>
+                <div class="suite-stats">
+                    <span class="stat passed">✓ 3</span>
+                    <span class="stat failed">✗ 0</span>
+                    <span class="stat error">⚠ 0</span>
+                </div>
+            </div>
+            <div class="suite-content">
+                <div class="test-row header">
+                    <div>#</div>
+                    <div>Method</div>
+                    <div>Endpoint</div>
+                    <div>Status</div>
+                    <div>Time</div>
+                    <div>Details</div>
+                </div>
+                
+                <div class="test-row">
+                    <div>1</div>
+                    <div><span class="method POST">POST</span></div>
+                    <div class="endpoint">/order/save</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.158s</div>
+                    <div><button class="details-btn" onclick="showDetails(6, 0)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>2</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/order/all</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.071s</div>
+                    <div><button class="details-btn" onclick="showDetails(6, 1)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>3</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/order/customer/CUST-001</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.045s</div>
+                    <div><button class="details-btn" onclick="showDetails(6, 2)">View</button></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="suite">
+            <div class="suite-header">
+                <h2>📁 Order Process API Tests</h2>
+                <div class="suite-stats">
+                    <span class="stat passed">✓ 2</span>
+                    <span class="stat failed">✗ 0</span>
+                    <span class="stat error">⚠ 0</span>
+                </div>
+            </div>
+            <div class="suite-content">
+                <div class="test-row header">
+                    <div>#</div>
+                    <div>Method</div>
+                    <div>Endpoint</div>
+                    <div>Status</div>
+                    <div>Time</div>
+                    <div>Details</div>
+                </div>
+                
+                <div class="test-row">
+                    <div>1</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/order/process/customer/CUST-001</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.061s</div>
+                    <div><button class="details-btn" onclick="showDetails(7, 0)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>2</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/order/process/customer/CUST-001/order/ORD-001</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.029s</div>
+                    <div><button class="details-btn" onclick="showDetails(7, 1)">View</button></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="suite">
+            <div class="suite-header">
+                <h2>📁 Reservation API Tests</h2>
+                <div class="suite-stats">
+                    <span class="stat passed">✓ 3</span>
+                    <span class="stat failed">✗ 0</span>
+                    <span class="stat error">⚠ 0</span>
+                </div>
+            </div>
+            <div class="suite-content">
+                <div class="test-row header">
+                    <div>#</div>
+                    <div>Method</div>
+                    <div>Endpoint</div>
+                    <div>Status</div>
+                    <div>Time</div>
+                    <div>Details</div>
+                </div>
+                
+                <div class="test-row">
+                    <div>1</div>
+                    <div><span class="method POST">POST</span></div>
+                    <div class="endpoint">/reservation/save</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.185s</div>
+                    <div><button class="details-btn" onclick="showDetails(8, 0)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>2</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/reservation/all</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.035s</div>
+                    <div><button class="details-btn" onclick="showDetails(8, 1)">View</button></div>
+                </div>
+
+                <div class="test-row">
+                    <div>3</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/reservation/customer/CUST-001</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.056s</div>
+                    <div><button class="details-btn" onclick="showDetails(8, 2)">View</button></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="suite">
+            <div class="suite-header">
+                <h2>📁 Token API Tests</h2>
+                <div class="suite-stats">
+                    <span class="stat passed">✓ 1</span>
+                    <span class="stat failed">✗ 0</span>
+                    <span class="stat error">⚠ 0</span>
+                </div>
+            </div>
+            <div class="suite-content">
+                <div class="test-row header">
+                    <div>#</div>
+                    <div>Method</div>
+                    <div>Endpoint</div>
+                    <div>Status</div>
+                    <div>Time</div>
+                    <div>Details</div>
+                </div>
+                
+                <div class="test-row">
+                    <div>1</div>
+                    <div><span class="method GET">GET</span></div>
+                    <div class="endpoint">/tokens/publickey</div>
+                    <div><span class="badge" style="background-color: #28a745;">PASSED</span></div>
+                    <div class="response-time">0.043s</div>
+                    <div><button class="details-btn" onclick="showDetails(9, 0)">View</button></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>MS-Cache Service API Validator v1.0.0 | Total Duration: 3.02s</p>
+        </div>
+    </div>
+    
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Test Details</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+    
+    <script>
+        const testDetails = [[{"name": "GET /service/live", "endpoint": "/service/live", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.46338987350463867, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:33.781596900", "success": true, "code": "13200", "msg": "Service is OK!", "payload": []}, "error_message": null, "timestamp": "2026-06-23T11:37:33.946573"}, {"name": "GET /service/ready", "endpoint": "/service/ready", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.03657889366149902, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:33.976757700", "success": true, "code": "13200", "msg": "Service is Ready!", "payload": []}, "error_message": null, "timestamp": "2026-06-23T11:37:33.983241"}, {"name": "GET /service/beans", "endpoint": "/service/beans", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.02840900421142578, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:33.994298700", "success": true, "code": "13200", "msg": "Beans List!", "payload": [["Order-Auto-Transition", "Order-Error-Handler", "Order-State-Machine-Factory", "Reservation-Auto-Transition", "Reservation-Completed", "Reservation-Error-Handler", "Reservation-Flight-Completed", "Reservation-Flight-Rollback-Ack", "Reservation-Flight-Rollback-Event", "Reservation-Flight-Rollback-Required", "Reservation-Hotel-Completed", "Reservation-Hotel-Confirmed", "Reservation-Hotel-Declined", "Reservation-Hotel-Request", "Reservation-Hotel-Rollback", "Reservation-Hotel-Rollback-Ack", "Reservation-Hotel-Rollback-Event", "Reservation-Payment-Approved", "Reservation-Payment-Declined", "Reservation-Payment-Request", "Reservation-Rental-Completed", "Reservation-Rental-Confirmed", "Reservation-Rental-Declined", "Reservation-Rental-Request", "Reservation-Rental-Rollback", "Reservation-Rental-Rollback-Ack", "Reservation-Rental-Rollback-Event", "Reservation-Rollback-Event", "Reservation-Send-Invoice", "Reservation-Send-Travel-Details", "Reservation-Start-Rollback-Event", "Reservation-Start-Rollback-Process", "Reservation-State-Machine-Factory", "Reservation-Terminated", "Reservation-Trip-Cancelled", "Reservation-Trip-Confirmed", "Reservation-flight-Confirmed", "Reservation-flight-Request", "Reservation-flight-Rollback", "Reservation-flight-declined", "actuatorCustomizer", "actuatorOpenApiCustomizer", "actuatorProvider", "additionalModelsConverter", "allPublicApi", "annotationActionEndpointMapping", "appExternalServiceImpl", "appPublicApi", "applicationAvailability", "applicationTaskExecutor", "auditAwareConfig", "auditorProvider", "authenticationEventPublisher", "authenticationManagerBuilder", "authorizeRequestAspect", "bankNotificationConfig", "basicErrorController", "beanNameHandlerMapping", "beanNameViewResolver", "braveCurrentTraceContext", "bravePropagator", "braveSampler", "braveSpanCustomizer", "braveTracer", "braveTracerBridge", "braveTracing", "buildOpenAPI", "cacheAutoConfigurationValidator", "cacheConfiguration", "cacheInterceptor", "cacheManager", "cacheManagerCustomizers", "cacheMetricsRegistrar", "cacheOperationSource", "cacheSetup", "cartControllerImpl", "cartRepository", "cartServiceImpl", "characterEncodingFilter", "checkReservationValidity", "claimsManager", "classLoaderMetrics", "commandLineRunner", "compositeSpanHandler", "configController", "configPublicApi", "consumerFactory", "consumerTopic1", "consumerTopic2", "controllerEndpointDiscoverer", "controllerEndpointHandlerMapping", "controllerExposeExcludePropertyEndpointFilter", "conventionErrorViewResolver", "conversionServicePostProcessor", "correlationFieldsCorrelationScopeCustomizer", "correlationScopeDecorator", "corsConfigurer", "countryControllerImpl", "countryGeoRepository", "countryRepository", "countryServiceImpl", "createAdminClient", "creditApprovedAction", "creditCheckAction", "creditCheckRequiredGuard", "creditDeniedAction", "cryptoKeyGenerator", "currentSpanCustomizer", "customGlobalHeaders", "data-jpa.repository-aot-processor#0", "data-redis.repository-aot-processor#0", "dataSourceScriptDatabaseInitializer", "databaseConfig", "databaseSetup", "dbHealthContributor", "defaultKafkaStreamsBuilder", "defaultKafkaStreamsConfig", "defaultMethodEndpointAdapter", "defaultServletHandlerMapping", "defaultTracingObservationHandler", "defaultValidator", "defaultViewResolver", "delegatingApplicationListener", "delegatingMethodParameterCustomizer", "diskSpaceHealthIndicator", "diskSpaceMetrics", "dispatcherServlet", "dispatcherServletRegistration", "doFlightBooking", "doHotelBooking", "doRentalBooking", "eagerTaskExecutorMetrics", "echoAppService", "echoController", "echoService", "echoSessionService", "emBeanDefinitionRegistrarPostProcessor", "enableGlobalAuthenticationAutowiredConfigurer", "endpointCachingOperationInvokerAdvisor", "endpointMediaTypes", "endpointObjectMapper", "endpointObjectMapperWebMvcConfigurer", "endpointOperationParameterMapper", "entityManagerFactory", "entityManagerFactoryBuilder", "error", "errorAttributes", "errorPageCustomizer", "errorPageRegistrarBeanPostProcessor", "exceptionHandlerAdvice", "fileDescriptorMetrics", "fileSupportConverter", "fileWatcher", "flashMapManager", "formContentFilter", "forwardedHeaderFilter", "genericReturnTypeParser", "h2Console", "h2DataSource", "handlerExceptionResolver", "handlerFunctionAdapter", "headerManager", "healthContributorRegistry", "healthController", "healthEndpoint", "healthEndpointGroupMembershipValidator", "healthEndpointGroups", "healthEndpointGroupsBeanPostProcessor", "healthEndpointWebExtension", "healthEndpointWebMvcHandlerMapping", "healthHttpCodeStatusMapper", "healthStatusAggregator", "hikariDataSourceMeterBinder", "httpFirewall", "httpMessageConvertersRestClientCustomizer", "httpRequestHandlerAdapter", "indexPageTransformer", "initializeAuthenticationProviderBeanManagerConfigurer", "initializeUserDetailsBeanManagerConfigurer", "inputValidatorAdvice", "io.fusion.air.microservice.server.filters.ServiceRequestFilterRegistrar", "isAllAcksReceived", "jacksonGeoModule", "jacksonObjectMapperBuilder", "java.lang.Object", "jdbcClient", "jdbcTemplate", "jpa.CartRepository.fragments#0", "jpa.CountryGeoRepository.fragments#0", "jpa.CountryRepository.fragments#0", "jpa.OrderRepository.fragments#0", "jpa.ProductRepository.fragments#0", "jpa.ReservationRepository.fragments#0", "jpa.named-queries#0", "jpa.named-queries#1", "jpa.named-queries#2", "jpa.named-queries#3", "jpa.named-queries#4", "jpa.named-queries#5", "jpaAuditingHandler", "jpaContext", "jpaMappingContext", "jpaSharedEM_AWC_entityManagerFactory", "jpaSharedEM_entityManagerFactory", "jpaVendorAdapter", "jsonComponentModule", "jsonMixinModule", "jsonMixinModuleEntries", "jsonWebToken", "jvmCompilationMetrics", "jvmGcMetrics", "jvmHeapPressureMetrics", "jvmInfoMetrics", "jvmMemoryMetrics", "jvmThreadMetrics", "kafkaAdmin", "kafkaCDCController", "kafkaConnectConfig", "kafkaConnectSetup", "kafkaConnectionDetails", "kafkaConsumerMetrics", "kafkaConsumerService", "kafkaListenerContainerFactory", "kafkaListenerContainerFactoryConfigurer", "kafkaListenerController", "kafkaPartitionManager", "kafkaProducerAcksByAll", "kafkaProducerAcksByLeader", "kafkaProducerAcksByNone", "kafkaProducerConfig", "kafkaProducerController", "kafkaProducerListener", "kafkaProducerMetrics", "kafkaProducerTemplate", "kafkaPubSubConfig", "kafkaPubSubSetup", "kafkaSSEController", "kafkaStreamProcessManager", "kafkaStreamSetup", "kafkaStreamsConfig", "kafkaStreamsController", "kafkaStreamsFactoryBeanConfigurer", "kafkaStreamsMetrics", "kafkaStreamsTopicsCreator", "kafkaTemplate", "kafkaTemplateAcksAll", "kafkaTemplateAcksOne", "kafkaTemplateAcksZero", "kafkaTopic1Creator", "kafkaTopic2Creator", "keyValueMappingContext", "lettuceClientResources", "lettuceMetrics", "lifecycleProcessor", "localSpringDocParameterNameDiscoverer", "localeCharsetMappingsCustomizer", "localeResolver", "logFilter", "logbackMetrics", "management.endpoint.health-org.springframework.boot.actuate.autoconfigure.health.HealthEndpointProperties", "management.endpoints.web-org.springframework.boot.actuate.autoconfigure.endpoint.web.WebEndpointProperties", "management.endpoints.web.cors-org.springframework.boot.actuate.autoconfigure.endpoint.web.CorsEndpointProperties", "management.health.db-org.springframework.boot.actuate.autoconfigure.jdbc.DataSourceHealthIndicatorProperties", "management.health.diskspace-org.springframework.boot.actuate.autoconfigure.system.DiskSpaceHealthIndicatorProperties", "management.info-org.springframework.boot.actuate.autoconfigure.info.InfoContributorProperties", "management.metrics-org.springframework.boot.actuate.autoconfigure.metrics.MetricsProperties", "management.observations-org.springframework.boot.actuate.autoconfigure.observation.ObservationProperties", "management.server-org.springframework.boot.actuate.autoconfigure.web.server.ManagementServerProperties", "management.simple.metrics.export-org.springframework.boot.actuate.autoconfigure.metrics.export.simple.SimpleProperties", "management.tracing-org.springframework.boot.actuate.autoconfigure.tracing.TracingProperties", "managementServletContext", "mappingJackson2HttpMessageConverter", "mdcCorrelationScopeDecoratorBuilder", "messageConverters", "messageDispatcherServlet", "meterRegistryCloser", "meterRegistryPostProcessor", "methodValidationPostProcessor", "metricsAndTracingObservationHandlerGrouping", "metricsHttpClientUriTagFilter", "metricsHttpServerUriTagFilter", "metricsRepositoryMethodInvocationListener", "metricsRepositoryMethodInvocationListenerBeanPostProcessor", "micrometerClock", "micrometerOptions", "modelConverterRegistrar", "multipartConfigElement", "multipartResolver", "multipleOpenApiResource", "mvcContentNegotiationManager", "mvcConversionService", "mvcHandlerMappingIntrospector", "mvcHandlerMappingIntrospectorRequestTransformer", "mvcPathMatcher", "mvcPatternParser", "mvcResourceUrlProvider", "mvcUriComponentsContributor", "mvcUrlPathHelper", "mvcValidator", "mvcViewResolver", "myService1", "myService2", "myService3", "namedParameterJdbcTemplate", "objectMapper", "objectPostProcessor", "observabilitySchedulingConfigurer", "observationRegistry", "observationRegistryPostProcessor", "observationRestClientCustomizer", "observationRestTemplateCustomizer", "observedAspect", "offsetResolver", "openAPIBuilder", "openApiResource", "openEntityManagerInViewInterceptor", "openEntityManagerInViewInterceptorConfigurer", "operationBuilder", "orderCancelledAction", "orderControllerImpl", "orderDeliveredAction", "orderHistoryService", "orderInTransitAction", "orderPackagingAction", "orderProcessControllerImpl", "orderReadyToShipAction", "orderRepository", "orderReturnedAction", "orderServiceImpl", "orderShippedAction", "orderStateChangeInterceptor", "orderStateDetails", "orderStateMachineActions", "orderStateMachineConfig", "orderStateMachineErrorHandler", "orderStateMachineGuards", "orderStateMachineListenerAdapter", "orderStateMachineManager", "org.springdoc.core.configuration.SpringDocConfiguration", "org.springdoc.core.configuration.SpringDocConfiguration$OpenApiResourceAdvice", "org.springdoc.core.configuration.SpringDocConfiguration$QuerydslProvider", "org.springdoc.core.configuration.SpringDocConfiguration$SpringDocActuatorConfiguration", "org.springdoc.core.configuration.SpringDocConfiguration$SpringDocSpringDataWebPropertiesProvider", "org.springdoc.core.configuration.SpringDocConfiguration$SpringDocWebFluxSupportConfiguration", "org.springdoc.core.configuration.SpringDocConfiguration$WebConversionServiceConfiguration", "org.springdoc.core.configuration.SpringDocPageableConfiguration", "org.springdoc.core.configuration.SpringDocSecurityConfiguration", "org.springdoc.core.configuration.SpringDocSecurityConfiguration$SpringSecurityLoginEndpointConfiguration", "org.springdoc.core.configuration.SpringDocSortConfiguration", "org.springdoc.core.configuration.SpringDocUIConfiguration", "org.springdoc.core.properties.SpringDocConfigProperties", "org.springdoc.core.properties.SwaggerUiConfigParameters", "org.springdoc.core.properties.SwaggerUiConfigProperties", "org.springdoc.core.properties.SwaggerUiOAuthProperties", "org.springdoc.webmvc.core.configuration.MultipleOpenApiSupportConfiguration", "org.springdoc.webmvc.core.configuration.SpringDocWebMvcConfiguration", "org.springdoc.webmvc.core.configuration.SpringDocWebMvcConfiguration$SpringDocWebMvcActuatorConfiguration", "org.springdoc.webmvc.core.configuration.SpringDocWebMvcConfiguration$SpringDocWebMvcRouterConfiguration", "org.springdoc.webmvc.ui.SwaggerConfig", "org.springframework.aop.config.internalAutoProxyCreator", "org.springframework.boot.actuate.autoconfigure.availability.AvailabilityHealthContributorAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.data.redis.RedisHealthContributorAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.data.redis.RedisReactiveHealthContributorAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.endpoint.EndpointAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.endpoint.jackson.JacksonEndpointAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.endpoint.web.ServletEndpointManagementContextConfiguration", "org.springframework.boot.actuate.autoconfigure.endpoint.web.ServletEndpointManagementContextConfiguration$WebMvcServletEndpointManagementContextConfiguration", "org.springframework.boot.actuate.autoconfigure.endpoint.web.WebEndpointAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.endpoint.web.WebEndpointAutoConfiguration$WebEndpointServletConfiguration", "org.springframework.boot.actuate.autoconfigure.endpoint.web.servlet.WebMvcEndpointManagementContextConfiguration", "org.springframework.boot.actuate.autoconfigure.health.HealthContributorAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.health.HealthEndpointAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.health.HealthEndpointConfiguration", "org.springframework.boot.actuate.autoconfigure.health.HealthEndpointWebExtensionConfiguration", "org.springframework.boot.actuate.autoconfigure.health.HealthEndpointWebExtensionConfiguration$MvcAdditionalHealthEndpointPathsConfiguration", "org.springframework.boot.actuate.autoconfigure.health.ReactiveHealthEndpointConfiguration", "org.springframework.boot.actuate.autoconfigure.info.InfoContributorAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.jdbc.DataSourceHealthContributorAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.CompositeMeterRegistryAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.JvmMetricsAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.KafkaMetricsAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.KafkaMetricsAutoConfiguration$KafkaStreamsMetricsConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.LogbackMetricsAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.MetricsAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.SystemMetricsAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.cache.CacheMeterBinderProvidersConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.cache.CacheMeterBinderProvidersConfiguration$RedisCacheMeterBinderProviderConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.cache.CacheMetricsAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.cache.CacheMetricsRegistrarConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.data.RepositoryMetricsAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.export.simple.SimpleMetricsExportAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.integration.IntegrationMetricsAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.jdbc.DataSourcePoolMetricsAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.jdbc.DataSourcePoolMetricsAutoConfiguration$HikariDataSourceMetricsConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.redis.LettuceMetricsAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.startup.StartupTimeMetricsListenerAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.task.TaskExecutorMetricsAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.metrics.web.tomcat.TomcatMetricsAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.observation.ObservationAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.observation.ObservationAutoConfiguration$MeterObservationHandlerConfiguration", "org.springframework.boot.actuate.autoconfigure.observation.ObservationAutoConfiguration$MeterObservationHandlerConfiguration$TracingAndMetricsObservationHandlerConfiguration", "org.springframework.boot.actuate.autoconfigure.observation.ObservationAutoConfiguration$MetricsWithTracingConfiguration", "org.springframework.boot.actuate.autoconfigure.observation.ObservationAutoConfiguration$ObservedAspectConfiguration", "org.springframework.boot.actuate.autoconfigure.observation.web.client.HttpClientObservationsAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.observation.web.client.HttpClientObservationsAutoConfiguration$MeterFilterConfiguration", "org.springframework.boot.actuate.autoconfigure.observation.web.client.RestClientObservationConfiguration", "org.springframework.boot.actuate.autoconfigure.observation.web.client.RestTemplateObservationConfiguration", "org.springframework.boot.actuate.autoconfigure.observation.web.servlet.WebMvcObservationAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.observation.web.servlet.WebMvcObservationAutoConfiguration$MeterFilterConfiguration", "org.springframework.boot.actuate.autoconfigure.scheduling.ScheduledTasksObservabilityAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.security.servlet.SecurityRequestMatchersManagementContextConfiguration", "org.springframework.boot.actuate.autoconfigure.security.servlet.SecurityRequestMatchersManagementContextConfiguration$MvcRequestMatcherConfiguration", "org.springframework.boot.actuate.autoconfigure.system.DiskSpaceHealthContributorAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.tracing.BraveAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.tracing.BravePropagationConfigurations$NoPropagation", "org.springframework.boot.actuate.autoconfigure.tracing.BravePropagationConfigurations$PropagationWithBaggage", "org.springframework.boot.actuate.autoconfigure.tracing.MicrometerTracingAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.web.server.ManagementContextAutoConfiguration", "org.springframework.boot.actuate.autoconfigure.web.server.ManagementContextAutoConfiguration$SameManagementContextConfiguration", "org.springframework.boot.actuate.autoconfigure.web.server.ManagementContextAutoConfiguration$SameManagementContextConfiguration$EnableSameManagementContextConfiguration", "org.springframework.boot.actuate.autoconfigure.web.servlet.ServletManagementContextAutoConfiguration", "org.springframework.boot.autoconfigure.AutoConfigurationPackages", "org.springframework.boot.autoconfigure.aop.AopAutoConfiguration", "org.springframework.boot.autoconfigure.aop.AopAutoConfiguration$AspectJAutoProxyingConfiguration", "org.springframework.boot.autoconfigure.aop.AopAutoConfiguration$AspectJAutoProxyingConfiguration$CglibAutoProxyConfiguration", "org.springframework.boot.autoconfigure.availability.ApplicationAvailabilityAutoConfiguration", "org.springframework.boot.autoconfigure.cache.CacheAutoConfiguration", "org.springframework.boot.autoconfigure.cache.RedisCacheConfiguration", "org.springframework.boot.autoconfigure.context.ConfigurationPropertiesAutoConfiguration", "org.springframework.boot.autoconfigure.context.LifecycleAutoConfiguration", "org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration", "org.springframework.boot.autoconfigure.dao.PersistenceExceptionTranslationAutoConfiguration", "org.springframework.boot.autoconfigure.data.redis.LettuceConnectionConfiguration", "org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration", "org.springframework.boot.autoconfigure.data.redis.RedisReactiveAutoConfiguration", "org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration", "org.springframework.boot.autoconfigure.data.web.SpringDataWebAutoConfiguration", "org.springframework.boot.autoconfigure.domain.EntityScanPackages", "org.springframework.boot.autoconfigure.h2.H2ConsoleAutoConfiguration", "org.springframework.boot.autoconfigure.http.HttpMessageConvertersAutoConfiguration", "org.springframework.boot.autoconfigure.http.HttpMessageConvertersAutoConfiguration$StringHttpMessageConverterConfiguration", "org.springframework.boot.autoconfigure.http.JacksonHttpMessageConvertersConfiguration", "org.springframework.boot.autoconfigure.http.JacksonHttpMessageConvertersConfiguration$MappingJackson2HttpMessageConverterConfiguration", "org.springframework.boot.autoconfigure.info.ProjectInfoAutoConfiguration", "org.springframework.boot.autoconfigure.internalCachingMetadataReaderFactory", "org.springframework.boot.autoconfigure.jackson.JacksonAutoConfiguration", "org.springframework.boot.autoconfigure.jackson.JacksonAutoConfiguration$Jackson2ObjectMapperBuilderCustomizerConfiguration", "org.springframework.boot.autoconfigure.jackson.JacksonAutoConfiguration$JacksonMixinConfiguration", "org.springframework.boot.autoconfigure.jackson.JacksonAutoConfiguration$JacksonObjectMapperBuilderConfiguration", "org.springframework.boot.autoconfigure.jackson.JacksonAutoConfiguration$JacksonObjectMapperConfiguration", "org.springframework.boot.autoconfigure.jackson.JacksonAutoConfiguration$ParameterNamesModuleConfiguration", "org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration", "org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration$JdbcTransactionManagerConfiguration", "org.springframework.boot.autoconfigure.jdbc.JdbcClientAutoConfiguration", "org.springframework.boot.autoconfigure.jdbc.JdbcTemplateAutoConfiguration", "org.springframework.boot.autoconfigure.jdbc.JdbcTemplateConfiguration", "org.springframework.boot.autoconfigure.jdbc.NamedParameterJdbcTemplateConfiguration", "org.springframework.boot.autoconfigure.kafka.KafkaAnnotationDrivenConfiguration", "org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration", "org.springframework.boot.autoconfigure.kafka.KafkaStreamsAnnotationDrivenConfiguration", "org.springframework.boot.autoconfigure.netty.NettyAutoConfiguration", "org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration", "org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaConfiguration", "org.springframework.boot.autoconfigure.orm.jpa.JpaBaseConfiguration$JpaWebConfiguration", "org.springframework.boot.autoconfigure.reactor.ReactorAutoConfiguration", "org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration", "org.springframework.boot.autoconfigure.security.servlet.SecurityFilterAutoConfiguration", "org.springframework.boot.autoconfigure.security.servlet.SpringBootWebSecurityConfiguration", "org.springframework.boot.autoconfigure.sql.init.DataSourceInitializationConfiguration", "org.springframework.boot.autoconfigure.sql.init.SqlInitializationAutoConfiguration", "org.springframework.boot.autoconfigure.ssl.SslAutoConfiguration", "org.springframework.boot.autoconfigure.task.TaskExecutionAutoConfiguration", "org.springframework.boot.autoconfigure.task.TaskExecutorConfigurations$SimpleAsyncTaskExecutorBuilderConfiguration", "org.springframework.boot.autoconfigure.task.TaskExecutorConfigurations$TaskExecutorBuilderConfiguration", "org.springframework.boot.autoconfigure.task.TaskExecutorConfigurations$TaskExecutorConfiguration", "org.springframework.boot.autoconfigure.task.TaskExecutorConfigurations$ThreadPoolTaskExecutorBuilderConfiguration", "org.springframework.boot.autoconfigure.task.TaskSchedulingAutoConfiguration", "org.springframework.boot.autoconfigure.task.TaskSchedulingConfigurations$SimpleAsyncTaskSchedulerBuilderConfiguration", "org.springframework.boot.autoconfigure.task.TaskSchedulingConfigurations$TaskSchedulerBuilderConfiguration", "org.springframework.boot.autoconfigure.task.TaskSchedulingConfigurations$TaskSchedulerConfiguration", "org.springframework.boot.autoconfigure.task.TaskSchedulingConfigurations$ThreadPoolTaskSchedulerBuilderConfiguration", "org.springframework.boot.autoconfigure.transaction.TransactionAutoConfiguration", "org.springframework.boot.autoconfigure.transaction.TransactionAutoConfiguration$TransactionTemplateConfiguration", "org.springframework.boot.autoconfigure.transaction.TransactionManagerCustomizationAutoConfiguration", "org.springframework.boot.autoconfigure.transaction.jta.JtaAutoConfiguration", "org.springframework.boot.autoconfigure.validation.ValidationAutoConfiguration", "org.springframework.boot.autoconfigure.web.client.RestClientAutoConfiguration", "org.springframework.boot.autoconfigure.web.client.RestTemplateAutoConfiguration", "org.springframework.boot.autoconfigure.web.embedded.EmbeddedWebServerFactoryCustomizerAutoConfiguration", "org.springframework.boot.autoconfigure.web.embedded.EmbeddedWebServerFactoryCustomizerAutoConfiguration$TomcatWebServerFactoryCustomizerConfiguration", "org.springframework.boot.autoconfigure.web.servlet.DispatcherServletAutoConfiguration", "org.springframework.boot.autoconfigure.web.servlet.DispatcherServletAutoConfiguration$DispatcherServletConfiguration", "org.springframework.boot.autoconfigure.web.servlet.DispatcherServletAutoConfiguration$DispatcherServletRegistrationConfiguration", "org.springframework.boot.autoconfigure.web.servlet.HttpEncodingAutoConfiguration", "org.springframework.boot.autoconfigure.web.servlet.MultipartAutoConfiguration", "org.springframework.boot.autoconfigure.web.servlet.ServletWebServerFactoryAutoConfiguration", "org.springframework.boot.autoconfigure.web.servlet.ServletWebServerFactoryConfiguration$EmbeddedTomcat", "org.springframework.boot.autoconfigure.web.servlet.WebMvcAutoConfiguration", "org.springframework.boot.autoconfigure.web.servlet.WebMvcAutoConfiguration$EnableWebMvcConfiguration", "org.springframework.boot.autoconfigure.web.servlet.WebMvcAutoConfiguration$WebMvcAutoConfigurationAdapter", "org.springframework.boot.autoconfigure.web.servlet.error.ErrorMvcAutoConfiguration", "org.springframework.boot.autoconfigure.web.servlet.error.ErrorMvcAutoConfiguration$DefaultErrorViewResolverConfiguration", "org.springframework.boot.autoconfigure.web.servlet.error.ErrorMvcAutoConfiguration$WhitelabelErrorViewConfiguration", "org.springframework.boot.autoconfigure.webservices.WebServicesAutoConfiguration", "org.springframework.boot.autoconfigure.webservices.WebServicesAutoConfiguration$WsConfiguration", "org.springframework.boot.autoconfigure.webservices.client.WebServiceTemplateAutoConfiguration", "org.springframework.boot.autoconfigure.websocket.servlet.WebSocketMessagingAutoConfiguration", "org.springframework.boot.autoconfigure.websocket.servlet.WebSocketServletAutoConfiguration", "org.springframework.boot.autoconfigure.websocket.servlet.WebSocketServletAutoConfiguration$TomcatWebSocketConfiguration", "org.springframework.boot.context.internalConfigurationPropertiesBinder", "org.springframework.boot.context.properties.BoundConfigurationProperties", "org.springframework.boot.context.properties.ConfigurationPropertiesBindingPostProcessor", "org.springframework.boot.context.properties.EnableConfigurationPropertiesRegistrar.methodValidationExcludeFilter", "org.springframework.boot.sql.init.dependency.DatabaseInitializationDependencyConfigurer$DependsOnDatabaseInitializationPostProcessor", "org.springframework.cache.annotation.ProxyCachingConfiguration", "org.springframework.cache.config.internalCacheAdvisor", "org.springframework.context.annotation.internalAutowiredAnnotationProcessor", "org.springframework.context.annotation.internalCommonAnnotationProcessor", "org.springframework.context.annotation.internalConfigurationAnnotationProcessor", "org.springframework.context.annotation.internalPersistenceAnnotationProcessor", "org.springframework.context.annotation.internalScheduledAnnotationProcessor", "org.springframework.context.config.internalBeanConfigurerAspect", "org.springframework.context.event.internalEventListenerFactory", "org.springframework.context.event.internalEventListenerProcessor", "org.springframework.data.jpa.domain.support.AuditingBeanFactoryPostProcessor", "org.springframework.data.jpa.domain.support.AuditingEntityListener", "org.springframework.data.jpa.repository.config.JpaRepositoryConfigExtension#0", "org.springframework.data.jpa.repository.support.JpaEvaluationContextExtension", "org.springframework.data.jpa.util.JpaMetamodelCacheCleanup", "org.springframework.data.web.config.ProjectingArgumentResolverRegistrar", "org.springframework.data.web.config.SpringDataJacksonConfiguration", "org.springframework.data.web.config.SpringDataWebConfiguration", "org.springframework.kafka.annotation.KafkaStreamsDefaultConfiguration", "org.springframework.kafka.config.internalKafkaListenerAnnotationProcessor", "org.springframework.kafka.config.internalKafkaListenerEndpointRegistry", "org.springframework.scheduling.annotation.SchedulingConfiguration", "org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration", "org.springframework.security.config.annotation.configuration.ObjectPostProcessorConfiguration", "org.springframework.security.config.annotation.web.configuration.HttpSecurityConfiguration", "org.springframework.security.config.annotation.web.configuration.HttpSecurityConfiguration.httpSecurity", "org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration", "org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration", "org.springframework.statemachine.config.common.annotation.configuration.ObjectPostProcessorConfiguration", "org.springframework.statemachine.config.common.annotation.configuration.objectPostProcessor", "org.springframework.statemachine.config.configuration.StateMachineAnnotationPostProcessorConfiguration", "org.springframework.statemachine.config.configuration.StateMachineCommonConfiguration", "org.springframework.statemachine.event.StateMachineEventPublisherConfiguration", "org.springframework.statemachine.processor.stateMachineAnnotationPostProcessor", "org.springframework.transaction.annotation.ProxyTransactionManagementConfiguration", "org.springframework.transaction.config.internalTransactionAdvisor", "org.springframework.transaction.config.internalTransactionalEventListenerFactory", "org.springframework.ws.config.annotation.DelegatingWsConfiguration", "pageModule", "pageableCustomizer", "pageableOpenAPIConverter", "pageableResolver", "parameterBuilder", "parameterNamesModule", "pathMappedEndpoints", "payloadRootAnnotationMethodEndpointMapping", "paymentApprovalAction", "paymentControllerImpl", "paymentDeclinedAction", "paymentInitAction", "persistenceExceptionTranslationPostProcessor", "pingHealthContributor", "platformTransactionManagerCustomizers", "polymorphicModelConverter", "preserveErrorControllerTargetClassPostProcessor", "privilegeEvaluator", "processorMetrics", "producerFactory", "producerFactoryAcksAll", "producerFactoryAcksOne", "producerFactoryAcksZero", "producerTopic1", "producerTopic2", "productControllerImpl", "productDBStreamProcessor", "productGTQueryService", "productGlobalTableProcessor", "productRepository", "productServiceImpl", "projectingArgumentResolverBeanPostProcessor", "propagatingReceiverTracingObservationHandler", "propagatingSenderTracingObservationHandler", "propagationFactory", "propagationFactoryBuilder", "propertiesMeterFilter", "propertiesObservationFilter", "propertyResolverUtils", "propertySourcesPlaceholderConfigurer", "queryDslQuerydslPredicateOperationCustomizer", "reactiveHealthContributorRegistry", "reactiveRedisTemplate", "reactiveStringRedisTemplate", "redisCacheManagerBuilderCustomizer", "redisCacheMeterBinderProvider", "redisConnectionDetails", "redisConnectionFactory", "redisConverter", "redisCustomConversions", "redisHealthContributor", "redisIndexConfiguration#0", "redisKeyValueAdapter", "redisKeyValueTemplate", "redisKeyspaceConfiguration#0", "redisMappingConfiguration#0", "redisReferenceResolver", "redisTemplate", "remoteFieldsBaggagePropagationCustomizer", "repositoryTagsProvider", "requestBodyBuilder", "requestBuilder", "requestContextFilter", "requestDataValueProcessor", "requestMappingHandlerAdapter", "requestMappingHandlerMapping", "requestMatcherProvider", "reservationHistoryService", "reservationProcessControllerImpl", "reservationRepository", "reservationServiceImpl", "reservationStateChangeInterceptor", "reservationStateDetails", "reservationStateMachineActions", "reservationStateMachineConfig", "reservationStateMachineErrorHandler", "reservationStateMachineGuards", "reservationStateMachineListenerAdapter", "reservationStateMachineManager", "reservationStateMachineRollbackActions", "resourceController", "resourceHandlerMapping", "responseBuilder", "responseSupportConverter", "restClientBuilder", "restClientBuilderConfigurer", "restClientService", "restClientSsl", "restTemplate", "restTemplateBuilder", "restTemplateBuilderConfigurer", "routerFunctionMapping", "routerFunctionProvider", "scheduledBeanLazyInitializationExcludeFilter", "schemaPropertyDeprecatingConverter", "scopedTarget.cartControllerImpl", "scopedTarget.claimsManager", "scopedTarget.configController", "scopedTarget.countryControllerImpl", "scopedTarget.echoAppService", "scopedTarget.echoController", "scopedTarget.echoService", "scopedTarget.echoSessionService", "scopedTarget.headerManager", "scopedTarget.healthController", "scopedTarget.kafkaCDCController", "scopedTarget.kafkaListenerController", "scopedTarget.kafkaProducerController", "scopedTarget.kafkaSSEController", "scopedTarget.kafkaStreamsController", "scopedTarget.orderControllerImpl", "scopedTarget.orderHistoryService", "scopedTarget.orderProcessControllerImpl", "scopedTarget.orderServiceImpl", "scopedTarget.orderStateDetails", "scopedTarget.orderStateMachineManager", "scopedTarget.paymentControllerImpl", "scopedTarget.productControllerImpl", "scopedTarget.reservationHistoryService", "scopedTarget.reservationProcessControllerImpl", "scopedTarget.reservationServiceImpl", "scopedTarget.reservationStateDetails", "scopedTarget.reservationStateMachineManager", "scopedTarget.resourceController", "scopedTarget.tokenController", "scopedTarget.tokenManager", "securityFilter", "securityFilterChain", "securityFilterChainRegistration", "securityParser", "sendBillAction", "sendForDelivery", "server-org.springframework.boot.autoconfigure.web.ServerProperties", "serviceBootStrap", "serviceConfiguration", "serviceEventListener", "serviceExceptionAdvisor", "serviceHelp", "servletComponentRegisteringPostProcessor", "servletEndpointDiscoverer", "servletEndpointRegistrar", "servletExposeExcludePropertyEndpointFilter", "servletWebChildContextFactory", "servletWebServerFactoryCustomizer", "simpleAsyncTaskExecutorBuilder", "simpleAsyncTaskSchedulerBuilder", "simpleConfig", "simpleControllerHandlerAdapter", "simpleMeterRegistry", "simpleSoapExceptionResolver", "smsNotification", "soapActionAnnotationMethodEndpointMapping", "soapFaultAnnotationExceptionResolver", "sortCustomizer", "sortOpenAPIConverter", "sortResolver", "spring.cache-org.springframework.boot.autoconfigure.cache.CacheProperties", "spring.data.redis-org.springframework.boot.autoconfigure.data.redis.RedisProperties", "spring.data.web-org.springframework.boot.autoconfigure.data.web.SpringDataWebProperties", "spring.datasource-org.springframework.boot.autoconfigure.jdbc.DataSourceProperties", "spring.h2.console-org.springframework.boot.autoconfigure.h2.H2ConsoleProperties", "spring.info-org.springframework.boot.autoconfigure.info.ProjectInfoProperties", "spring.jackson-org.springframework.boot.autoconfigure.jackson.JacksonProperties", "spring.jdbc-org.springframework.boot.autoconfigure.jdbc.JdbcProperties", "spring.jpa-org.springframework.boot.autoconfigure.orm.jpa.JpaProperties", "spring.jpa.hibernate-org.springframework.boot.autoconfigure.orm.jpa.HibernateProperties", "spring.kafka-org.springframework.boot.autoconfigure.kafka.KafkaProperties", "spring.lifecycle-org.springframework.boot.autoconfigure.context.LifecycleProperties", "spring.mvc-org.springframework.boot.autoconfigure.web.servlet.WebMvcProperties", "spring.netty-org.springframework.boot.autoconfigure.netty.NettyProperties", "spring.reactor-org.springframework.boot.autoconfigure.reactor.ReactorProperties", "spring.security-org.springframework.boot.autoconfigure.security.SecurityProperties", "spring.servlet.multipart-org.springframework.boot.autoconfigure.web.servlet.MultipartProperties", "spring.sql.init-org.springframework.boot.autoconfigure.sql.init.SqlInitializationProperties", "spring.ssl-org.springframework.boot.autoconfigure.ssl.SslProperties", "spring.task.execution-org.springframework.boot.autoconfigure.task.TaskExecutionProperties", "spring.task.scheduling-org.springframework.boot.autoconfigure.task.TaskSchedulingProperties", "spring.transaction-org.springframework.boot.autoconfigure.transaction.TransactionProperties", "spring.web-org.springframework.boot.autoconfigure.web.WebProperties", "spring.webservices-org.springframework.boot.autoconfigure.webservices.WebServicesProperties", "springDataWebPropertiesProvider", "springDocCustomizers", "springDocProviders", "springSecurityFilterChain", "springSecurityHandlerMappingIntrospectorBeanDefinitionRegistryPostProcessor", "springWebProvider", "springdocBeanFactoryPostProcessor", "springdocObjectMapperProvider", "sslBundleRegistry", "sslPropertiesSslBundleRegistrar", "standardJacksonObjectMapperBuilderCustomizer", "startupTimeMetrics", "stateMachineEventPublisher", "stateMachineHandlerApplicationListener", "stringHttpMessageConverter", "stringRedisTemplate", "swaggerConfigResource", "swaggerConfiguration", "swaggerResourceResolver", "swaggerUiHome", "swaggerWebMvcConfigurer", "swaggerWelcome", "systemPublicApi", "taskExecutorBuilder", "taskScheduler", "taskSchedulerBuilder", "themeResolver", "threadPoolTaskExecutorBuilder", "threadPoolTaskSchedulerBuilder", "timeTrackerAspect", "timeTrackerServerAspect", "tokenController", "tokenManager", "tomcatMetricsBinder", "tomcatServletWebServerFactory", "tomcatServletWebServerFactoryCustomizer", "tomcatWebServerFactoryCustomizer", "tracingAwareMeterObservationHandler", "transactionAttributeSource", "transactionExecutionListeners", "transactionInterceptor", "transactionManager", "transactionTemplate", "uptimeMetrics", "userDetailsServiceImpl", "viewControllerHandlerMapping", "viewNameTranslator", "viewResolver", "webConversionServiceProvider", "webEndpointDiscoverer", "webEndpointPathMapper", "webEndpointServletHandlerMapping", "webExposeExcludePropertyEndpointFilter", "webFluxSupportConverter", "webMvcObservationFilter", "webSecurityConfiguration", "webSecurityCustomizer", "webSecurityExpressionHandler", "webServerFactoryCustomizerBeanPostProcessor", "webServiceTemplateBuilder", "websocketServletWebServerCustomizer", "welcomePageHandlerMapping", "welcomePageNotAcceptableHandlerMapping"]]}, "error_message": null, "timestamp": "2026-06-23T11:37:34.011864"}, {"name": "GET /service/home", "endpoint": "/service/home", "method": "GET", "status": "PASSED", "status_code": 403, "expected_status": 403, "response_time": 0.036834001541137695, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:34.043309700", "success": false, "code": "13414", "msg": "Access Denied: Unable to extract token from Header!", "payload": [{"errors": {"code": 403, "mesg": "FORBIDDEN", "srv": "MS-Cache", "reqId": "70867323-fc05-4b8d-9648-2079e555a9c8", "http": "GET", "path": "/ms-cache/api/v1/service/home"}}]}, "error_message": null, "timestamp": "2026-06-23T11:37:34.048932"}], [{"name": "GET /config/env", "endpoint": "/config/env", "method": "GET", "status": "PASSED", "status_code": 403, "expected_status": 403, "response_time": 0.0637047290802002, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:34.108869300", "success": false, "code": "13414", "msg": "Access Denied: Unable to extract token from Header!", "payload": [{"errors": {"code": 403, "mesg": "FORBIDDEN", "srv": "MS-Cache", "reqId": "4e55e548-df6d-4e47-bcf2-70439cb744ac", "http": "GET", "path": "/ms-cache/api/v1/config/env"}}]}, "error_message": null, "timestamp": "2026-06-23T11:37:34.113427"}, {"name": "GET /config/map", "endpoint": "/config/map", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.02803778648376465, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:34.123877600", "success": true, "code": "13200", "msg": "Config is Ready!", "payload": [{"serviceOrg": "orgname", "serviceName": "MS-Cache", "serviceApiPrefix": "api", "serviceApiVersion": "v1", "serviceApiName": "ms-cache", "serviceApiPath": "/ms-cache/api/v1", "serviceApiErrorPrefix": "13", "serviceContainer": "ms-cache-service", "serviceUrl": "http://www.arafkarsh.com/", "apiDocPath": "/ms-cache/api/v1/swagger-ui.html", "buildNumber": 119, "buildDate": "Thu May 2 13:22:12 IST 2024", "serverVersion": "0.5.10", "serverHost": "localhost", "appPropertyList": ["element1", "element2", "element3"], "appPropertyMap": {"key1": "val1", "key2": "val2", "key3": "val3"}}]}, "error_message": null, "timestamp": "2026-06-23T11:37:34.141573"}, {"name": "GET /config/log", "endpoint": "/config/log", "method": "GET", "status": "PASSED", "status_code": 403, "expected_status": 403, "response_time": 0.02719902992248535, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:34.158877700", "success": false, "code": "13414", "msg": "Access Denied: Unable to extract token from Header!", "payload": [{"errors": {"code": 403, "mesg": "FORBIDDEN", "srv": "MS-Cache", "reqId": "aa4157a3-6e9a-4f12-bcb1-3431cf70cb8c", "http": "GET", "path": "/ms-cache/api/v1/config/log"}}]}, "error_message": null, "timestamp": "2026-06-23T11:37:34.168856"}], [{"name": "GET /service/echo", "endpoint": "/service/echo", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.06450915336608887, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:34.201452600", "success": true, "code": "13200", "msg": "Service is OK!", "payload": [{"requestScope": null, "sessionScope": null, "appScope": null}]}, "error_message": null, "timestamp": "2026-06-23T11:37:34.234361"}, {"name": "POST /service/echo", "endpoint": "/service/echo", "method": "POST", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.10435199737548828, "request_payload": {"word": "Hello API Test!"}, "response_body": {"time": "2026-06-23T11:37:34.312999900", "success": true, "code": "13200", "msg": "Echo is Good!", "payload": [{"wordData": "Hello API Test!", "responseTime": "2026-06-23T11:37:34.312999900", "dayOftheYear": 174, "greetings": "Good Morning Hello API Test!"}]}, "error_message": null, "timestamp": "2026-06-23T11:37:34.338817"}, {"name": "POST /service/echo/world", "endpoint": "/service/echo/world", "method": "POST", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.03561115264892578, "request_payload": {"message": "Testing Echo World API"}, "response_body": {"time": "2026-06-23T11:37:34.361993700", "success": true, "code": "13200", "msg": "Echo is Good!", "payload": [{"wordData": "Jane Doe - New World", "responseTime": "2026-06-23T11:37:34.360991200", "dayOftheYear": 174, "greetings": "Good Morning Jane Doe - New World"}]}, "error_message": null, "timestamp": "2026-06-23T11:37:34.374524"}], [{"name": "POST /product/create", "endpoint": "/product/create", "method": "POST", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.29660534858703613, "request_payload": {"productName": "Test Product API", "productDetails": "Product created via API test", "productPrice": 99.99, "productLocationZipCode": "12345"}, "response_body": {"time": "2026-06-23T11:37:34.659711900", "success": true, "code": "13200", "msg": "Product Created", "payload": [{"version": 0, "uuid": "bdcb8a9c-cdc8-46a0-ad84-4dcec009e623", "productName": "Test Product API", "productDetails": "Product created via API test", "productPrice": 99.99, "productLocationZipCode": "12345", "active": true}]}, "error_message": null, "timestamp": "2026-06-23T11:37:34.671583"}, {"name": "GET /product/all/", "endpoint": "/product/all/", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.16836810111999512, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:34.828849900", "success": true, "code": "13200", "msg": "Data Fetch Success! Records = 1", "payload": [{"version": 0, "uuid": "bdcb8a9c-cdc8-46a0-ad84-4dcec009e623", "productName": "Test Product API", "productDetails": "Product created via API test", "productPrice": 99.99, "productLocationZipCode": "12345", "active": true}]}, "error_message": null, "timestamp": "2026-06-23T11:37:34.840055"}, {"name": "GET /product/search/product/Test", "endpoint": "/product/search/product/Test", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.14951348304748535, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:34.948418800", "success": true, "code": "13200", "msg": "Products Found  (1) For Search Term = Test", "payload": [{"version": 0, "uuid": "bdcb8a9c-cdc8-46a0-ad84-4dcec009e623", "productName": "Test Product API", "productDetails": "Product created via API test", "productPrice": 99.99, "productLocationZipCode": "12345", "active": true}]}, "error_message": null, "timestamp": "2026-06-23T11:37:34.989670"}, {"name": "GET /product/search/price/50", "endpoint": "/product/search/price/50", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.06693911552429199, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:35.049001100", "success": true, "code": "13200", "msg": "Products Found for Price >= 50", "payload": [{"version": 0, "uuid": "bdcb8a9c-cdc8-46a0-ad84-4dcec009e623", "productName": "Test Product API", "productDetails": "Product created via API test", "productPrice": 99.99, "productLocationZipCode": "12345", "active": true}]}, "error_message": null, "timestamp": "2026-06-23T11:37:35.056709"}, {"name": "GET /product/search/active/", "endpoint": "/product/search/active/", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.03288412094116211, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:35.085016400", "success": true, "code": "13200", "msg": "Active Products Found = 1", "payload": [{"version": 0, "uuid": "bdcb8a9c-cdc8-46a0-ad84-4dcec009e623", "productName": "Test Product API", "productDetails": "Product created via API test", "productPrice": 99.99, "productLocationZipCode": "12345", "active": true}]}, "error_message": null, "timestamp": "2026-06-23T11:37:35.089695"}, {"name": "GET /product/search/product/Test/price/10", "endpoint": "/product/search/product/Test/price/10", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.06946682929992676, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:35.149558800", "success": true, "code": "13200", "msg": "Products Found (1) For Search Keys: Phone = Test Price = 10", "payload": [{"version": 0, "uuid": "bdcb8a9c-cdc8-46a0-ad84-4dcec009e623", "productName": "Test Product API", "productDetails": "Product created via API test", "productPrice": 99.99, "productLocationZipCode": "12345", "active": true}]}, "error_message": null, "timestamp": "2026-06-23T11:37:35.159270"}, {"name": "GET /product/search/product/Test/price/10/location/12345", "endpoint": "/product/search/product/Test/price/10/location/12345", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.043447256088256836, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:35.197136400", "success": true, "code": "13200", "msg": "Products Found (0) For Search Keys: Phone = Test Price = 10 Location = 12345", "payload": []}, "error_message": null, "timestamp": "2026-06-23T11:37:35.202823"}], [{"name": "GET /country/all/", "endpoint": "/country/all/", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.08749008178710938, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:35.273124300", "success": true, "code": "13200", "msg": "Data Fetch Success!", "payload": []}, "error_message": null, "timestamp": "2026-06-23T11:37:35.291567"}, {"name": "GET /country/geo/all/", "endpoint": "/country/geo/all/", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.10183954238891602, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:35.367682300", "success": true, "code": "13200", "msg": "Data Fetch Success!", "payload": [{"content": [], "pageable": {"pageNumber": 1, "pageSize": 10, "sort": {"empty": true, "sorted": false, "unsorted": true}, "offset": 10, "paged": true, "unpaged": false}, "last": true, "totalPages": 0, "totalElements": 0, "size": 10, "number": 1, "numberOfElements": 0, "first": false, "sort": {"empty": true, "sorted": false, "unsorted": true}, "empty": true}]}, "error_message": null, "timestamp": "2026-06-23T11:37:35.393511"}, {"name": "GET /country/geo/page/0/size/10", "endpoint": "/country/geo/page/0/size/10", "method": "GET", "status": "PASSED", "status_code": 500, "expected_status": 500, "response_time": 0.024480819702148438, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:35.410266500", "success": false, "code": "13590", "msg": "Name for argument of type [java.lang.String] not specified, and parameter name information not available via reflection. Ensure that the compiler uses the '-parameters' flag.", "payload": [{"errors": {"code": 500, "mesg": "INTERNAL_SERVER_ERROR", "srv": "MS-Cache", "reqId": "00ed14b4-cafc-4e0d-9123-73be4f463a8f", "http": "GET", "path": "/ms-cache/api/v1/country/geo/page/0/size/10"}}]}, "error_message": null, "timestamp": "2026-06-23T11:37:35.418096"}], [{"name": "POST /cart/add", "endpoint": "/cart/add", "method": "POST", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.2429671287536621, "request_payload": {"customerId": "CUST-001", "productId": "f34b78b2-d68d-4f42-9c64-ef004c3c3991", "productName": "Cart Test Product", "quantity": 2, "price": 49.99}, "response_body": {"time": "2026-06-23T11:37:35.646395", "success": true, "code": "13200", "msg": "Cart Item Added!", "payload": [{"version": 0, "uuid": "1b5ae0a5-fa40-490a-98c5-9642f40fbf20", "customerId": "CUST-001", "productId": "f34b78b2-d68d-4f42-9c64-ef004c3c3991", "productName": "Cart Test Product", "price": 49.99, "quantity": 2, "time": "2026-06-23T11:37:35.627393", "active": true}]}, "error_message": null, "timestamp": "2026-06-23T11:37:35.661690"}, {"name": "GET /cart/all", "endpoint": "/cart/all", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.0654137134552002, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:35.716965", "success": true, "code": "13200", "msg": "Cart Retrieved. Items =  1", "payload": [{"version": 0, "uuid": "1b5ae0a5-fa40-490a-98c5-9642f40fbf20", "customerId": "CUST-001", "productId": "f34b78b2-d68d-4f42-9c64-ef004c3c3991", "productName": "Cart Test Product", "price": 49.99, "quantity": 2.0, "time": "2026-06-23T11:37:35.627393", "active": true}]}, "error_message": null, "timestamp": "2026-06-23T11:37:35.727212"}, {"name": "GET /cart/customer/CUST-001", "endpoint": "/cart/customer/CUST-001", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.05179238319396973, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:35.752960700", "success": true, "code": "13200", "msg": "Cart Retrieved. Items =  1", "payload": [{"version": 0, "uuid": "1b5ae0a5-fa40-490a-98c5-9642f40fbf20", "customerId": "CUST-001", "productId": "f34b78b2-d68d-4f42-9c64-ef004c3c3991", "productName": "Cart Test Product", "price": 49.99, "quantity": 2.0, "time": "2026-06-23T11:37:35.627393", "active": true}]}, "error_message": null, "timestamp": "2026-06-23T11:37:35.779118"}, {"name": "GET /cart/customer/CUST-001/price/100", "endpoint": "/cart/customer/CUST-001/price/100", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.04248666763305664, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:35.812545500", "success": true, "code": "13200", "msg": "Cart Retrieved. Items =  0", "payload": []}, "error_message": null, "timestamp": "2026-06-23T11:37:35.821708"}], [{"name": "POST /order/save", "endpoint": "/order/save", "method": "POST", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.15828490257263184, "request_payload": {"customerId": "CUST-001", "orderDate": "2026-06-23T11:37:33.481805", "totalValue": 199.99, "orderItems": [{"productId": "3c1d8151-2c79-4de0-b686-9464ea3d9947", "productName": "Order Item 1", "quantity": 1, "price": 99.99}, {"productId": "6726c4e3-d794-44cd-9b52-7fc5ea0a4aa6", "productName": "Order Item 2", "quantity": 1, "price": 100.0}]}, "response_body": {"time": "2026-06-23T11:37:35.937112600", "success": true, "code": "13200", "msg": "Order Saved!", "payload": [{"version": 0, "uuid": "8994c886-1e45-47e8-96ca-53eb3401dcbf", "customerId": "CUST-001", "currency": null, "totalOrderValue": 199.99, "orderItems": [{"version": 0, "uuid": "80216acd-1aa4-4728-89ec-c1170d7c354a", "productId": "3c1d8151-2c79-4de0-b686-9464ea3d9947", "productName": "Order Item 1", "quantity": 1, "price": 99.99, "time": "2026-06-23T11:37:35.915135100", "active": true}, {"version": 0, "uuid": "0c8ed311-fdaf-4793-9a00-a0f6dcd2ab8c", "productId": "6726c4e3-d794-44cd-9b52-7fc5ea0a4aa6", "productName": "Order Item 2", "quantity": 1, "price": 100.0, "time": "2026-06-23T11:37:35.916124400", "active": true}], "shippingAddress": null, "payment": null, "orderState": null, "result": null, "orderHistory": [], "orderId": "8994c886-1e45-47e8-96ca-53eb3401dcbf", "time": "2026-06-23T11:37:35.898116800", "active": true}]}, "error_message": null, "timestamp": "2026-06-23T11:37:35.980397"}, {"name": "GET /order/all", "endpoint": "/order/all", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.07102560997009277, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:36.030691400", "success": true, "code": "13200", "msg": "Order Retrieved. Orders =  1", "payload": [{"version": 0, "uuid": "8994c886-1e45-47e8-96ca-53eb3401dcbf", "customerId": "CUST-001", "currency": null, "totalOrderValue": 199.99, "orderItems": [{"version": 0, "uuid": "80216acd-1aa4-4728-89ec-c1170d7c354a", "productId": "3c1d8151-2c79-4de0-b686-9464ea3d9947", "productName": "Order Item 1", "quantity": 1.0, "price": 99.99, "time": "2026-06-23T11:37:35.915135", "active": true}, {"version": 0, "uuid": "0c8ed311-fdaf-4793-9a00-a0f6dcd2ab8c", "productId": "6726c4e3-d794-44cd-9b52-7fc5ea0a4aa6", "productName": "Order Item 2", "quantity": 1.0, "price": 100.0, "time": "2026-06-23T11:37:35.916124", "active": true}], "shippingAddress": null, "payment": null, "orderState": null, "result": null, "orderHistory": [], "orderId": "8994c886-1e45-47e8-96ca-53eb3401dcbf", "time": "2026-06-23T11:37:35.898117", "active": true}]}, "error_message": null, "timestamp": "2026-06-23T11:37:36.051547"}, {"name": "GET /order/customer/CUST-001", "endpoint": "/order/customer/CUST-001", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.04537081718444824, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:36.080704700", "success": true, "code": "13200", "msg": "Order Retrieved. Orders =  1", "payload": [{"version": 0, "uuid": "8994c886-1e45-47e8-96ca-53eb3401dcbf", "customerId": "CUST-001", "currency": null, "totalOrderValue": 199.99, "orderItems": [{"version": 0, "uuid": "80216acd-1aa4-4728-89ec-c1170d7c354a", "productId": "3c1d8151-2c79-4de0-b686-9464ea3d9947", "productName": "Order Item 1", "quantity": 1.0, "price": 99.99, "time": "2026-06-23T11:37:35.915135", "active": true}, {"version": 0, "uuid": "0c8ed311-fdaf-4793-9a00-a0f6dcd2ab8c", "productId": "6726c4e3-d794-44cd-9b52-7fc5ea0a4aa6", "productName": "Order Item 2", "quantity": 1.0, "price": 100.0, "time": "2026-06-23T11:37:35.916124", "active": true}], "shippingAddress": null, "payment": null, "orderState": null, "result": null, "orderHistory": [], "orderId": "8994c886-1e45-47e8-96ca-53eb3401dcbf", "time": "2026-06-23T11:37:35.898117", "active": true}]}, "error_message": null, "timestamp": "2026-06-23T11:37:36.097076"}], [{"name": "GET /order/process/customer/CUST-001", "endpoint": "/order/process/customer/CUST-001", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.0611577033996582, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:36.151290400", "success": true, "code": "13200", "msg": "Order Retrieved. Orders =  1", "payload": [{"version": 0, "uuid": "8994c886-1e45-47e8-96ca-53eb3401dcbf", "customerId": "CUST-001", "currency": null, "totalOrderValue": 199.99, "orderItems": [{"version": 0, "uuid": "80216acd-1aa4-4728-89ec-c1170d7c354a", "productId": "3c1d8151-2c79-4de0-b686-9464ea3d9947", "productName": "Order Item 1", "quantity": 1.0, "price": 99.99, "time": "2026-06-23T11:37:35.915135", "active": true}, {"version": 0, "uuid": "0c8ed311-fdaf-4793-9a00-a0f6dcd2ab8c", "productId": "6726c4e3-d794-44cd-9b52-7fc5ea0a4aa6", "productName": "Order Item 2", "quantity": 1.0, "price": 100.0, "time": "2026-06-23T11:37:35.916124", "active": true}], "shippingAddress": null, "payment": null, "orderState": null, "result": null, "orderHistory": [], "orderId": "8994c886-1e45-47e8-96ca-53eb3401dcbf", "time": "2026-06-23T11:37:35.898117", "active": true}]}, "error_message": null, "timestamp": "2026-06-23T11:37:36.159470"}, {"name": "GET /order/process/customer/CUST-001/order/ORD-001", "endpoint": "/order/process/customer/CUST-001/order/ORD-001", "method": "GET", "status": "PASSED", "status_code": 500, "expected_status": 500, "response_time": 0.028990745544433594, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:36.185323800", "success": false, "code": "13590", "msg": "Invalid UUID string: ORD-001", "payload": [{"errors": {"code": 500, "mesg": "INTERNAL_SERVER_ERROR", "srv": "MS-Cache", "reqId": "05a92c08-15d8-45e8-9da2-7314f02425ed", "http": "GET", "path": "/ms-cache/api/v1/order/process/customer/CUST-001/order/ORD-001"}}]}, "error_message": null, "timestamp": "2026-06-23T11:37:36.188610"}], [{"name": "POST /reservation/save", "endpoint": "/reservation/save", "method": "POST", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.18547415733337402, "request_payload": {"customerId": "CUST-001", "currency": "USD", "totalValue": 0, "totalBookings": 0, "hotelReservationList": [{"hotelId": "hotel-001", "hotelName": "Test Hotel", "days": 2, "persons": 2, "startDate": "2026-08-01", "endDate": "2026-08-03", "rate": 15000, "reservationState": "RESERVATION_REQUEST_RECEIVED", "hotelReservationNo": "HRN-001", "totalCost": 30000}], "rentalReservationList": [], "flightReservationList": [], "customerAddress": {"street": "123 Test Street", "city": "Test City", "state": "TS", "country": "USA", "zipCode": "12345", "phone": "1234567890"}, "reservationState": "RESERVATION_REQUEST_RECEIVED", "result": "IN_PROGRESS"}, "response_body": {"time": "2026-06-23T11:37:36.352410600", "success": true, "code": "13200", "msg": "Reservation Saved!", "payload": [{"version": 0, "uuid": "3e8d0772-0bff-493c-a0a5-25c90ceee800", "customerId": "CUST-001", "currency": "USD", "totalValue": 30000, "hotelReservationList": [{"version": 0, "uuid": "37e125f3-fb89-4de0-b31e-5e2716c1d7cb", "hotelId": "hotel-001", "hotelName": "Test Hotel", "days": 2, "persons": 2, "startDate": [2026, 8, 1], "endDate": [2026, 8, 3], "rate": 15000, "reservationState": "RESERVATION_REQUEST_RECEIVED", "hotelReservationNo": "HRN-001", "totalCost": 30000, "time": "2026-06-23T11:37:36.340429200", "active": true}], "rentalReservationList": [], "flightReservationList": [], "customerAddress": {"street": "123 Test Street", "city": "Test City", "state": "TS", "country": "USA", "zipCode": "12345", "landmark": null, "phone": "1234567890"}, "payment": null, "reservationState": "RESERVATION_REQUEST_RECEIVED", "result": "IN_PROGRESS", "rollbackOnFailure": false, "totalBookings": 1, "totalRollbacks": 0, "reservationHistory": [], "allAcksReceived": false, "reservationId": "3e8d0772-0bff-493c-a0a5-25c90ceee800", "time": "2026-06-23T11:37:36.327416700", "active": true}]}, "error_message": null, "timestamp": "2026-06-23T11:37:36.374540"}, {"name": "GET /reservation/all", "endpoint": "/reservation/all", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.03532528877258301, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:36.397969400", "success": true, "code": "13200", "msg": "Reservation Retrieved. reservations =  1", "payload": [{"version": 0, "uuid": "3e8d0772-0bff-493c-a0a5-25c90ceee800", "customerId": "CUST-001", "currency": "USD", "totalValue": 30000, "hotelReservationList": [{"version": 0, "uuid": "37e125f3-fb89-4de0-b31e-5e2716c1d7cb", "hotelId": "hotel-001", "hotelName": "Test Hotel", "days": 2, "persons": 2, "startDate": [2026, 8, 1], "endDate": [2026, 8, 3], "rate": 15000, "reservationState": "RESERVATION_REQUEST_RECEIVED", "hotelReservationNo": "HRN-001", "totalCost": 30000, "time": "2026-06-23T11:37:36.340429", "active": true}], "rentalReservationList": [], "flightReservationList": [], "customerAddress": {"street": "123 Test Street", "city": "Test City", "state": "TS", "country": "USA", "zipCode": "12345", "landmark": null, "phone": "1234567890"}, "payment": null, "reservationState": "RESERVATION_REQUEST_RECEIVED", "result": "IN_PROGRESS", "rollbackOnFailure": false, "totalBookings": 1, "totalRollbacks": 0, "reservationHistory": [], "allAcksReceived": false, "reservationId": "3e8d0772-0bff-493c-a0a5-25c90ceee800", "time": "2026-06-23T11:37:36.327417", "active": true}]}, "error_message": null, "timestamp": "2026-06-23T11:37:36.410001"}, {"name": "GET /reservation/customer/CUST-001", "endpoint": "/reservation/customer/CUST-001", "method": "GET", "status": "PASSED", "status_code": 200, "expected_status": 200, "response_time": 0.05637168884277344, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:36.444969200", "success": true, "code": "13200", "msg": "Reservation Retrieved. reservations =  1", "payload": [{"version": 0, "uuid": "3e8d0772-0bff-493c-a0a5-25c90ceee800", "customerId": "CUST-001", "currency": "USD", "totalValue": 30000, "hotelReservationList": [{"version": 0, "uuid": "37e125f3-fb89-4de0-b31e-5e2716c1d7cb", "hotelId": "hotel-001", "hotelName": "Test Hotel", "days": 2, "persons": 2, "startDate": [2026, 8, 1], "endDate": [2026, 8, 3], "rate": 15000, "reservationState": "RESERVATION_REQUEST_RECEIVED", "hotelReservationNo": "HRN-001", "totalCost": 30000, "time": "2026-06-23T11:37:36.340429", "active": true}], "rentalReservationList": [], "flightReservationList": [], "customerAddress": {"street": "123 Test Street", "city": "Test City", "state": "TS", "country": "USA", "zipCode": "12345", "landmark": null, "phone": "1234567890"}, "payment": null, "reservationState": "RESERVATION_REQUEST_RECEIVED", "result": "IN_PROGRESS", "rollbackOnFailure": false, "totalBookings": 1, "totalRollbacks": 0, "reservationHistory": [], "allAcksReceived": false, "reservationId": "3e8d0772-0bff-493c-a0a5-25c90ceee800", "time": "2026-06-23T11:37:36.327417", "active": true}]}, "error_message": null, "timestamp": "2026-06-23T11:37:36.466498"}], [{"name": "GET /tokens/publickey", "endpoint": "/tokens/publickey", "method": "GET", "status": "PASSED", "status_code": 403, "expected_status": 403, "response_time": 0.042981624603271484, "request_payload": null, "response_body": {"time": "2026-06-23T11:37:36.504530100", "success": false, "code": "13414", "msg": "Access Denied: Unable to extract token from Header!", "payload": [{"errors": {"code": 403, "mesg": "FORBIDDEN", "srv": "MS-Cache", "reqId": "ebedb876-cba7-42d1-b535-a18e5baee853", "http": "GET", "path": "/ms-cache/api/v1/tokens/publickey"}}]}, "error_message": null, "timestamp": "2026-06-23T11:37:36.509852"}]];
+        
+        function showDetails(suiteIndex, testIndex) {
+            const test = testDetails[suiteIndex][testIndex];
+            document.getElementById('modal-title').textContent = test.name;
+            
+            let html = `
+                <div class="detail-section">
+                    <h4>Request Information</h4>
+                    <p><strong>Endpoint:</strong> ${test.endpoint}</p>
+                    <p><strong>Method:</strong> ${test.method}</p>
+                    <p><strong>Status Code:</strong> ${test.status_code || 'N/A'}</p>
+                    <p><strong>Expected Status:</strong> ${test.expected_status}</p>
+                    <p><strong>Response Time:</strong> ${test.response_time.toFixed(3)}s</p>
+                </div>
+            `;
+            
+            if (test.request_payload) {
+                html += `
+                    <div class="detail-section">
+                        <h4>Request Payload</h4>
+                        <pre>${JSON.stringify(test.request_payload, null, 2)}</pre>
+                    </div>
+                `;
+            }
+            
+            if (test.response_body) {
+                html += `
+                    <div class="detail-section">
+                        <h4>Response Body</h4>
+                        <pre>${typeof test.response_body === 'object' ? JSON.stringify(test.response_body, null, 2) : test.response_body}</pre>
+                    </div>
+                `;
+            }
+            
+            if (test.error_message) {
+                html += `
+                    <div class="detail-section">
+                        <h4>Error Message</h4>
+                        <div class="error-message">${test.error_message}</div>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('modal-body').innerHTML = html;
+            document.getElementById('modal').classList.add('active');
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+        
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>

@@ -37,8 +37,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.annotation.RequestScope;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import java.util.List;
 
@@ -90,11 +90,13 @@ public class CountryControllerImpl extends AbstractController {
 	public ResponseEntity<StandardResponse> fetchCountriesByPageAndSize(@PathVariable String page,
 													@PathVariable("page") int _page,
 													@PathVariable("size") int _size) throws Exception {
+		log.info("[ENTER] fetchCountriesByPageAndSize() - Fetching geo countries page: {}, size: {}", _page, _size);
 		log.debug("|"+name()+"|Request to Get All Countries by page no "+_page+" & Size = "+_size);
 
 		Page<CountryGeoEntity> countries = countryService.getAllGeoCountries(_page, _size);
 		StandardResponse stdResponse = createSuccessResponse("Data Fetch Success!");
 		stdResponse.setPayload(countries);
+		log.info("[EXIT] fetchCountriesByPageAndSize() - Retrieved {} geo countries on page {}", countries.getNumberOfElements(), _page);
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -116,10 +118,12 @@ public class CountryControllerImpl extends AbstractController {
 	@ResponseBody
 	public ResponseEntity<StandardResponse> fetchAllGeoCountries(HttpServletRequest request,
 														   HttpServletResponse response) throws Exception {
+		log.info("[ENTER] fetchAllGeoCountries() - Fetching all geo countries");
 		log.debug("|"+name()+"|Request to get All Countries ... ");
 		Page<CountryGeoEntity> countries = countryService.getAllGeoCountries();
 		StandardResponse stdResponse = createSuccessResponse("Data Fetch Success!");
 		stdResponse.setPayload(countries);
+		log.info("[EXIT] fetchAllGeoCountries() - Retrieved {} geo countries", countries.getTotalElements());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -141,10 +145,12 @@ public class CountryControllerImpl extends AbstractController {
 	@ResponseBody
 	public ResponseEntity<StandardResponse> fetchAlCountries(HttpServletRequest request,
 														   HttpServletResponse response) throws Exception {
+		log.info("[ENTER] fetchAlCountries() - Fetching all countries");
 		log.debug("|"+name()+"|Request to get All Countries ... ");
 		List<CountryEntity> countries = countryService.getAllCountries();
 		StandardResponse stdResponse = createSuccessResponse("Data Fetch Success!");
 		stdResponse.setPayload(countries);
+		log.info("[EXIT] fetchAlCountries() - Retrieved {} countries", countries.size());
 		return ResponseEntity.ok(stdResponse);
 	}
 

@@ -1,0 +1,19 @@
+meta {
+  name: Get Order By UUID
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}{{apiPath}}/order/uuid/{{orderUuid}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+vars:pre-request {
+  orderUuid: 7a8bc3d8-911f-4aee-bc71-5dfa25a4a3ae
+}

@@ -95,7 +95,10 @@ public class ProductServiceImpl implements ProductService {
      */
     @Override
     public List<ProductEntity> getAllProduct() {
-        return this.productRepository.findAll();
+        log.info("[ENTER] getAllProduct() - Fetching all products from database");
+        List<ProductEntity> products = this.productRepository.findAll();
+        log.info("[EXIT] getAllProduct() - Retrieved {} products", products.size());
+        return products;
     }
 
     /**
@@ -104,8 +107,10 @@ public class ProductServiceImpl implements ProductService {
      * @return
      */
     public List<ProductEntity> fetchProductsByName(String _name) {
+        log.info("[ENTER] fetchProductsByName() - Searching products by name: {}", _name);
         String name = _name != null ? _name.trim() : "%";
         List<ProductEntity> products = productRepository.findByProductNameContains(name);
+        log.info("[EXIT] fetchProductsByName() - Found {} products for name: {}", products.size(), _name);
         return checkProducts(products, name);
     }
 
@@ -116,12 +121,15 @@ public class ProductServiceImpl implements ProductService {
      * @return
      */
     public List<ProductEntity> findProducts(String _productName, BigDecimal _price) {
+        log.info("[ENTER] findProducts() - Searching products by name: {} and price: {}", _productName, _price);
         Specification<ProductEntity> spec = Specification
                 .where(ProductSpecification.hasProductNameLike(_productName))
                 .and(ProductSpecification.hasProductPriceGreaterThanEqualTo(_price));
         Sort sort = Sort.by(Sort.Direction.ASC, "productName");
 
-        return productRepository.findAll(spec, sort);
+        List<ProductEntity> products = productRepository.findAll(spec, sort);
+        log.info("[EXIT] findProducts() - Found {} products", products.size());
+        return products;
     }
 
     /**
@@ -132,13 +140,16 @@ public class ProductServiceImpl implements ProductService {
      * @return
      */
     public List<ProductEntity> findProducts(String _productName, BigDecimal _price, String _zipCode) {
+        log.info("[ENTER] findProducts() - Searching products by name: {}, price: {}, location: {}", _productName, _price, _zipCode);
         Specification<ProductEntity> spec = Specification
                 .where(ProductSpecification.hasProductName(_productName))
                 .and(ProductSpecification.hasProductPrice(_price))
                 .and(ProductSpecification.hasZipCode(_zipCode));
         Sort sort = Sort.by(Sort.Direction.ASC, "productName");
 
-        return productRepository.findAll(spec, sort);
+        List<ProductEntity> products = productRepository.findAll(spec, sort);
+        log.info("[EXIT] findProducts() - Found {} products", products.size());
+        return products;
     }
 
     /**
@@ -156,10 +167,13 @@ public class ProductServiceImpl implements ProductService {
      * @return
      */
     public List<ProductEntity> findProductsAndPriceGreaterThan(String _productName,  String _zipCode, BigDecimal _price) {
+        log.info("[ENTER] findProductsAndPriceGreaterThan() - Searching products by name: {}, location: {}, price > {}", _productName, _zipCode, _price);
         Specification<ProductEntity> spec = Specification
                 .where(ProductSpecification.hasProductAndLocationAndPriceGreaterThan(_productName, _zipCode, _price));
 
-        return productRepository.findAll(spec);
+        List<ProductEntity> products = productRepository.findAll(spec);
+        log.info("[EXIT] findProductsAndPriceGreaterThan() - Found {} products", products.size());
+        return products;
     }
 
     /**
@@ -168,7 +182,9 @@ public class ProductServiceImpl implements ProductService {
      * @return
      */
     public List<ProductEntity> fetchProductsByPriceGreaterThan(BigDecimal price) {
+        log.info("[ENTER] fetchProductsByPriceGreaterThan() - Searching products by price >= {}", price);
         List<ProductEntity> products = productRepository.fetchProductsByPriceGreaterThan(price);
+        log.info("[EXIT] fetchProductsByPriceGreaterThan() - Found {} products", products.size());
         return checkProducts(products, price);
     }
 
@@ -177,7 +193,9 @@ public class ProductServiceImpl implements ProductService {
      * @return
      */
     public List<ProductEntity> fetchActiveProducts() {
+        log.info("[ENTER] fetchActiveProducts() - Fetching active products");
         List<ProductEntity> products = productRepository.fetchActiveProducts();
+        log.info("[EXIT] fetchActiveProducts() - Found {} active products", products.size());
         return checkProducts(products, "isActive");
     }
 
@@ -200,10 +218,13 @@ public class ProductServiceImpl implements ProductService {
      */
     @Override
     public ProductEntity getProductById(UUID productId) {
+        log.info("[ENTER] getProductById() - Fetching product by ID: {}", productId);
         Optional<ProductEntity> productDb = productRepository.findById(productId);
         if(productDb.isPresent()) {
+            log.info("[EXIT] getProductById() - Product found for ID: {}", productId);
             return productDb.get();
         }
+        log.warn("[EXIT] getProductById() - Product not found for ID: {}", productId);
         throw new DataNotFoundException("Data not found with id : " + productId);
     }
 
@@ -213,7 +234,10 @@ public class ProductServiceImpl implements ProductService {
      * @return
      */
     public ProductEntity createProduct(Product product) {
-        return createProduct(new ProductEntity(product));
+        log.info("[ENTER] createProduct() - Creating product: {}", product.getProductName());
+        ProductEntity created = createProduct(new ProductEntity(product));
+        log.info("[EXIT] createProduct() - Product created with ID: {}", created.getUuid());
+        return created;
     }
 
     /**
@@ -225,7 +249,10 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional(rollbackFor = { SQLException.class })
     public ProductEntity createProduct(ProductEntity product) {
-        return productRepository.save(product);
+        log.info("[ENTER] createProduct(Entity) - Saving product entity to database");
+        ProductEntity saved = productRepository.save(product);
+        log.info("[EXIT] createProduct(Entity) - Product saved with ID: {}", saved.getUuid());
+        return saved;
     }
 
     /**
@@ -234,11 +261,14 @@ public class ProductServiceImpl implements ProductService {
      * @return
      */
     public List<ProductEntity> createProducts(List<Product> products) {
+        log.info("[ENTER] createProducts() - Creating {} products", products.size());
         List<ProductEntity> productList = new ArrayList<ProductEntity>();
         for(Product p : products) {
             productList.add(new ProductEntity(p));
         }
-        return createProductsEntity(productList);
+        List<ProductEntity> created = createProductsEntity(productList);
+        log.info("[EXIT] createProducts() - Created {} products", created.size());
+        return created;
     }
 
     /**
@@ -248,7 +278,10 @@ public class ProductServiceImpl implements ProductService {
      */
     @Transactional(rollbackFor = { SQLException.class })
     public List<ProductEntity> createProductsEntity(List<ProductEntity> products) {
-        return productRepository.saveAll(products);
+        log.info("[ENTER] createProductsEntity() - Saving {} product entities to database", products.size());
+        List<ProductEntity> saved = productRepository.saveAll(products);
+        log.info("[EXIT] createProductsEntity() - Saved {} products", saved.size());
+        return saved;
     }
 
     /**
@@ -260,8 +293,10 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional(rollbackFor = { SQLException.class })
     public ProductEntity updateProduct(ProductEntity product) {
+        log.info("[ENTER] updateProduct() - Updating product ID: {}", product.getUuid());
         product.activateProduct();
         productRepository.saveAndFlush(product);
+        log.info("[EXIT] updateProduct() - Product updated successfully: {}", product.getUuid());
         return product;
     }
 
@@ -272,10 +307,12 @@ public class ProductServiceImpl implements ProductService {
      */
     @Transactional(rollbackFor = { SQLException.class })
     public ProductEntity updatePrice(ProductEntity product) {
+        log.info("[ENTER] updatePrice() - Updating price for product ID: {}", product.getUuid());
         ProductEntity productUpdate = getProductById(product.getUuid()) ;
         productUpdate.setProductPrice(product.getProductPrice());
         product.activateProduct();
         productRepository.saveAndFlush(productUpdate);
+        log.info("[EXIT] updatePrice() - Product price updated successfully: {}", product.getUuid());
         return productUpdate;
     }
 
@@ -288,11 +325,13 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional(rollbackFor = { SQLException.class })
     public ProductEntity updateProductDetails(ProductEntity product) {
+        log.info("[ENTER] updateProductDetails() - Updating details for product ID: {}", product.getUuid());
         ProductEntity productUpdate = getProductById(product.getUuid()) ;
         productUpdate.setProductName(product.getProductName());
         productUpdate.setProductDetails(product.getProductDetails());
         product.activateProduct();
         productRepository.saveAndFlush(productUpdate);
+        log.info("[EXIT] updateProductDetails() - Product details updated successfully: {}", product.getUuid());
         return productUpdate;
     }
 
@@ -305,9 +344,11 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional(rollbackFor = { SQLException.class })
     public ProductEntity deActivateProduct(UUID _productId) {
+        log.info("[ENTER] deActivateProduct() - De-activating product ID: {}", _productId);
         ProductEntity product = getProductById(_productId);
         product.deActivateProduct();
         productRepository.saveAndFlush(product);
+        log.info("[EXIT] deActivateProduct() - Product de-activated successfully: {}", _productId);
         return product;
     }
 
@@ -320,9 +361,11 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional(rollbackFor = { SQLException.class })
     public ProductEntity activateProduct(UUID _productId) {
+        log.info("[ENTER] activateProduct() - Activating product ID: {}", _productId);
         ProductEntity product = getProductById(_productId);
         product.activateProduct();
         productRepository.saveAndFlush(product);
+        log.info("[EXIT] activateProduct() - Product activated successfully: {}", _productId);
         return product;
     }
 
@@ -333,7 +376,9 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional(rollbackFor = { SQLException.class })
     public void deleteProduct(UUID _productId) {
+        log.info("[ENTER] deleteProduct() - Deleting product ID: {}", _productId);
         ProductEntity product = getProductById(_productId);
         productRepository.delete(product);
+        log.info("[EXIT] deleteProduct() - Product deleted successfully: {}", _productId);
     }
 }

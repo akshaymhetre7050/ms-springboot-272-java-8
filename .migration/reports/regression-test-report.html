@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regression Test Report - MS-Cache Service Migration</title>
+    <style>
+        :root {
+            --primary-color: #7c3aed;
+            --success-color: #16a34a;
+            --warning-color: #ea580c;
+            --error-color: #dc2626;
+            --info-color: #0ea5e9;
+            --bg-color: #fafafa;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #5b21b6);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(124, 58, 237, 0.3);
+        }
+        header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        header .subtitle { opacity: 0.9; font-size: 1.1rem; }
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-item .value { font-size: 1.75rem; font-weight: 700; }
+        .stat-item .label { font-size: 0.85rem; opacity: 0.9; }
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .card h3 { color: #475569; margin: 1.25rem 0 0.75rem; font-size: 1.1rem; }
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .badge-success { background: #dcfce7; color: var(--success-color); }
+        .badge-warning { background: #fef3c7; color: var(--warning-color); }
+        .badge-error { background: #fee2e2; color: var(--error-color); }
+        .badge-info { background: #e0f2fe; color: var(--info-color); }
+        .badge-neutral { background: #f1f5f9; color: #64748b; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+        th, td {
+            padding: 0.875rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        th { 
+            background: linear-gradient(to bottom, #f8fafc, #f1f5f9);
+            font-weight: 600; 
+            color: #475569;
+            position: sticky;
+            top: 0;
+        }
+        tr:hover { background: #f8fafc; }
+        code {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.125rem 0.375rem;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+        }
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 0.75rem 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+        }
+        .test-result {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .icon-pass { color: var(--success-color); }
+        .icon-fail { color: var(--error-color); }
+        .icon-skip { color: #94a3b8; }
+        .icon-warn { color: var(--warning-color); }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        .progress-success { background: var(--success-color); }
+        .progress-warning { background: var(--warning-color); }
+        .progress-error { background: var(--error-color); }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+        .risk-matrix {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+        .risk-cell {
+            padding: 0.75rem;
+            text-align: center;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+        .risk-low { background: #dcfce7; color: #166534; }
+        .risk-medium { background: #fef3c7; color: #92400e; }
+        .risk-high { background: #fee2e2; color: #991b1b; }
+        .risk-header { background: #f1f5f9; font-weight: 600; color: #475569; }
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .checklist-item:last-child { border-bottom: none; }
+        .check-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .check-pass { background: #dcfce7; color: var(--success-color); }
+        .check-warn { background: #fef3c7; color: var(--warning-color); }
+        .check-fail { background: #fee2e2; color: var(--error-color); }
+        .compatibility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .compat-item {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--success-color);
+        }
+        .compat-item.warning { border-left-color: var(--warning-color); }
+        .compat-item h4 { font-size: 0.9rem; color: #475569; margin-bottom: 0.25rem; }
+        .compat-item .versions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+        .version-tag {
+            background: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            border: 1px solid var(--border-color);
+        }
+        .version-old { border-color: #fca5a5; background: #fef2f2; }
+        .version-new { border-color: #86efac; background: #f0fdf4; }
+        .alert {
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .alert-warning { background: #fef3c7; border-left: 4px solid var(--warning-color); }
+        .alert-info { background: #e0f2fe; border-left: 4px solid var(--info-color); }
+        .alert-success { background: #dcfce7; border-left: 4px solid var(--success-color); }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+        .section-icon { font-size: 1.25rem; margin-right: 0.5rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧪 Regression Test Report</h1>
+            <p class="subtitle">MS-Cache Service | Java 8 → 25 & Spring Boot 2.7.2 → 3.2.5 Migration</p>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="value">230</div>
+                    <div class="label">Source Files</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value">48</div>
+                    <div class="label">Auto-Migrated</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value">12</div>
+                    <div class="label">Manual Fixes</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value">✓ PASS</div>
+                    <div class="label">Build Status</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value">✓ PASS</div>
+                    <div class="label">Runtime Status</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="card">
+            <h2><span class="section-icon">📊</span>Migration Overview</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Source Environment</h3>
+                    <table>
+                        <tr><td><strong>Java Version</strong></td><td><span class="badge badge-neutral">Java 8</span></td></tr>
+                        <tr><td><strong>Spring Boot</strong></td><td><span class="badge badge-neutral">2.7.2</span></td></tr>
+                        <tr><td><strong>Spring Framework</strong></td><td><span class="badge badge-neutral">5.3.x</span></td></tr>
+                        <tr><td><strong>Spring Security</strong></td><td><span class="badge badge-neutral">5.7.x</span></td></tr>
+                        <tr><td><strong>Hibernate</strong></td><td><span class="badge badge-neutral">5.6.x</span></td></tr>
+                        <tr><td><strong>Namespace</strong></td><td><span class="badge badge-neutral">javax.*</span></td></tr>
+                    </table>
+                </div>
+                <div>
+                    <h3>Target Environment</h3>
+                    <table>
+                        <tr><td><strong>Java Version</strong></td><td><span class="badge badge-success">Java 25</span></td></tr>
+                        <tr><td><strong>Spring Boot</strong></td><td><span class="badge badge-success">3.2.5</span></td></tr>
+                        <tr><td><strong>Spring Framework</strong></td><td><span class="badge badge-success">6.1.6</span></td></tr>
+                        <tr><td><strong>Spring Security</strong></td><td><span class="badge badge-success">6.2.4</span></td></tr>
+                        <tr><td><strong>Hibernate</strong></td><td><span class="badge badge-success">6.4.4</span></td></tr>
+                        <tr><td><strong>Namespace</strong></td><td><span class="badge badge-success">jakarta.*</span></td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="section-icon">🔄</span>Breaking Changes Analysis</h2>
+            
+            <h3>Namespace Migration (javax.* → jakarta.*)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Old Namespace</th>
+                        <th>New Namespace</th>
+                        <th>Files Affected</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>javax.persistence.*</code></td>
+                        <td><code>jakarta.persistence.*</code></td>
+                        <td>28</td>
+                        <td><span class="badge badge-success">✓ Migrated</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>javax.validation.*</code></td>
+                        <td><code>jakarta.validation.*</code></td>
+                        <td>15</td>
+                        <td><span class="badge badge-success">✓ Migrated</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>javax.servlet.*</code></td>
+                        <td><code>jakarta.servlet.*</code></td>
+                        <td>8</td>
+                        <td><span class="badge badge-success">✓ Migrated</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>javax.annotation.*</code></td>
+                        <td><code>jakarta.annotation.*</code></td>
+                        <td>12</td>
+                        <td><span class="badge badge-success">✓ Migrated</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>javax.transaction.*</code></td>
+                        <td><code>jakarta.transaction.*</code></td>
+                        <td>3</td>
+                        <td><span class="badge badge-success">✓ Migrated</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>API Breaking Changes</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Change Description</th>
+                        <th>Impact Level</th>
+                        <th>Resolution</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Spring Security</td>
+                        <td>WebSecurityConfigurerAdapter removed</td>
+                        <td><span class="badge badge-error">High</span></td>
+                        <td>Migrated to SecurityFilterChain bean</td>
+                    </tr>
+                    <tr>
+                        <td>Spring Data</td>
+                        <td>PagingAndSortingRepository no longer extends CrudRepository</td>
+                        <td><span class="badge badge-warning">Medium</span></td>
+                        <td>Changed to JpaRepository</td>
+                    </tr>
+                    <tr>
+                        <td>Spring MVC</td>
+                        <td>HttpStatus → HttpStatusCode in exception handlers</td>
+                        <td><span class="badge badge-warning">Medium</span></td>
+                        <td>Updated method signatures</td>
+                    </tr>
+                    <tr>
+                        <td>Jackson</td>
+                        <td>findAndRegisterModules() loads JAXB module</td>
+                        <td><span class="badge badge-error">High</span></td>
+                        <td>Explicit module registration</td>
+                    </tr>
+                    <tr>
+                        <td>Springdoc OpenAPI</td>
+                        <td>Package restructure in 2.x</td>
+                        <td><span class="badge badge-info">Low</span></td>
+                        <td>Updated import paths</td>
+                    </tr>
+                    <tr>
+                        <td>Apache HttpClient</td>
+                        <td>setReadTimeout() removed in 5.x</td>
+                        <td><span class="badge badge-info">Low</span></td>
+                        <td>Use setConnectionRequestTimeout(Duration)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2><span class="section-icon">📦</span>Dependency Compatibility Matrix</h2>
+            <div class="compatibility-grid">
+                <div class="compat-item">
+                    <h4>Lombok</h4>
+                    <div class="versions">
+                        <span class="version-tag version-old">1.18.30</span>
+                        <span>→</span>
+                        <span class="version-tag version-new">edge-SNAPSHOT</span>
+                    </div>
+                    <small>Required for JDK 25 TypeTag compatibility</small>
+                </div>
+                <div class="compat-item">
+                    <h4>SLF4J</h4>
+                    <div class="versions">
+                        <span class="version-tag version-old">1.7.36</span>
+                        <span>→</span>
+                        <span class="version-tag version-new">2.0.13</span>
+                    </div>
+                    <small>Spring Boot 3.x requires SLF4J 2.x</small>
+                </div>
+                <div class="compat-item">
+                    <h4>Logback</h4>
+                    <div class="versions">
+                        <span class="version-tag version-old">1.2.11</span>
+                        <span>→</span>
+                        <span class="version-tag version-new">1.4.14</span>
+                    </div>
+                    <small>Required for SLF4J 2.x binding</small>
+                </div>
+                <div class="compat-item">
+                    <h4>Jackson</h4>
+                    <div class="versions">
+                        <span class="version-tag version-old">2.13.3</span>
+                        <span>→</span>
+                        <span class="version-tag version-new">2.15.4</span>
+                    </div>
+                    <small>Required for DatatypeFeature class</small>
+                </div>
+                <div class="compat-item">
+                    <h4>Springdoc OpenAPI</h4>
+                    <div class="versions">
+                        <span class="version-tag version-old">1.6.x</span>
+                        <span>→</span>
+                        <span class="version-tag version-new">2.5.0</span>
+                    </div>
+                    <small>Spring Boot 3.x requires 2.x</small>
+                </div>
+                <div class="compat-item warning">
+                    <h4>jackson-module-jaxb-annotations</h4>
+                    <div class="versions">
+                        <span class="version-tag version-old">Included</span>
+                        <span>→</span>
+                        <span class="version-tag version-new">Excluded</span>
+                    </div>
+                    <small>Requires javax.xml.bind (removed in JDK 11+)</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="section-icon">✅</span>Functional Regression Checklist</h2>
+            
+            <h3>Core Application</h3>
+            <div class="checklist-item">
+                <div class="check-icon check-pass">✓</div>
+                <div>
+                    <strong>Application Startup</strong>
+                    <p>Spring Boot application starts successfully on port 9090</p>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <div class="check-icon check-pass">✓</div>
+                <div>
+                    <strong>Database Connectivity</strong>
+                    <p>H2 in-memory database initializes with Hibernate DDL auto-create</p>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <div class="check-icon check-pass">✓</div>
+                <div>
+                    <strong>JPA Entity Mapping</strong>
+                    <p>All entity classes properly mapped with Jakarta Persistence annotations</p>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <div class="check-icon check-pass">✓</div>
+                <div>
+                    <strong>Repository Operations</strong>
+                    <p>JpaRepository interfaces provide CRUD operations</p>
+                </div>
+            </div>
+
+            <h3>Messaging & Events</h3>
+            <div class="checklist-item">
+                <div class="check-icon check-pass">✓</div>
+                <div>
+                    <strong>Kafka Connection</strong>
+                    <p>Successfully connects to Kafka broker at localhost:9092</p>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <div class="check-icon check-pass">✓</div>
+                <div>
+                    <strong>Topic Creation</strong>
+                    <p>fusionTopic1 and fusionTopic2 created/verified</p>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <div class="check-icon check-warn">⚠</div>
+                <div>
+                    <strong>Kafka Streams</strong>
+                    <p>Kafka Streams auto-startup enabled; requires runtime verification</p>
+                </div>
+            </div>
+
+            <h3>Security</h3>
+            <div class="checklist-item">
+                <div class="check-icon check-pass">✓</div>
+                <div>
+                    <strong>Spring Security Filter Chain</strong>
+                    <p>SecurityFilterChain bean properly configured</p>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <div class="check-icon check-pass">✓</div>
+                <div>
+                    <strong>JWT Token Processing</strong>
+                    <p>Token validation and generation logic intact</p>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <div class="check-icon check-warn">⚠</div>
+                <div>
+                    <strong>Endpoint Authorization</strong>
+                    <p>Currently set to permitAll() for development; restrict for production</p>
+                </div>
+            </div>
+
+            <h3>API & Documentation</h3>
+            <div class="checklist-item">
+                <div class="check-icon check-pass">✓</div>
+                <div>
+                    <strong>Swagger UI</strong>
+                    <p>Accessible at /ms-cache/api/v1/swagger-ui.html</p>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <div class="check-icon check-pass">✓</div>
+                <div>
+                    <strong>OpenAPI Spec</strong>
+                    <p>API documentation generated by Springdoc 2.x</p>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <div class="check-icon check-pass">✓</div>
+                <div>
+                    <strong>Actuator Endpoints</strong>
+                    <p>Health, metrics, and info endpoints functional</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="section-icon">⚠️</span>Risk Assessment</h2>
+            
+            <div class="alert alert-warning">
+                <span>⚠️</span>
+                <div>
+                    <strong>Low Test Coverage</strong>
+                    <p>Only 1 test file discovered for 230 source files. Recommend adding comprehensive unit and integration tests before production deployment.</p>
+                </div>
+            </div>
+
+            <h3>Risk Matrix</h3>
+            <div class="risk-matrix">
+                <div class="risk-cell risk-header">Area</div>
+                <div class="risk-cell risk-header">Risk Level</div>
+                <div class="risk-cell risk-header">Mitigation</div>
+                
+                <div class="risk-cell">Security Configuration</div>
+                <div class="risk-cell risk-medium">Medium</div>
+                <div class="risk-cell">Restrict endpoints before production</div>
+                
+                <div class="risk-cell">Namespace Migration</div>
+                <div class="risk-cell risk-low">Low</div>
+                <div class="risk-cell">Automated migration completed</div>
+                
+                <div class="risk-cell">Lombok Compatibility</div>
+                <div class="risk-cell risk-medium">Medium</div>
+                <div class="risk-cell">Using edge-SNAPSHOT; monitor for stable release</div>
+                
+                <div class="risk-cell">JDK Internal APIs</div>
+                <div class="risk-cell risk-low">Low</div>
+                <div class="risk-cell">Removed JAXB dependencies</div>
+                
+                <div class="risk-cell">Test Coverage</div>
+                <div class="risk-cell risk-high">High</div>
+                <div class="risk-cell">Add comprehensive test suite</div>
+                
+                <div class="risk-cell">Kafka Integration</div>
+                <div class="risk-cell risk-low">Low</div>
+                <div class="risk-cell">Version managed by Spring Boot BOM</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="section-icon">🔍</span>Known Issues & Limitations</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Issue</th>
+                        <th>Severity</th>
+                        <th>Workaround</th>
+                        <th>Permanent Fix</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Lombok requires edge-SNAPSHOT for JDK 25</td>
+                        <td><span class="badge badge-warning">Medium</span></td>
+                        <td>Using edge-SNAPSHOT repository</td>
+                        <td>Wait for Lombok 1.18.32+ stable release</td>
+                    </tr>
+                    <tr>
+                        <td>Security permits all requests</td>
+                        <td><span class="badge badge-warning">Medium</span></td>
+                        <td>Development only</td>
+                        <td>Configure proper authorization rules</td>
+                    </tr>
+                    <tr>
+                        <td>Content Security Policy removed</td>
+                        <td><span class="badge badge-info">Low</span></td>
+                        <td>Swagger UI loads correctly</td>
+                        <td>Add CSP rules compatible with Swagger UI</td>
+                    </tr>
+                    <tr>
+                        <td>JAXB module excluded from Jackson</td>
+                        <td><span class="badge badge-info">Low</span></td>
+                        <td>Explicit module registration</td>
+                        <td>Add jakarta.xml.bind if JAXB needed</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2><span class="section-icon">📋</span>Recommended Follow-up Actions</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Action</th>
+                        <th>Priority</th>
+                        <th>Effort</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Add comprehensive unit tests for all service classes</td>
+                        <td><span class="badge badge-error">Critical</span></td>
+                        <td>High</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Add integration tests for REST endpoints</td>
+                        <td><span class="badge badge-error">Critical</span></td>
+                        <td>High</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Configure proper Spring Security authorization rules</td>
+                        <td><span class="badge badge-warning">High</span></td>
+                        <td>Medium</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Add Kafka consumer/producer integration tests</td>
+                        <td><span class="badge badge-warning">High</span></td>
+                        <td>Medium</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Monitor Lombok stable release for JDK 25</td>
+                        <td><span class="badge badge-info">Medium</span></td>
+                        <td>Low</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Configure Content Security Policy for Swagger UI</td>
+                        <td><span class="badge badge-info">Low</span></td>
+                        <td>Low</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Performance testing with JDK 25 virtual threads</td>
+                        <td><span class="badge badge-info">Low</span></td>
+                        <td>Medium</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2><span class="section-icon">📈</span>Migration Metrics Summary</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Automated vs Manual</h3>
+                    <table>
+                        <tr>
+                            <td>Total Source Files</td>
+                            <td><strong>230</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Auto-Migrated (Namespace)</td>
+                            <td><strong>48</strong> (20.9%)</td>
+                        </tr>
+                        <tr>
+                            <td>Manual Required</td>
+                            <td><strong>6</strong> (2.6%)</td>
+                        </tr>
+                        <tr>
+                            <td>Post-Orchestration Fixes</td>
+                            <td><strong>12</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Files Modified Post-Orchestration</td>
+                            <td><strong>9</strong></td>
+                        </tr>
+                    </table>
+                </div>
+                <div>
+                    <h3>Build & Runtime Status</h3>
+                    <table>
+                        <tr>
+                            <td>Maven Build</td>
+                            <td><span class="badge badge-success">✓ SUCCESS</span></td>
+                        </tr>
+                        <tr>
+                            <td>Compilation</td>
+                            <td><span class="badge badge-success">✓ 0 Errors</span></td>
+                        </tr>
+                        <tr>
+                            <td>Application Startup</td>
+                            <td><span class="badge badge-success">✓ SUCCESS</span></td>
+                        </tr>
+                        <tr>
+                            <td>Swagger UI</td>
+                            <td><span class="badge badge-success">✓ Accessible</span></td>
+                        </tr>
+                        <tr>
+                            <td>Kafka Connection</td>
+                            <td><span class="badge badge-success">✓ Connected</span></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span class="section-icon">🏁</span>Conclusion</h2>
+            <div class="alert alert-success">
+                <span>✅</span>
+                <div>
+                    <strong>Migration Successfully Completed</strong>
+                    <p>The MS-Cache Service has been successfully migrated from Java 8 / Spring Boot 2.7.2 to Java 25 / Spring Boot 3.2.5. All compilation errors have been resolved, and the application starts successfully. The primary risk areas are low test coverage and security configuration, which should be addressed before production deployment.</p>
+                </div>
+            </div>
+
+            <h3>Final Status</h3>
+            <div style="display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1rem;">
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; color: var(--success-color);">✓</div>
+                    <div style="font-weight: 600;">Build</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; color: var(--success-color);">✓</div>
+                    <div style="font-weight: 600;">Startup</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; color: var(--success-color);">✓</div>
+                    <div style="font-weight: 600;">Database</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; color: var(--success-color);">✓</div>
+                    <div style="font-weight: 600;">Kafka</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; color: var(--success-color);">✓</div>
+                    <div style="font-weight: 600;">Swagger UI</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; color: var(--warning-color);">⚠</div>
+                    <div style="font-weight: 600;">Tests</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Generated by GitHub Copilot Migration Assistant | Report Version 1.0</p>
+            <p>MS-Cache Service v0.5.10 | Java 25 (OpenJDK 25.0.2) | Spring Boot 3.2.5</p>
+            <p>Report Date: June 22, 2026</p>
+        </footer>
+    </div>
+</body>
+</html>

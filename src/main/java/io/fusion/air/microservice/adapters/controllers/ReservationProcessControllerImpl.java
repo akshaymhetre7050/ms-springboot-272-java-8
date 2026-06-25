@@ -35,7 +35,7 @@ import org.springframework.web.context.annotation.RequestScope;
 // Java / utils
 import org.slf4j.Logger;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Optional;
 import static java.lang.invoke.MethodHandles.lookup;
@@ -84,10 +84,12 @@ public class ReservationProcessControllerImpl extends AbstractController {
 	@GetMapping("/all")
 	@ResponseBody
 	public ResponseEntity<StandardResponse> fetchAllReservations() throws Exception {
+		log.info("[ENTER] fetchAllReservations() - Fetching all reservations");
 		log.debug("|"+name()+"|Request to Get Reservation For the Customers ");
 		List<ReservationEntity> reservations = reservationService.findAll();
 		StandardResponse stdResponse = createSuccessResponse("Reservation Retrieved. reservations =  "+reservations.size());
 		stdResponse.setPayload(reservations);
+		log.info("[EXIT] fetchAllReservations() - Retrieved {} reservations", reservations.size());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -105,10 +107,12 @@ public class ReservationProcessControllerImpl extends AbstractController {
 	})
 	@PostMapping("/save")
 	public ResponseEntity<StandardResponse> saveReservation(@Valid @RequestBody ReservationEntity _reservation) {
+		log.info("[ENTER] saveReservation() - Saving reservation for customer: {}", _reservation.getCustomerId());
 		log.debug("|"+name()+"|Request to Save Reservation ... "+_reservation);
 		ReservationEntity reservation = reservationService.save(_reservation);
 		StandardResponse stdResponse = createSuccessResponse("Reservation Saved!");
 		stdResponse.setPayload(reservation);
+		log.info("[EXIT] saveReservation() - Reservation saved successfully with ID: {}", reservation.getReservationId());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -129,10 +133,12 @@ public class ReservationProcessControllerImpl extends AbstractController {
 	@GetMapping("/customer/{customerId}")
 	@ResponseBody
 	public ResponseEntity<StandardResponse> fetchReservation(@PathVariable("customerId") String customerId) throws Exception {
+		log.info("[ENTER] fetchReservation() - Fetching reservations for customer: {}", customerId);
 		log.debug("|"+name()+"|Request to Get Reservation For the Customer "+customerId);
 		List<ReservationEntity> reservations = reservationService.findByCustomerId(customerId);
 		StandardResponse stdResponse = createSuccessResponse("Reservation Retrieved. reservations =  "+reservations.size());
 		stdResponse.setPayload(reservations);
+		log.info("[EXIT] fetchReservation() - Retrieved {} reservations for customer: {}", reservations.size(), customerId);
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -156,10 +162,12 @@ public class ReservationProcessControllerImpl extends AbstractController {
 	@ResponseBody
 	public ResponseEntity<StandardResponse> fetchReservation(
 			@PathVariable("customerId") String customerId, @PathVariable("reservationId") String reservationId) throws Exception {
+		log.info("[ENTER] fetchReservation() - Fetching reservation for customer: {}, reservationId: {}", customerId, reservationId);
 		log.debug("|"+name()+"|Request to Get Reservation For the Customer "+customerId);
 		Optional<ReservationEntity> reservation = reservationService.findById(customerId, reservationId);
 		StandardResponse stdResponse = createSuccessResponse("Reservation Retrieved!");
 		stdResponse.setPayload(reservation.get());
+		log.info("[EXIT] fetchReservation() - Reservation retrieved successfully for reservationId: {}", reservationId);
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -182,10 +190,12 @@ public class ReservationProcessControllerImpl extends AbstractController {
 	@PostMapping("/event/{event}/customer/{customerId}/reservation/{reservationId}")
 	public ResponseEntity<StandardResponse> eventHandlingRequest(@PathVariable("event") String event,
 			@PathVariable("customerId") String customerId, @PathVariable("reservationId") String reservationId) {
+		log.info("[ENTER] eventHandlingRequest() - Handling event: {} for customer: {}, reservationId: {}", event, customerId, reservationId);
 		log.debug("|"+name()+"|Event Handling for Reservation ID ... "+reservationId);
 		ReservationEntity reservation = reservationService.handleEvent(customerId, reservationId, event);
 		StandardResponse stdResponse = createSuccessResponse("Reservation Event = "+event);
 		stdResponse.setPayload(reservation);
+		log.info("[EXIT] eventHandlingRequest() - Event: {} processed for reservationId: {}, new state: {}", event, reservationId, reservation.getReservationState());
 		return ResponseEntity.ok(stdResponse);
 	}
 
@@ -209,10 +219,12 @@ public class ReservationProcessControllerImpl extends AbstractController {
 	@PostMapping("/reset/customer/{customerId}/reservation/{reservationId}")
 	public ResponseEntity<StandardResponse> resetReservation(
 			@PathVariable("customerId") String customerId, @PathVariable("reservationId") String reservationId) {
+		log.info("[ENTER] resetReservation() - Resetting reservation state for customer: {}, reservationId: {}", customerId, reservationId);
 		log.debug("|"+name()+"|Request to Reset Reservation State. Reservation ID ... "+reservationId);
 		ReservationEntity reservation = reservationService.resetReservation(customerId, reservationId);
 		StandardResponse stdResponse = createSuccessResponse("Reservation State Reset!");
 		stdResponse.setPayload(reservation);
+		log.info("[EXIT] resetReservation() - Reservation state reset successfully for reservationId: {}", reservationId);
 		return ResponseEntity.ok(stdResponse);
 	}
 

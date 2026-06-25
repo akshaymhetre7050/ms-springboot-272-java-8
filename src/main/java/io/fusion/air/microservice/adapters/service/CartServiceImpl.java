@@ -20,6 +20,7 @@ import io.fusion.air.microservice.domain.entities.order.CartEntity;
 import io.fusion.air.microservice.domain.models.order.Cart;
 import io.fusion.air.microservice.domain.ports.services.CartService;
 import io.fusion.air.microservice.utils.Utils;
+import org.slf4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,6 +29,9 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+
+import static java.lang.invoke.MethodHandles.lookup;
+import static org.slf4j.LoggerFactory.getLogger;
 
 /**
  * The @Transactional annotation is used in Spring to define the scope of a single logical transaction.
@@ -60,6 +64,9 @@ import java.util.UUID;
 @Service
 public class CartServiceImpl implements CartService {
 
+    // Set Logger -> Lookup will automatically determine the class name.
+    private static final Logger log = getLogger(lookup().lookupClass());
+
     @Autowired
     private CartRepository cartRepository;
 
@@ -70,7 +77,10 @@ public class CartServiceImpl implements CartService {
      */
     @Override
     public List<CartEntity> findAll() {
-        return cartRepository.findAll();
+        log.info("[ENTER] findAll() - Fetching all cart items");
+        List<CartEntity> cartItems = cartRepository.findAll();
+        log.info("[EXIT] findAll() - Retrieved {} cart items", cartItems.size());
+        return cartItems;
     }
 
     /**
@@ -80,7 +90,10 @@ public class CartServiceImpl implements CartService {
      */
     @Transactional(readOnly = true)
     public List<CartEntity> findByCustomerId(String customerId) {
-        return cartRepository.findByCustomerId(customerId);
+        log.info("[ENTER] findByCustomerId() - Fetching cart items for customer: {}", customerId);
+        List<CartEntity> cartItems = cartRepository.findByCustomerId(customerId);
+        log.info("[EXIT] findByCustomerId() - Retrieved {} cart items for customer: {}", cartItems.size(), customerId);
+        return cartItems;
     }
 
     /**
@@ -92,7 +105,10 @@ public class CartServiceImpl implements CartService {
     @Override
     @Transactional(readOnly = true)
     public Optional<CartEntity> findById(String itemId, String customerId) {
-        return cartRepository.findByuuidAndCustomerId(Utils.getUUID(itemId), customerId);
+        log.info("[ENTER] findById() - Fetching cart item for itemId: {}, customer: {}", itemId, customerId);
+        Optional<CartEntity> result = cartRepository.findByuuidAndCustomerId(Utils.getUUID(itemId), customerId);
+        log.info("[EXIT] findById() - Cart item {} for itemId: {}", result.isPresent() ? "found" : "not found", itemId);
+        return result;
     }
 
     /**
@@ -104,7 +120,10 @@ public class CartServiceImpl implements CartService {
     @Override
     @Transactional(readOnly = true)
     public Optional<CartEntity> findById(UUID itemId, String customerId) {
-        return cartRepository.findByuuidAndCustomerId(itemId, customerId);
+        log.info("[ENTER] findById() - Fetching cart item for itemId: {}, customer: {}", itemId, customerId);
+        Optional<CartEntity> result = cartRepository.findByuuidAndCustomerId(itemId, customerId);
+        log.info("[EXIT] findById() - Cart item {} for itemId: {}", result.isPresent() ? "found" : "not found", itemId);
+        return result;
     }
 
     /**
@@ -116,7 +135,10 @@ public class CartServiceImpl implements CartService {
     @Override
     @Transactional(readOnly = true)
     public List<CartEntity> fetchProductsByPriceGreaterThan(String customerId, BigDecimal price) {
-        return cartRepository.fetchProductsByPriceGreaterThan(customerId, price);
+        log.info("[ENTER] fetchProductsByPriceGreaterThan() - Fetching cart items for customer: {}, price >= {}", customerId, price);
+        List<CartEntity> cartItems = cartRepository.fetchProductsByPriceGreaterThan(customerId, price);
+        log.info("[EXIT] fetchProductsByPriceGreaterThan() - Retrieved {} cart items", cartItems.size());
+        return cartItems;
     }
 
     /**
@@ -127,7 +149,10 @@ public class CartServiceImpl implements CartService {
     @Override
     @Transactional(readOnly = true)
     public List<CartEntity> fetchActiveItems(String customerId) {
-        return cartRepository.fetchActiveItems(customerId);
+        log.info("[ENTER] fetchActiveItems() - Fetching active cart items for customer: {}", customerId);
+        List<CartEntity> cartItems = cartRepository.fetchActiveItems(customerId);
+        log.info("[EXIT] fetchActiveItems() - Retrieved {} active cart items", cartItems.size());
+        return cartItems;
     }
 
     /**
@@ -139,7 +164,10 @@ public class CartServiceImpl implements CartService {
     @Override
     @Transactional(readOnly = true)
     public List<CartEntity> findByItemNameContains(String customerId, String name) {
-        return cartRepository.findByCustomerIdAndProductNameContains(customerId, name);
+        log.info("[ENTER] findByItemNameContains() - Searching cart items for customer: {}, name contains: {}", customerId, name);
+        List<CartEntity> cartItems = cartRepository.findByCustomerIdAndProductNameContains(customerId, name);
+        log.info("[EXIT] findByItemNameContains() - Found {} cart items", cartItems.size());
+        return cartItems;
     }
 
     /**
@@ -151,6 +179,9 @@ public class CartServiceImpl implements CartService {
     @Override
     @Transactional
     public CartEntity save(Cart cart) {
-        return cartRepository.save(new CartEntity(cart));
+        log.info("[ENTER] save() - Saving cart item for customer: {}", cart.getCustomerId());
+        CartEntity savedCart = cartRepository.save(new CartEntity(cart));
+        log.info("[EXIT] save() - Cart item saved successfully with ID: {}", savedCart.getUuid());
+        return savedCart;
     }
 }

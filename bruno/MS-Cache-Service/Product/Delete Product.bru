@@ -1,0 +1,19 @@
+meta {
+  name: Delete Product
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}{{apiPath}}/product/delete/{{productUuid}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+vars:pre-request {
+  productUuid: 5dcb87dd-0480-4e45-be83-ddcba3313c4f
+}
